@@ -64,10 +64,16 @@ await start(async (browser) => {
           return !v.seeking && v.currentTime >= 39;
         });
         if (prefix) {
-          assert.equal(await video.evaluate(v => v.textTracks[1].activeCues?.[0]?.line), 5);
+          assert.equal(await video.evaluate(v => v.textTracks[1].activeCues?.[0]?.line), 24);
         }
         await p.waitForTimeout(200);
         await photo(p, 'ihr-seen-' + w);
+        if (prefix) {
+          await video.evaluate(v => { v.textTracks[1].mode = 'disabled'; v.currentTime = 7.8; });
+          await video.evaluate(v => v.play());
+          await p.waitForFunction(() => document.querySelector('video').currentTime > 8);
+          assert.equal(await video.evaluate(v => v.textTracks[1].mode), 'disabled');
+        }
         await close(p);
         await p.locator('.guide-open').click();
         await waitPage(p, 1);

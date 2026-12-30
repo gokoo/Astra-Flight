@@ -22,6 +22,7 @@ function FilmViewer({ id }: { id: FilmId }) {
   const film = films[idx],
     upNext = films[(idx + 1) % films.length];
   const video = useRef<HTMLVideoElement>(null);
+  const english = useRef<HTMLTrackElement>(null);
   const [error, report] = useState(false);
   useEffect(() => {
     const player = video.current!;
@@ -43,6 +44,10 @@ function FilmViewer({ id }: { id: FilmId }) {
         playsInline
         autoPlay
         preload="auto"
+        onLoadedMetadata={() => {
+          // WebKit resets track modes during media selection, even with the default attribute.
+          if (lang === 'en' && english.current) english.current.track.mode = 'showing';
+        }}
         onError={() => report(true)}
         poster={asset('media/' + film.file + '-film.webp')}
         src={asset('media/' + film.file + '.mp4')}
@@ -56,6 +61,7 @@ function FilmViewer({ id }: { id: FilmId }) {
         />
         <track
           kind="captions"
+          ref={english}
           srcLang="en"
           default={lang === 'en'}
           label="English"
