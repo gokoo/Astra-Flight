@@ -10,6 +10,36 @@ export type Entry = {
 const system = w('业务系统', 'Business software'),
   product = w('产品', 'Product'),
   game = w('游戏', 'Game');
+// Featured games use their own standalone bundle for both entry points.
+export const featuredGames = [
+  {
+    id: 'if-that-day',
+    launch: 'if-that-day',
+    name: w('如果那天', 'If That Day'),
+    kind: w('像素叙事 · 人生模拟', 'Pixel art · Life simulation'),
+    brief: w(
+      '随机抽一个出生地，过完一生。也可以直接去卡诺的夜市，替阿米娜决定和谁吃最后一盘烤串。五年后，谁还会为她留座？',
+      'Live a lifetime from a random birthplace, or join Amina in Kano. Who gets the last plate of skewers, and who remembers her five years later?'
+    ),
+    frames: [0, 5, 6],
+    shortcut: '?sample=kano',
+    sample: w('卡诺的最后一盘烤串', 'Kano story'),
+  },
+  {
+    id: 'jielei',
+    launch: 'jielei',
+    name: w('借雷', 'Borrowed Thunder'),
+    kind: w('单指动作 · 武侠', 'One-touch action · Wuxia'),
+    brief: w(
+      '从断桥出发，闯过十二关。点敌出剑，拖动走位。试剑时按住追斩，等脚下的金圈亮起再松手，把落雷引回敌阵。',
+      'Fight through twelve stages from a broken bridge. Tap to strike and drag to dodge. In the trial, hold to attack and release at the gold ring to catch lightning.'
+    ),
+    frames: [1, 2, 4],
+    shortcut: '?dojo',
+    sample: w('万妖试剑', 'Sword trial'),
+  },
+];
+
 export const catalogue: Entry[] = [
   { id: 'daily', name: w('团队工作日报', 'Daily report'), kind: system,
     brief: w('把各领域的原稿汇到一起，逐条核实风险，再从修订记录回看定稿过程。', 'Bring departmental updates together, resolve flagged items and trace the edits behind the final draft.'),
@@ -101,6 +131,7 @@ export const catalogue: Entry[] = [
       'Monthly meal-allowance reconciliation tool that stores source sheets, rules and review state together to trace discrepancies.'
     ),
   },
+  ...featuredGames,
   {
     id: 'gummy',
     name: w('软糖弹射', 'Gummy Pop'),

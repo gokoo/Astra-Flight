@@ -20,10 +20,21 @@
 
 **还有哪些可以动手试？** [带小满上一天班](https://xiaoman.degotchi.com/)、[开物估价器](https://gokoo.degotchi.com/tools/estimator)、[逮奇雷达](https://radar.degotchi.com/brief)、[晴窗 iOS](https://apps.apple.com/us/app/id6848992464)。站内的[声音和游戏实验](https://yifei.degotchi.com/#studio)也可以直接打开。按 `/` 或 `⌘ K` 搜索项目、文章与实拍。
 
+## 两款可以直接玩的游戏
+
+| 游戏 | 从头开始 | 先玩一段 |
+| --- | --- | --- |
+| 如果那天 | [随机出生，体验另一段人生](https://yifei.degotchi.com/play/if-that-day/index.html) | [在卡诺吃夜宵，看看五年后谁还会为你留座](https://yifei.degotchi.com/play/if-that-day/index.html?sample=kano) |
+| 借雷 | [从断桥启程，出剑闯十二关](https://yifei.degotchi.com/play/jielei/index.html) | [万妖试剑，长按追斩，金圈亮起时松手引雷](https://yifei.degotchi.com/play/jielei/index.html?dojo) |
+
+每款游戏各有八张原始实机截图。点击[游戏区](https://yifei.degotchi.com/#games)的画面可以看原图。完整游戏的进度保存在当前浏览器里，单独试玩不会改写主线进度。
+
+[![两款游戏的实机画面和试玩入口](docs/games.jpg)](https://yifei.degotchi.com/#games)
+
 ## 展示口径
 
-- 首页按独立项目归类，共 30 个项目，含 6 套大型系统、19 款工具、4 款游戏和 1 款 App。约 110 个用例按可独立完成的用户任务粗估，重复视图、报告页和多语言版本合并计数。平均交付时间为 7 天。[分类与计算](src/content/numbers.ts)
-- 图库收录 145 张应用界面和报告原页。涉及人员和业务的信息在原应用中使用示例数据展示。个人站的交互分析使用与演示报告同源的数据，独立实现筛选和导出。
+- 首页按独立项目归类，共 32 个项目，含 6 套大型系统、19 款工具、6 款游戏和 1 款 App。约 120 个用例按可独立完成的用户任务粗估，重复视图、报告页和多语言版本合并计数。平均交付时间为 7 天。[分类与计算](src/content/numbers.ts)
+- 图库收录 161 张应用界面、游戏实拍和报告原页。涉及人员和业务的信息在原应用中使用示例数据展示。个人站的交互分析使用与演示报告同源的数据，独立实现筛选和导出。
 - 公开仓库包含可构建源码及配套展示素材。演示无需连接企业系统、在线模型或数据库。第三方软件和字体的许可说明见 [NOTICES](public/NOTICES.txt) 和对应资源目录。
 
 ## 本地运行
@@ -43,7 +54,7 @@ npm start
 # 或 node serve.mjs 6279
 ```
 
-安装 Chrome 后运行 `npm run qa`。可用 `npm run qa -- linked finder` 只检查媒体、下载和搜索。测试默认在独立端口启动本次构建，也可以设置 `SITE_URL` 指向已有预览。
+安装 Chrome 后运行 `npm run qa`。可用 `npm run qa -- linked finder` 只检查媒体、下载和搜索。用 `npm run qa -- games` 检查两种屏幕下的开局、分支、触控与存档。测试默认在独立端口启动本次构建，也可以设置 `SITE_URL` 指向已有预览。
 
 ## 代码与内容
 

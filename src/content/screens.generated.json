@@ -2541,5 +2541,263 @@
         }
       }
     ]
+  },
+  "if-that-day": {
+    "id": "if-that-day",
+    "name": {
+      "zh": "如果那天",
+      "en": "If That Day"
+    },
+    "shots": [
+      {
+        "src": "screens/if-that-day/2bc3895a78ca.webp",
+        "preview": "screens/if-that-day/2bc3895a78ca.webp",
+        "thumb": "screens/if-that-day/2bc3895a78ca-520.webp",
+        "width": 780,
+        "height": 1548,
+        "label": {
+          "zh": "随机出生地",
+          "en": "A place to be born"
+        },
+        "caption": {
+          "zh": "按出生人数或总人口抽取出生地，地球会转到抽中的城市。",
+          "en": "Weight the draw by births or population and follow the globe to your starting city."
+        }
+      },
+      {
+        "src": "screens/if-that-day/a6fb0b5238bf.webp",
+        "preview": "screens/if-that-day/a6fb0b5238bf.webp",
+        "thumb": "screens/if-that-day/a6fb0b5238bf-520.webp",
+        "width": 780,
+        "height": 1548,
+        "label": {
+          "zh": "出生登记",
+          "en": "Birth record"
+        },
+        "caption": {
+          "zh": "在坎帕拉出生的卡托，和另外三个孩子在同一秒来到世界。",
+          "en": "Kato is born in Kampala at the same moment as three other children."
+        }
+      },
+      {
+        "src": "screens/if-that-day/b2f7ade42325.webp",
+        "preview": "screens/if-that-day/b2f7ade42325.webp",
+        "thumb": "screens/if-that-day/b2f7ade42325-520.webp",
+        "width": 780,
+        "height": 1548,
+        "label": {
+          "zh": "十八岁的去向",
+          "en": "Leaving school"
+        },
+        "caption": {
+          "zh": "十八岁这年，卡托可以接着上学，也可以去工作或自己开公司。",
+          "en": "At eighteen, Kato can keep studying, take a job or start a business."
+        }
+      },
+      {
+        "src": "screens/if-that-day/c73a2e0384bd.webp",
+        "preview": "screens/if-that-day/c73a2e0384bd.webp",
+        "thumb": "screens/if-that-day/c73a2e0384bd-520.webp",
+        "width": 780,
+        "height": 1548,
+        "label": {
+          "zh": "成都的八把竹椅",
+          "en": "Eight chairs in Chengdu"
+        },
+        "caption": {
+          "zh": "六个孩子，八把竹椅。把椅子摆到哪两张桌边，由你决定。",
+          "en": "Six children and eight bamboo chairs. Decide how to divide the seats between two tables."
+        }
+      },
+      {
+        "src": "screens/if-that-day/f004f7127c33.webp",
+        "preview": "screens/if-that-day/f004f7127c33.webp",
+        "thumb": "screens/if-that-day/f004f7127c33-520.webp",
+        "width": 780,
+        "height": 1548,
+        "label": {
+          "zh": "内罗毕的车身画",
+          "en": "A painted bus in Nairobi"
+        },
+        "caption": {
+          "zh": "车尾只够放两样东西。站名、彩绘和广告，你留哪两个？",
+          "en": "Only two things fit on the back of the bus. Keep the stop name, the artwork or the ad?"
+        }
+      },
+      {
+        "src": "screens/if-that-day/979a1f75a6f8.webp",
+        "preview": "screens/if-that-day/979a1f75a6f8.webp",
+        "thumb": "screens/if-that-day/979a1f75a6f8-520.webp",
+        "width": 780,
+        "height": 1548,
+        "label": {
+          "zh": "卡诺的最后一盘烤串",
+          "en": "The last skewers in Kano"
+        },
+        "caption": {
+          "zh": "球赛散场，两个阵营都说自己先点了最后一盘烤串。阿米娜该怎么选？",
+          "en": "After the match, fans of both teams claim the last plate of skewers. What should Amina do?"
+        }
+      },
+      {
+        "src": "screens/if-that-day/6e076bd95a24.webp",
+        "preview": "screens/if-that-day/6e076bd95a24.webp",
+        "thumb": "screens/if-that-day/6e076bd95a24-520.webp",
+        "width": 780,
+        "height": 1548,
+        "label": {
+          "zh": "五年后再相逢",
+          "en": "Five years later"
+        },
+        "caption": {
+          "zh": "五年后路过老摊子，有人一眼认出了阿米娜，还给她留着座。",
+          "en": "Five years later, someone at the stall recognises Amina and saves her a seat."
+        }
+      },
+      {
+        "src": "screens/if-that-day/0e62e20a395d.webp",
+        "preview": "screens/if-that-day/0e62e20a395d.webp",
+        "thumb": "screens/if-that-day/0e62e20a395d-520.webp",
+        "width": 780,
+        "height": 1548,
+        "label": {
+          "zh": "一生回顾",
+          "en": "A life in memories"
+        },
+        "caption": {
+          "zh": "把一生翻回某一天，挑一段亲手选过的往事，听它的结尾。",
+          "en": "Turn back to a day you shaped and hear how that memory ends."
+        }
+      }
+    ]
+  },
+  "jielei": {
+    "id": "jielei",
+    "name": {
+      "zh": "借雷",
+      "en": "Borrowed Thunder"
+    },
+    "shots": [
+      {
+        "src": "screens/jielei/612f80d47575.webp",
+        "preview": "screens/jielei/612f80d47575.webp",
+        "thumb": "screens/jielei/612f80d47575-520.webp",
+        "width": 540,
+        "height": 1170,
+        "label": {
+          "zh": "断桥开局",
+          "en": "The broken bridge"
+        },
+        "caption": {
+          "zh": "在断桥上点中来敌出剑，拖动走位，给下一剑留出回气的时间。",
+          "en": "Tap an enemy to strike, then drag to reposition and recover energy for another attack."
+        }
+      },
+      {
+        "src": "screens/jielei/0f57a825e6ed.webp",
+        "preview": "screens/jielei/0f57a825e6ed.webp",
+        "thumb": "screens/jielei/0f57a825e6ed-520.webp",
+        "width": 540,
+        "height": 1170,
+        "label": {
+          "zh": "悟道择诀",
+          "en": "Choosing a technique"
+        },
+        "caption": {
+          "zh": "从三门功法里选一道。剑诀、雷法和离火会改变接下来的收招。",
+          "en": "Pick a technique. Sword, lightning and fire each change how a combo ends."
+        }
+      },
+      {
+        "src": "screens/jielei/8a576fa395ce.webp",
+        "preview": "screens/jielei/8a576fa395ce.webp",
+        "thumb": "screens/jielei/8a576fa395ce-520.webp",
+        "width": 540,
+        "height": 1170,
+        "label": {
+          "zh": "负雷蛟俯冲",
+          "en": "The lightning dragon dives"
+        },
+        "caption": {
+          "zh": "负雷蛟压向桥面，地上的红色预警标出了这一击的落点。",
+          "en": "The dragon dives toward the bridge. The red area shows where the blow will land."
+        }
+      },
+      {
+        "src": "screens/jielei/60d71526c7aa.webp",
+        "preview": "screens/jielei/60d71526c7aa.webp",
+        "thumb": "screens/jielei/60d71526c7aa-520.webp",
+        "width": 540,
+        "height": 1170,
+        "label": {
+          "zh": "九尾山君",
+          "en": "The nine-tailed guardian"
+        },
+        "caption": {
+          "zh": "十二关的终门前，九尾山君挡住去路。",
+          "en": "The nine-tailed guardian stands between you and the summit in the final stage."
+        }
+      },
+      {
+        "src": "screens/jielei/0265d7490526.webp",
+        "preview": "screens/jielei/0265d7490526.webp",
+        "thumb": "screens/jielei/0265d7490526-520.webp",
+        "width": 540,
+        "height": 1170,
+        "label": {
+          "zh": "金雷入剑",
+          "en": "Catching the bolt"
+        },
+        "caption": {
+          "zh": "等脚下的金圈亮起再松手，接住落雷，把它引向身边的敌人。",
+          "en": "Release as the gold ring appears. Catch the bolt and send it into nearby enemies."
+        }
+      },
+      {
+        "src": "screens/jielei/4bfc18642ad4.webp",
+        "preview": "screens/jielei/4bfc18642ad4.webp",
+        "thumb": "screens/jielei/4bfc18642ad4-520.webp",
+        "width": 540,
+        "height": 1170,
+        "label": {
+          "zh": "万妖试剑",
+          "en": "The sword trial"
+        },
+        "caption": {
+          "zh": "选好剑法再按住追斩。试剑可以直接从万妖渡开始。",
+          "en": "Choose a style and hold to keep attacking. The trial takes you straight to the crossing."
+        }
+      },
+      {
+        "src": "screens/jielei/a257e36e20e9.webp",
+        "preview": "screens/jielei/a257e36e20e9.webp",
+        "thumb": "screens/jielei/a257e36e20e9-520.webp",
+        "width": 540,
+        "height": 1170,
+        "label": {
+          "zh": "万剑临川",
+          "en": "A rain of blades"
+        },
+        "caption": {
+          "zh": "过了万妖渡，带着选好的剑法进入百妖夜行。剑阵落下时已经打到 125 连。",
+          "en": "Carry a style into the second trial. The blades fall on the 125th hit of this combo."
+        }
+      },
+      {
+        "src": "screens/jielei/654725b57849.webp",
+        "preview": "screens/jielei/654725b57849.webp",
+        "thumb": "screens/jielei/654725b57849-520.webp",
+        "width": 540,
+        "height": 1170,
+        "label": {
+          "zh": "百妖战绩",
+          "en": "Trial results"
+        },
+        "caption": {
+          "zh": "这一场斩妖 108，接雷 2 次。战绩单还记下了连斩和合招。",
+          "en": "This run ended with 108 enemies defeated and two bolts caught. The scorecard also tracks combos and finishers."
+        }
+      }
+    ]
   }
 }

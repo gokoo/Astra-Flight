@@ -4,3 +4,6 @@ docs/*.jpg -text
 *.sh text eol=lf
 *.py text eol=lf
 public/reading/*.py -text
+# Keep packaged games byte-for-byte, including embedded shaders and audio.
+public/play/if-that-day/index.html -text -diff linguist-generated=true
+public/play/jielei/index.html -text -diff linguist-generated=true

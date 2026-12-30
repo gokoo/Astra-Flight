@@ -81,6 +81,8 @@ export function readRoute(): Route {
       'radar',
       'insight',
       'shiba',
+      'if-that-day',
+      'jielei',
       'last-course',
       'gummy',
       'ink-riot',

@@ -28,6 +28,11 @@ await start(async (browser) => {
         for (const [term, ref] of [
           ['灵枢', 'ihr'],
           ['炼丹', 'danlu'],
+          ['如果那天', 'if-that-day'],
+          ['卡诺', 'if-that-day'],
+          ['借雷', 'jielei'],
+          ['Borrowed Thunder', 'jielei'],
+          ['游戏', 'if-that-day'],
           ['Agent Platform', 'agent'],
           ['简历', 'resume'],
           ['MIDI', 'chiproom'],

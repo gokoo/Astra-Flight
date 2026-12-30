@@ -32,7 +32,11 @@ const tasks = {
     payslip: 4,
     paper: 3, // Adjust screen angle, dot size and paper colour.
   },
-  games: { danlu: 4, gummy: 1, 'last-course': 1, 'ink-riot': 1 },
+  games: {
+    danlu: 4, gummy: 1, 'last-course': 1, 'ink-riot': 1,
+    'if-that-day': 4, // Draw a birthplace, make choices, revisit a scene and replay a memory.
+    jielei: 4, // Fight, choose a technique, catch lightning and take the sword trial.
+  },
   apps: { solpane: 4 },
 };
 

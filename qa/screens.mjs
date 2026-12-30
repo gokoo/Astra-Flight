@@ -191,7 +191,7 @@ await start(async (browser) => {
         await at(p, '#archive-title', mobile ? 86 : 105);
         await capture(p,'10-更多系统');
         const ids = await p.locator('.album-record').evaluateAll((els) => els.map(e=>e.id.slice(7)));
-        const featured = ['ihr','interview-agent','score','agent','perf','tongxing','chiproom','danlu'];
+        const featured = ['ihr','interview-agent','score','agent','perf','tongxing','chiproom','danlu','if-that-day','jielei'];
         assert.deepEqual([...featured,...ids].sort(),products.map(e=>e.id).sort());
         await p.locator('#record-daily .album-name').click();
         for (const item of products) {

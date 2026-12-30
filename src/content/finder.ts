@@ -1,7 +1,7 @@
 import { words as w, type Place, type Words, type FilmId, type Language } from '../core/nav';
 import { stories, flat, content } from './issue';
 import { films, stamp } from './films';
-import { catalogue } from './catalogue';
+import { catalogue, featuredGames } from './catalogue';
 import { experience } from './experience';
 import { cover, products } from './screens';
 import { email } from './profile';
@@ -94,12 +94,12 @@ const questions: Question[] = [
   },
   {
     label: w('哪几件作品能直接玩？', 'Which projects can I play?'),
-    match: /可以玩|能玩|直接玩|好玩|试玩|什么游戏|哪些游戏|caniplay|games/,
+    match: /^游戏$|^game$|可以玩|能玩|直接玩|好玩|试玩|什么游戏|哪些游戏|caniplay|games/,
     reply: w(
-      '芯音室可以演奏、编曲、导出 WAV 和 MIDI。丹炉有原游戏和四段音效，其余三款游戏在作品索引里。',
-      'Play a phrase and export audio or MIDI in Chiproom. Danlu pairs the original game with its sound design. Three more games are in the index.'
+      '想读故事，可以去《如果那天》里的卡诺吃顿夜宵。想试手感，打开《借雷》的万妖试剑。六款游戏都能在浏览器里玩，芯音室还能弹琴和编曲。',
+      'Try a story in Kano in If That Day, or catch a lightning bolt in Borrowed Thunder. All six games run in the browser. You can also play and compose in Chiproom.'
     ),
-    references: ['chiproom', 'danlu', 'gummy', 'ink-riot', 'last-course'],
+    references: [...featuredGames.map(({ id }) => id), 'danlu', 'gummy', 'ink-riot', 'last-course', 'chiproom'],
   },
   {
     label: w('你与 AI 是怎么分工的？', 'How do you work with AI?'),
@@ -191,7 +191,7 @@ const library: SearchHit[] = [
         id: 'screens-' + id,
         title: reading
           ? w(name.zh + ' · 文档预览', name.en + ' · Document')
-          : w(name.zh + ' · 系统实拍', name.en + ' · Screenshots'),
+          : w(name.zh + (featuredGames.some((g) => g.id === id) ? ' · 游戏实拍' : ' · 系统实拍'), name.en + ' · Screenshots'),
         kind: w(
           shots.length + (reading ? ' 页' : ' 张'),
           shots.length + ' ' + unit + (shots.length === 1 ? '' : 's')

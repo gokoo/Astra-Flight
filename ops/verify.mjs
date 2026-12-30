@@ -19,6 +19,10 @@ for (const product of Object.values(manifest)) {
 }
 for (const name of ['Yifei-Zhang-ZH.pdf', 'Yifei-Zhang-EN.pdf', 'media/ihr.mp4',
                     'media/phrase.zip', 'flight/swift.yfg', 'index.html']) check(name);
+for (const id of ['if-that-day', 'jielei']) {
+  assert(manifest[id]?.shots.length >= 3, id + ' gallery is incomplete');
+  check('play/' + id + '/index.html');
+}
 for (const file of readdirSync('dist', { recursive: true })) {
   assert(!file.split('/').some(s => s.startsWith('.')), file);
   assert(!/\.(?:pem|key|map|sqlite|bak|log)$/i.test(file), file);

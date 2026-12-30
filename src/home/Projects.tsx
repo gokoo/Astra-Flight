@@ -2,7 +2,8 @@ import { useLayoutEffect, useState } from 'react';
 import { Link, useSite, asset } from '../core/nav';
 import { Icon } from '../core/icon';
 import { issue, flat, duration } from '../content/issue';
-import { catalogue, shiba } from '../content/catalogue';
+import { catalogue, featuredGames, shiba } from '../content/catalogue';
+import { GamePair } from './GamePair';
 import { Experience } from '../core/Experience';
 import { experience, playUrl } from '../content/experience';
 import { assessmentDocs, pad, products } from '../content/screens';
@@ -224,6 +225,11 @@ export function Archive() {
       }
       return;
     }
+    const featured = featuredGames.some((game) => game.id === slug);
+    if (route.section === 'games' || route.section === 'studio' || featured) {
+      setTab('creative');
+      return;
+    }
     if (slug && creativeExtraIds.includes(slug)) {
       setTab('creative');
       setExtrasOpen(true);
@@ -351,6 +357,7 @@ export function Archive() {
           aria-labelledby="tab-creative"
           className="archive-panel"
         >
+          <GamePair />
           <div className="work-grid archive-cards">
             {[issue.chiproom, issue.danlu].map((s, i) => (
               <article
@@ -366,7 +373,7 @@ export function Archive() {
                 <div className="work-meta">
                   <b>{s.name[lang]}</b>
                   <span>{s.field[lang]}</span>
-                  <small className="mono">0{i + 1}</small>
+                  <small className="mono">{pad(featuredGames.length + i + 1)}</small>
                 </div>
                 <Link {...s.path} className="work-title-link">
                   <h3 className="work-title">
@@ -417,7 +424,7 @@ export function Archive() {
               <div className="work-meta">
                 <b>{t('机械飞鸟 3D', 'In Flight 3D')}</b>
                 <span>Blender · Three.js · GLSL</span>
-                <small className="mono">03</small>
+                <small className="mono">{pad(featuredGames.length + 3)}</small>
               </div>
               <Link note="flight" className="work-title-link">
                 <h3 className="work-title">

@@ -64,7 +64,7 @@ await start(async (browser) => {
       }
     }
   });
-  for (const slug of ['danlu', 'chiproom', 'gummy-pop', 'ink-riot', 'last-course']) {
+  for (const slug of ['danlu', 'chiproom', 'gummy-pop', 'ink-riot', 'last-course', 'if-that-day', 'jielei']) {
     await step('Standalone · ' + slug, async () => {
       const page = await instance(browser, slug === 'chiproom' ? 1410 : 390, 844);
       try {
