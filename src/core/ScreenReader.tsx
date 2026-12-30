@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
-import { asset, useSite } from './nav';
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
+import { asset, Link, useSite } from './nav';
+import { ihrGuide } from '../content/ihrGuide';
 import { products, documents, type Product } from '../content/screens';
 import { Icon } from './icon';
 
@@ -31,8 +32,9 @@ export function ScreenReader({ doc }: { doc: Product }) {
   const column = useRef<HTMLDivElement>(null);
   const [zoom, changeZoom] = useState(false);
   const [page, setPage] = useState(0);
+  const guide = doc === ihrGuide;
   const collection = documents.filter((item) => item.collection === doc.collection);
-  const next = collection[(collection.indexOf(doc) + 1) % collection.length];
+  const next = collection.length ? collection[(collection.indexOf(doc) + 1) % collection.length] : doc;
   const anchor = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
   useLayoutEffect(() => {
     const pos = anchor.current;
@@ -70,6 +72,19 @@ export function ScreenReader({ doc }: { doc: Product }) {
       left: 0, behavior: 'instant',
     });
   }
+  useEffect(() => {
+    if (!guide || zoom) return;
+    function turn(e: KeyboardEvent) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const delta = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+      if (!delta) return;
+      e.preventDefault();
+      goTo(page + delta);
+    }
+    document.addEventListener('keydown', turn);
+    return () => document.removeEventListener('keydown', turn);
+  }, [guide, page, zoom, doc]);
+
   function onScroll() {
     const view = column.current!;
     if (doc.shots.length < 2) return;
@@ -83,22 +98,48 @@ export function ScreenReader({ doc }: { doc: Product }) {
     if (active >= 0) setPage(active);
   }
   return (
-    <div className="report-reader">
+    <div className={guide ? 'report-reader guide-reader' : 'report-reader'}>
       <div className="player-cap">
-        <AlbumSelect product={doc.id} />
-        <h2 id="media-label">{t('完整报告', 'Full report')}</h2>
+        {!guide && <AlbumSelect product={doc.id} />}
+        <h2 id="media-label">{guide ? doc.name[lang] : t('完整报告', 'Full report')}</h2>
         <span className="duration">{page + 1} / {doc.shots.length}</span>
       </div>
+      {guide && !zoom && (
+        <nav className="guide-chapters" aria-label={t('手册目录', 'Brochure contents')}>
+          {doc.shots.map((shot, i) => (
+            <button key={shot.src} aria-current={i === page ? 'page' : undefined}
+              onClick={() => goTo(i)}>
+              <span className="mono">{String(i + 1).padStart(2, '0')}</span>
+              {shot.label[lang]}
+            </button>
+          ))}
+        </nav>
+      )}
       <div tabIndex={0} ref={column} onScroll={onScroll}
         className={'report-scroll' + (zoom ? ' is-enlarged' : '')}
         role="region" aria-label={doc.name[lang]}>
-        {doc.shots.map((shot) => (
-          <button type="button" className="report-sheet" key={shot.src} onClick={zoomAt}
-            aria-label={shot.label[lang] + ' · ' + (zoom ? t('还原', 'Fit width') : t('放大', 'Zoom in'))}>
-            <img alt={shot.caption[lang]} src={asset(shot.src)} width={shot.width} height={shot.height}
-              draggable={false} decoding="async" />
-          </button>
-        ))}
+        {doc.shots.map((shot, i) => {
+          const sheet = (
+            <button type="button" className={guide ? 'guide-leaf' : 'report-sheet'} key={shot.src} onClick={zoomAt}
+              aria-label={shot.label[lang] + ' · ' + (zoom ? t('还原', 'Fit width') : t('放大', 'Zoom in'))}>
+              <img alt={shot.caption[lang]} src={asset(shot.src)} width={shot.width} height={shot.height}
+                draggable={false} decoding="async" loading={guide && i > 1 ? 'lazy' : undefined} />
+            </button>
+          );
+          if (!guide) return sheet;
+          return (
+            <div className="report-sheet" key={shot.src}>
+              {sheet}
+              {(i === 0 || i === doc.shots.length - 1) && (
+                <Link className="guide-signature" work="ihr" aria-label={t('灵枢案例', 'Lingshu case study')} />
+              )}
+              {i === doc.shots.length - 1 && <>
+                <Link className="guide-demo" work="ihr-analysis" aria-label={t('灵枢交互分析', 'Explore the data')} />
+                <Link className="guide-contact" section="contact" aria-label={t('联系张翼飞', 'Contact Yifei')} />
+              </>}
+            </div>
+          );
+        })}
       </div>
       <div className="player-foot">
         <p aria-live="polite">{doc.shots[page].caption[lang]}</p>

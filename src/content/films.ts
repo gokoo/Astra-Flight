@@ -7,7 +7,19 @@ export interface Film {
   teaser: Words;
   work?: string;
 }
+export const seen: Film = {
+  id: 'seen',
+  file: 'seen',
+  title: w('灵枢 iHR · 被看见', 'Lingshu iHR · Seen'),
+  length: 60,
+  work: 'ihr',
+  teaser: w(
+    '新厂下月投产，谁能带队交付？',
+    'A new plant opens next month. Who can lead the rollout?'
+  ),
+};
 export const films: Film[] = [
+  seen,
   {
     id: 'ihr',
     file: 'ihr',

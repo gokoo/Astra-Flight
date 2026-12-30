@@ -28,6 +28,8 @@ async function loadSiteData() {
     export { numbers } from './src/content/numbers.ts';
     export { experience } from './src/content/experience.ts';
     export { products } from './src/content/screens.ts';
+    export { seen } from './src/content/films.ts';
+    export { ihrGuide } from './src/content/ihrGuide.ts';
   `;
   const result = await esbuild({
     stdin: { contents: entry, resolveDir: root, loader: 'ts' },
@@ -242,6 +244,8 @@ const {
   catalogue,
   numbers,
   products,
+  seen,
+  ihrGuide,
 } = data;
 
 const template = await readFile(join(dist, 'index.html'), 'utf8');
@@ -476,6 +480,24 @@ for (const story of stories) {
       },
     ];
 
+    const media = story.id === 'ihr' ? [
+      [seen.title[lang] + ' · 01:00', origin + '/media/' + seen.file + '.mp4'],
+      [ihrGuide.name[lang] + ' · PDF', origin + '/' + ihrGuide.pdf],
+    ] : [];
+    if (story.id === 'ihr') {
+      graph.push({
+        '@type': 'VideoObject',
+        '@id': canonical + '#seen',
+        name: seen.title[lang],
+        description: seen.teaser[lang],
+        contentUrl: media[0][1],
+        thumbnailUrl: origin + '/media/' + seen.file + '-film.webp',
+        inLanguage: 'zh-CN',
+        duration: 'PT1M',
+        uploadDate: '2026-12-30',
+        isPartOf: { '@id': canonical + '#article' },
+      });
+    }
     if (seo.software) {
       graph.push({
         '@type': 'SoftwareApplication',
@@ -524,6 +546,7 @@ for (const story of stories) {
             <p>${esc(seo.tldr?.[lang] || seo.description[lang])}</p>
             ${overview?.stack ? `<p>${esc(overview.stack.join(' · '))}</p>` : ''}
           </header>
+          ${media.length ? `<p id="ihr-media">${media.map(([title, url]) => `<a href="${esc(url)}">${esc(title)}</a>`).join(' · ')}</p>` : ''}
           ${mdToHtml(rawMd)}
           ${faqHtml}
           <footer>
@@ -572,6 +595,8 @@ for (const story of stories) {
       '',
       `> **${lang === 'en' ? 'TL;DR' : '核心结论'}**：${seo.tldr?.[lang] || seo.description[lang]}`,
       '',
+      ...media.map(([title, url]) => `[${title}](${url})`),
+      ...(media.length ? [''] : []),
       cleanMd,
       ...(seo.faq?.length
         ? [

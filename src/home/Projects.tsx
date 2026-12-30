@@ -101,7 +101,7 @@ function Feature({ story, index }: { story: (typeof coreWorks)[number]; index: n
         </Link>
         <p className="case-rationale">{item.lead?.[lang]}</p>
         <div className="work-actions">
-          <Experience id={story.id} />
+          <Experience id={story.id} showPressKit={story.id === 'ihr'} />
           <ReportLinks id={story.id} anchorIds />
           <Link {...story.path} section="text" className="case-more">
             {t('读项目复盘', 'Read case study')} <Icon name="right" size={15} />

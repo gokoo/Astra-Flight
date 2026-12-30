@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { experience } from '../content/experience';
-import { stamp } from '../content/films';
+import { seen, stamp } from '../content/films';
 import { Link, useSite } from './nav';
 import { Icon } from './icon';
 import '../style/experience.css';
@@ -9,14 +9,17 @@ import '../style/experience.css';
 export function Experience({
   id,
   filmFirst,
+  showPressKit,
   children,
 }: {
   id: string;
   filmFirst?: boolean;
+  showPressKit?: boolean;
   children?: ReactNode;
 }) {
   const { t, lang, openMedia, tick } = useSite();
-  const { release, film } = experience(id);
+  const { release, film: walkthrough } = experience(id);
+  const film = showPressKit ? seen : walkthrough;
   if (!release && !film && !children) return null;
   const preferFilm = (filmFirst ?? release?.kind === 'demo') && !!film;
   const filmNode = film && (
@@ -25,7 +28,7 @@ export function Experience({
       onClick={() => openMedia({ film: film.id })}
     >
       <Icon name="play" size={15} />
-      {t('看短片', 'Watch film')}
+      {showPressKit ? t('宣传片', 'Brand film') : id === 'ihr' ? t('产品实录', 'Walkthrough') : t('看短片', 'Watch film')}
       <span className="mono">{stamp(film.length)}</span>
     </button>
   );
@@ -61,6 +64,12 @@ export function Experience({
           {releaseNode}
           {filmNode}
         </>
+      )}
+      {showPressKit && (
+        <button className="experience-guide" onClick={() => openMedia({ brochure: true })}>
+          <Icon name="book" size={16} />
+          {t('产品手册', 'Brochure')}
+        </button>
       )}
       {release?.support && (
         <a href={release.support[lang]} target="_blank" rel="noopener noreferrer">

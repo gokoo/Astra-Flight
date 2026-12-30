@@ -12,6 +12,7 @@ import { Icon } from './icon';
 import { Finder } from './Finder';
 import { films, stamp } from '../content/films';
 import { products } from '../content/screens';
+import { ihrGuide } from '../content/ihrGuide';
 import { AlbumSelect, ScreenReader } from './ScreenReader';
 import '../style/media.css';
 
@@ -80,7 +81,7 @@ function FilmViewer({ id }: { id: FilmId }) {
           {t('下载影片', 'Save film')} <Icon name="download" size={15} />
         </a>
         <button onClick={() => openMedia({ film: upNext.id })} title={upNext.title[lang]}>
-          {t('下一部', 'Next film')}
+          {film.id === 'seen' ? t('产品实录', 'Walkthrough') : t('下一部', 'Next film')}
           <Icon name="right" size={16} />
         </button>
       </div>
@@ -367,12 +368,14 @@ function Modal({ view }: { view: Exclude<MediaView, { query: string }> }) {
         if (e.target === e.currentTarget) close();
       }}
     >
-      <div className={'product' in view ? 'theatre theatre-system' : 'theatre'}>
+      <div className={'product' in view || 'brochure' in view ? 'theatre theatre-system' : 'theatre'}>
         <button className="exit circle" onClick={close} aria-label={t('关闭', 'Close')}>
           <Icon name="close" size={21} />
         </button>
         {'film' in view ? (
           <FilmViewer id={view.film} key={view.film} />
+        ) : 'brochure' in view ? (
+          <ScreenReader doc={ihrGuide} />
         ) : 'product' in view ? (
           <SystemViewer key={view.product} view={view} />
         ) : (

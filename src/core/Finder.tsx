@@ -48,6 +48,10 @@ export function Finder({ initial }: { initial: string }) {
       field.current?.select();
       return;
     }
+    if (hit.brochure) {
+      openMedia({ brochure: true });
+      return;
+    }
     if (hit.film) {
       openMedia({ film: hit.film });
       return;
@@ -183,7 +187,7 @@ export function Finder({ initial }: { initial: string }) {
                 </small>
                 <Icon
                   name={
-                    hit.question ? 'right' : hit.film ? 'play' : hit.pdf ? 'download' : 'upRight'
+                    hit.question ? 'right' : hit.film ? 'play' : hit.brochure ? 'book' : hit.pdf ? 'download' : 'upRight'
                   }
                   size={15}
                 />

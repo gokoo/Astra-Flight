@@ -14,12 +14,13 @@ import { flushSync } from 'react-dom';
 export type Language = 'zh' | 'en';
 export type Words = { zh: string; en: string };
 export const words = (zh: string, en: string): Words => ({ zh, en });
-export type FilmId = 'ihr' | 'danlu' | 'power' | 'seals';
+export type FilmId = 'seen' | 'ihr' | 'danlu' | 'power' | 'seals';
 export type Place = { work?: string; note?: string; section?: string };
 type Route = Place & { lang: Language };
 export type MediaView =
   | { query: string }
   | { film: FilmId }
+  | { brochure: true }
   | { product: string; index: number }
   | { gallery: { src: string; title: Words; caption: Words }[]; index: number };
 type Site = {

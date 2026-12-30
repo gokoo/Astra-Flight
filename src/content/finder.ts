@@ -1,6 +1,7 @@
 import { words as w, type Place, type Words, type FilmId, type Language } from '../core/nav';
 import { stories, flat, content } from './issue';
 import { films, stamp } from './films';
+import { ihrGuide } from './ihrGuide';
 import { catalogue, featuredGames } from './catalogue';
 import { experience } from './experience';
 import { cover, products } from './screens';
@@ -16,6 +17,7 @@ export type SearchHit = {
   destination?: Place;
   question?: Question;
   film?: FilmId;
+  brochure?: boolean;
   pdf?: boolean;
 };
 const xiaoman = experience('tongxing').release;
@@ -164,13 +166,22 @@ const library: SearchHit[] = [
     destination: { work: 'ihr-analysis' },
     alias: 'iHR 高级分析 桑基图 桑葚图 技能矩阵 散点图 交互图表 资源调配 人才盘点 负荷 AI 智能分析 Sankey scatter allocation',
   },
+  {
+    id: ihrGuide.id,
+    brochure: true,
+    title: w('灵枢 iHR · 产品手册', 'Lingshu iHR · Product brochure'),
+    kind: w('手册 · 8 页', '8 pages · Chinese'),
+    alias: '智擎 iHR 宣传手册 宣传册 折页 画册 产品介绍 PDF Zhiqing guide brochure',
+    picture: ihrGuide.shots[0].thumb,
+  },
   ...films.map((f) => ({
     id: 'film-' + f.id,
     film: f.id,
     title: f.title,
     kind: w('影像', 'Film'),
     hint: stamp(f.length),
-    alias: f.teaser.zh + ' ' + f.teaser.en + ' 影像 film 视频 video',
+    alias: f.teaser.zh + ' ' + f.teaser.en + ' 影像 film 视频 video' +
+      (f.id === 'seen' ? ' 智擎 宣传片 品牌片 林夏 Zhiqing brand film' : ''),
     picture: 'media/' + f.file + '-film.webp',
   })),
   ...catalogue.map((e) => ({

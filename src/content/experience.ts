@@ -43,7 +43,7 @@ export function playUrl(launch: string) {
 export function experience(id: string) {
   const story = stories.find((s) => s.id === id);
   const entry = catalogue.find((e) => e.id === id);
-  const film = films.find((f) => f.work === id || (!f.work && f.id === id));
+  const film = films.find((f) => f.id === id) ?? films.find((f) => f.work === id);
   const launch = id === 'chiproom' || id === 'danlu' ? id : entry?.launch;
   const external = releases[id as keyof typeof releases];
   const release: Release | undefined = launch

@@ -12,6 +12,8 @@
 
 **下个月要组一支新团队，能从哪里调人？** 先看[灵枢 iHR 的产品案例](https://yifei.degotchi.com/?work=ihr)，再试[人员流向与技能分析](https://yifei.degotchi.com/?work=ihr-analysis)。从人员流向图选择一个业务方向，框选散点，再检查这批人覆盖哪些技能。表格与图表共用一份筛选条件，可以下载当前结果。
 
+在 [60 秒宣传片《被看见》](https://yifei.degotchi.com/work/ihr/#ihr-media)里，先看一个人做过什么，最后才知道她的岗位。也可以直接[下载 8 页产品手册](https://yifei.degotchi.com/reading/Lingshu-iHR.pdf)，从管理者、人力和员工三个角度了解灵枢。
+
 [![灵枢的交互分析，按人员流向选择业务与小组](docs/flow.jpg)](https://yifei.degotchi.com/?work=ihr-analysis)
 
 **一份评聘材料，怎样变成现场可以核实的问题？** [评聘智能体](https://yifei.degotchi.com/?work=interview-agent)展示材料、岗位能力和追问之间的关系。[评分工作台](https://yifei.degotchi.com/?work=score)可以对照报告看评委打分、汇总及签署流程。

@@ -19,6 +19,7 @@ export type IconName =
   | 'search'
   | 'structure'
   | 'check'
+  | 'book'
   | 'list'
   | 'sound'
   | 'screen'
@@ -52,6 +53,7 @@ const forms: Record<IconName, ReactNode> = {
   ),
   structure: <path d="m12 2 10 5-10 5L2 7l10-5ZM2 12l10 5 10-5M2 17l10 5 10-5" />,
   check: <path d="m3 13 6 6L21 5" />,
+  book: <path d="M12 6C9 4 5 3.5 2 4.5v14c3-1 7-.5 10 1.5 3-2 7-2.5 10-1.5v-14C19 3.5 15 4 12 6Zm0 0v14" />,
   list: <path d="M2 6h20M2 12h20M2 18h20" />,
   sound: <path d="M3 10v4m4-9v14m5-17v20m5-15v10m4-7v4" />,
   screen: <path d="M2 4h20v14H2zM9 21h6" />,

@@ -138,7 +138,7 @@ const scenarios = {
   films: async (p) => {
     await click(p, '#case-ihr .experience-film');
     await p.locator('dialog[open]').waitFor();
-    for (const src of ['ihr', 'kiln', 'power', 'seals']) {
+    for (const src of ['seen', 'ihr', 'kiln', 'power', 'seals']) {
       await p.waitForFunction((src) => {
         const v = document.querySelector('dialog video');
         return (
@@ -156,13 +156,19 @@ const scenarios = {
       await p.waitForFunction(() =>
         Array.from(document.querySelector('video').textTracks).every((t) => t.cues?.length > 0)
       );
+      if (src === 'seen') {
+        assert.equal(stats[1], 1920);
+        assert(Math.abs(stats[0] - 60) < 0.1);
+        assert.equal(await p.locator('dialog a[download]').getAttribute('href'), '/media/seen.mp4');
+        await photo(p, '07-seen');
+      }
       if (src === 'ihr') await photo(p, '07-movie');
       if (src !== 'seals') await click(p, 'dialog .player-foot button');
     }
     await p.keyboard.press('Escape');
     await p.locator('dialog').waitFor({ state: 'detached' });
     await spot(p, 'works');
-    await click(p, '#case-ihr .work-actions button');
+    await click(p, '#case-ihr .experience-film');
     await p.locator('dialog video').waitFor();
     await p.locator('dialog .player-foot a').first().click();
     await p.locator('.read-ihr').waitFor();

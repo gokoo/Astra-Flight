@@ -70,7 +70,7 @@ await start(async (browser) => {
         hash(await readFile('public/' + path))
       );
     }
-    const films = ['ihr', 'kiln', 'power', 'seals'];
+    const films = ['seen', 'ihr', 'kiln', 'power', 'seals'];
     for (const file of films) {
       const path = 'media/' + file + '.mp4';
       const head = await asset(path, { method: 'HEAD' });

@@ -27,6 +27,10 @@ await start(async (browser) => {
         await photo(p, 'answer-' + width);
         for (const [term, ref] of [
           ['灵枢', 'ihr'],
+          ['被看见', 'film-seen'],
+          ['宣传片', 'film-seen'],
+          ['产品手册', 'ihr-brochure'],
+          ['brochure', 'ihr-brochure'],
           ['炼丹', 'danlu'],
           ['如果那天', 'if-that-day'],
           ['卡诺', 'if-that-day'],
@@ -98,6 +102,12 @@ await start(async (browser) => {
         await p.locator('[data-target=screens-signed]').click();
         await p.locator('#record-signed').waitFor();
         await p.waitForURL((url) => url.hash === '#record-signed');
+        await p.keyboard.press('/');
+        await input.fill('产品手册');
+        await p.locator('[data-target=ihr-brochure]').click();
+        await p.locator('.guide-reader').waitFor();
+        await p.keyboard.press('Escape');
+        await p.locator('dialog').waitFor({ state: 'detached' });
         await p.keyboard.press('/');
         await input.fill('film-ihr');
         await p.locator('[data-target=film-ihr]').click();

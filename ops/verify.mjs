@@ -24,6 +24,18 @@ for (const name of ['Yifei-Zhang-ZH.pdf', 'Yifei-Zhang-EN.pdf', 'media/ihr.mp4',
                     'en/index.html', 'robots.txt', 'sitemap.xml', 'llms.txt',
                     'llms-full.txt', 'rss.xml', 'rss-en.xml',
                     'work/ihr/index.html', 'work/ihr/index.md']) check(name);
+for (const suffix of ['.mp4', '-film.webp', '-strip.webp', '-zh.vtt', '-en.vtt']) check('media/seen' + suffix);
+check('reading/Lingshu-iHR.pdf');
+for (let i = 1; i <= 8; i++) {
+  check('reading/ihr/0' + i + '.webp');
+  if (i <= 3) check('reading/ihr/0' + i + '-small.webp');
+}
+for (const prefix of ['', 'en/']) {
+  for (const ext of ['html', 'md']) {
+    const story = readFileSync(check(prefix + 'work/ihr/index.' + ext), 'utf8');
+    for (const path of ['media/seen.mp4', 'reading/Lingshu-iHR.pdf']) assert(story.includes(path), prefix + path);
+  }
+}
 for (const id of ['if-that-day', 'jielei']) {
   assert(manifest[id]?.shots.length >= 3, id + ' gallery is incomplete');
   const page = readFileSync(check('play/' + id + '/index.html'), 'utf8');

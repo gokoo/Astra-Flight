@@ -12,6 +12,7 @@ import { Link, useSite, asset, href } from '../core/nav';
 import { Icon } from '../core/icon';
 import { Mark } from '../core/Shell';
 import { Experience } from '../core/Experience';
+import { LingshuMedia } from './LingshuMedia';
 import { ScreenSeries, ReportLinks } from '../core/Screens';
 import { Copy } from './Copy';
 import { content, duration, flat, issue, type Story } from '../content/issue';
@@ -110,6 +111,7 @@ function EditionTop({ story }: { story: Story }) {
         <h1 tabIndex={-1}>{flat(story.title[lang])}</h1>
         <ProjectOverview story={story} />
       </div>
+      {id === 'ihr' && <LingshuMedia />}
       {!!products[id]?.shots.length && (
         <div className="reader-screens" id="project-screens" data-reading-anchor>
           <ScreenSeries id={id} />
@@ -442,7 +444,7 @@ export function Reader({ story }: { story: Story }) {
                 {story.id === 'ihr' && (
                   <button className="product-film" onClick={() => openMedia({ film: 'ihr' })}>
                     <Icon name="play" size={14} />
-                    {t('产品短片', 'Product film')} <small>02:26</small>
+                    {t('产品实录', 'Walkthrough')} <small>02:26</small>
                   </button>
                 )}
               </div>
