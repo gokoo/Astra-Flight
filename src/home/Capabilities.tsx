@@ -6,7 +6,7 @@ import { experience } from '../content/experience';
 import '../style/capabilities.css';
 
 export function Capabilities() {
-  const { t, lang, tick, openMedia } = useSite();
+  const { t, lang, tick } = useSite();
   return (
     <section
       id="capabilities"
@@ -16,6 +16,7 @@ export function Capabilities() {
       <div className="running-head">
         <h2 className="section-title" id="capability-title">
           {t('能力、技术栈与合作方式', 'Capabilities & how we can work together')}
+          <span className="arrival" aria-hidden="true" />
         </h2>
         {lang === 'zh' && (
           <span className="running-en mono" aria-hidden="true">
@@ -33,18 +34,13 @@ export function Capabilities() {
 
       <div id="about" className="profile-bar">
         <p className="profile-bio">{profileSnapshot.bio[lang]}</p>
-        <div className="profile-examples">
-          {profileSnapshot.examples.map(({ product, index, label }) => (
-            <button type="button" key={product} onClick={() => openMedia({ product, index })}>
-              {label[lang]} <Icon name="expand" size={14} />
-            </button>
-          ))}
+        <div className="profile-meta-row">
+          <div className="stack-pills" aria-label={t('核心技术栈', 'Core stack')}>
+            {profileSnapshot.stack.map((tech) => (
+              <span key={tech}>{tech}</span>
+            ))}
+          </div>
           <Resume />
-        </div>
-        <div className="stack-pills" aria-label={t('核心技术栈', 'Core stack')}>
-          {profileSnapshot.stack.map((tech) => (
-            <span key={tech}>{tech}</span>
-          ))}
         </div>
       </div>
 
@@ -85,7 +81,13 @@ export function Capabilities() {
         ))}
       </div>
 
-      <p className="boundary-note">{profileSnapshot.boundary[lang]}</p>
+      <div className="boundary-note">
+        <span>{profileSnapshot.boundary[lang]}</span>
+        <Link section="contact" className="boundary-link" onPointerEnter={() => tick('touch')}>
+          {t('直接联系我', 'Get in touch')}
+          <Icon name="upRight" size={14} />
+        </Link>
+      </div>
     </section>
   );
 }

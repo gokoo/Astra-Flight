@@ -9,6 +9,8 @@ import { pipeline } from 'node:stream';
 
 const types = {
   '.html': 'text/html; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
   '.py': 'text/plain; charset=utf-8',
@@ -67,10 +69,16 @@ export async function listen(port = 6278, folder = defaultRoot) {
         path.includes('\\')
       )
         return fail(404);
-      const dest = join(root, path, path.endsWith('/') ? 'index.html' : '');
-      const resolved = await realpath(dest);
+      let dest = join(root, path, path.endsWith('/') ? 'index.html' : '');
+      let resolved = await realpath(dest);
       if (!resolved.startsWith(root + sep)) return fail(404);
-      const file = await stat(resolved);
+      let file = await stat(resolved);
+      if (file.isDirectory()) {
+        dest = join(resolved, 'index.html');
+        resolved = await realpath(dest);
+        if (!resolved.startsWith(root + sep)) return fail(404);
+        file = await stat(resolved);
+      }
       if (!file.isFile()) return fail(404);
       const tag = '"' + file.size.toString(16) + '-' + Math.floor(file.mtimeMs).toString(16) + '"';
       res.setHeader('ETag', tag);

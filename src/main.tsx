@@ -11,28 +11,50 @@ import { Gallery, Writing, Archive } from './home/Projects';
 import { About } from './home/About';
 import { FlightLab } from './work/FlightLab';
 import { findStory, flat } from './content/issue';
+import { articleSeo, canonicalUrl, homeSeo, SITE_ORIGIN, specialSeo } from './content/seo';
+import { products } from './content/screens';
 import { Reader } from './reading/Reader';
 const Explorer = lazy(() => import('./studies/talent/Explorer'));
+function setMeta(selector: string, attr: 'content' | 'href', value: string) {
+  document.querySelector(selector)?.setAttribute(attr, value);
+}
 function Site() {
   const { route, lang, t } = useSite();
   const analysis = route.work === 'ihr-analysis';
   const lab = route.note === 'flight';
   const story = findStory(route);
-  const title = analysis ? t('灵枢 · 交互分析', 'Lingshu · Interactive study') : lab ? t('机械飞鸟', 'In Flight') : story ? flat(story.title[lang]) : '';
-  const desc =
-    story?.intro[lang] ||
-    t(
-      '张翼飞的项目与文章。灵枢 iHR、衡绩、AgentPlatform、同行，以及声音、游戏与影像。',
-      'Yifei Zhang’s portfolio of software, research, teaching, music, games and films.'
-    );
+  const seo = analysis
+    ? specialSeo['ihr-analysis']
+    : lab
+      ? specialSeo.flight
+      : story
+        ? articleSeo[story.id]
+        : homeSeo;
+  const pageTitle = seo.seoTitle[lang] || (story ? flat(story.title[lang]) : t('张翼飞 · Yifei Zhang', 'Yifei Zhang · Work and writing'));
+  const desc = seo.description[lang] || story?.intro[lang] || homeSeo.description[lang];
+  const place = analysis ? { work: 'ihr-analysis' } : lab ? { note: 'flight' } : story ? story.path : {};
+  const url = canonicalUrl(place, lang);
+  const shot = story ? products[story.id]?.shots[0]?.preview : undefined;
+  const ogImg = SITE_ORIGIN + '/' + (seo.ogImage || shot || 'media/ihr-film.webp').replace(/^\//, '');
   useLayoutEffect(() => {
-    const name = lang === 'zh' ? '张翼飞' : 'Yifei Zhang';
-    document.title = title
-      ? title + ' · ' + name
-      : t('张翼飞 · Yifei Zhang', 'Yifei Zhang · Work and writing');
-    document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
+    document.title = pageTitle;
+    setMeta('meta[name="description"]', 'content', desc);
+    setMeta('meta[name="keywords"]', 'content', seo.keywords[lang].join(', '));
+    setMeta('link[rel="canonical"]', 'href', url);
+    setMeta('link[rel="alternate"][hreflang="zh-CN"]', 'href', canonicalUrl(place, 'zh'));
+    setMeta('link[rel="alternate"][hreflang="en"]', 'href', canonicalUrl(place, 'en'));
+    setMeta('link[rel="alternate"][hreflang="x-default"]', 'href', canonicalUrl(place, 'zh'));
+    setMeta('meta[property="og:type"]', 'content', story ? 'article' : 'website');
+    setMeta('meta[property="og:url"]', 'content', url);
+    setMeta('meta[property="og:title"]', 'content', pageTitle);
+    setMeta('meta[property="og:description"]', 'content', desc);
+    setMeta('meta[property="og:image"]', 'content', ogImg);
+    setMeta('meta[property="og:locale"]', 'content', lang === 'zh' ? 'zh_CN' : 'en_US');
+    setMeta('meta[name="twitter:title"]', 'content', pageTitle);
+    setMeta('meta[name="twitter:description"]', 'content', desc);
+    setMeta('meta[name="twitter:image"]', 'content', ogImg);
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  }, [title, desc, lang, t]);
+  }, [pageTitle, desc, lang, url, ogImg, story, seo]);
   return (
     <>
       {!story && !analysis && <Header />}
@@ -48,8 +70,8 @@ function Site() {
         ) : (
           <>
             <Hero />
-            <Gallery />
             <Capabilities />
+            <Gallery />
             <Writing />
             <Archive />
             <About />

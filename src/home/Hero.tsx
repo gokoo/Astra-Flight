@@ -402,17 +402,20 @@ function Aviary({ opened, toggle }: { opened: boolean; toggle: () => void }) {
 function ProjectNumbers() {
   const { t } = useSite();
   return (
-    <div className="hero-numbers" role="group" aria-label={t('项目概况', 'Work in numbers')}>
+    <div className="hero-numbers" role="group" aria-label={t('实际业务规模与项目概况', 'Production scale and portfolio')}>
       <p className="hero-totals">
-        <span><strong>{numbers.projects}</strong> {t('个项目', 'projects')}</span>
         <span>
-          {t('约 ', '≈')}<strong>{numbers.useCases}</strong> {t('个用例', 'use cases')}
+          <strong>{numbers.reviews}</strong> {t('场评聘', 'panel reviews')}
         </span>
         <span>
-          {t('平均交付 ', 'Avg. delivery ')}<strong>{numbers.averageDays}</strong> {t('天', 'days')}
+          <strong>{numbers.dossiers}+</strong> {t('份评审材料', 'review dossiers')}
+        </span>
+        <span>
+          <strong>{numbers.trainees.toLocaleString('en-US')}</strong> {t('人次 AI 培训', 'AI trainees')}
         </span>
       </p>
       <ul className="hero-breakdown">
+        <li>{numbers.projects} {t('个项目', 'projects')}</li>
         <li>{numbers.systems} {t('套大型系统', 'large systems')}</li>
         <li>{numbers.tools} {t('款工具', 'tools')}</li>
         <li>{numbers.games} {t('款游戏', 'games')}</li>

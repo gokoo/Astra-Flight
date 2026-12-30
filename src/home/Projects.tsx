@@ -6,23 +6,53 @@ import { catalogue, featuredGames, shiba } from '../content/catalogue';
 import { GamePair } from './GamePair';
 import { Experience } from '../core/Experience';
 import { experience, playUrl } from '../content/experience';
-import { assessmentDocs, pad, products } from '../content/screens';
+import { pad, products } from '../content/screens';
 import { ScreenSeries, ReportLinks } from '../core/Screens';
 import '../style/works.css';
 import '../style/exhibition.css';
 
 const coreWorks = [issue.ihr, issue['interview-agent'], issue.score, issue.perf, issue.agent, issue.tongxing];
+// Curated non-overlapping highlights per homepage card (full albums remain 1 click away in the viewer).
+const homePicks: Partial<Record<string, number[]>> = {
+  ihr: [0, 1, 2, 11, 19, 23],
+  'interview-agent': [0, 1, 3, 4],
+  score: [12, 13, 8, 9, 0],
+  perf: [0, 1, 2, 5],
+  agent: [0, 1, 3, 4],
+  tongxing: [0, 1, 2, 4],
+};
+// Keep default notes completely distinct from coreWorks above so links don't repeat.
 const primaryNotes = [
   issue.audit,
-  issue['interview-agent'],
   issue.priority,
   issue.retrieval,
-  issue.score,
+  issue.workload,
+  issue.paper,
 ];
-const extraNotes = [issue.workload, issue.paper, issue.chiproom, issue.danlu];
+const extraNotes = [issue['interview-agent'], issue.score, issue.chiproom, issue.danlu];
 const allNotes = [...primaryNotes, ...extraNotes];
 
-const systemIds = ['daily', 'monthly', 'decision', 'people', 'excel', 'headcount', 'salary', 'severance', 'payslip', 'infra', 'insight', 'kaiwu', 'sift', 'solpane', 'radar', 'vote', 'meal', 'ledger'].filter((id) => products[id]);
+// Put flagship independent & AI products first when opening the systems catalog.
+const systemIds = [
+  'solpane',
+  'sift',
+  'infra',
+  'kaiwu',
+  'radar',
+  'decision',
+  'salary',
+  'insight',
+  'daily',
+  'monthly',
+  'people',
+  'headcount',
+  'excel',
+  'severance',
+  'payslip',
+  'vote',
+  'meal',
+  'ledger',
+].filter((id) => products[id]);
 const creativeExtraIds = ['gummy', 'last-course', 'ink-riot', 'shiba'];
 
 function RunningHead({
@@ -72,42 +102,14 @@ function Feature({ story, index }: { story: (typeof coreWorks)[number]; index: n
         <p className="case-rationale">{item.lead?.[lang]}</p>
         <div className="work-actions">
           <Experience id={story.id} />
-          <ReportLinks id={story.id} />
+          <ReportLinks id={story.id} anchorIds />
           <Link {...story.path} section="text" className="case-more">
             {t('读项目复盘', 'Read case study')} <Icon name="right" size={15} />
           </Link>
         </div>
       </div>
-      <ScreenSeries id={story.id} />
+      <ScreenSeries id={story.id} pick={homePicks[story.id]} />
     </article>
-  );
-}
-
-function ReportShelf() {
-  const { t, lang, openMedia } = useSite();
-  return (
-    <section className="report-shelf" aria-labelledby="reports-title" id="reports">
-      <div className="report-heading">
-        <h3 id="reports-title">{t('评聘报告', 'Interview reports')}</h3>
-        <p>{t('对照同一份材料，查看评委的追问和候选人面试前后的反馈。','See how the panel’s questions relate to the feedback before and after the interview.')}</p>
-      </div>
-      <div className="report-collection">
-        {assessmentDocs.map((doc) => (
-          <button key={doc.id} type="button" id={'record-' + doc.id} className="report-link"
-            onClick={() => openMedia({ product: doc.id, index: 0 })}>
-            <span className="report-cover">
-              <img alt="" src={asset(products['interview-agent'].shots.find((shot) => shot.report === doc.id)?.thumb ?? doc.shots[0].thumb)} loading="lazy" />
-            </span>
-            <span className="report-title">{doc.name[lang]} <Icon name="expand" size={14} /></span>
-            <span className="report-length mono">
-              {doc.shots.length > 1
-                ? t('全 ' + doc.shots.length + ' 页', doc.shots.length + ' pages')
-                : t('读完整长页', 'Read full page')}
-            </span>
-          </button>
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -116,14 +118,10 @@ export function Gallery() {
   return (
     <section id="works" className="exhibition frame" aria-labelledby="works-title">
       <RunningHead id="works-title" title={t('代表作品', 'Selected work')}
-        label={t('SELECTED WORK', 'FIELDWORK')} serial={'01 — ' + pad(coreWorks.length)} arrival />
+        label={t('SELECTED WORK', 'FIELDWORK')} serial={'01 — ' + pad(coreWorks.length)} />
       <div className="casebook">
-        {coreWorks.slice(0,3).map((story, index) => (
+        {coreWorks.map((story, index) => (
           <Feature key={story.id} story={story} index={index} />
-        ))}
-        <ReportShelf />
-        {coreWorks.slice(3).map((story, index) => (
-          <Feature key={story.id} story={story} index={index + 3} />
         ))}
       </div>
       <Link section="index" className="case-archive-link">

@@ -39,11 +39,6 @@ export const profileSnapshot = {
     '我在人力资源一线做产品。谁做过类似项目，最近又有空？面试时，哪段经历值得追问？改了分，原先的签字还算数吗？我从这些问题出发，和使用者梳理规则，再设计界面、编写代码。',
     'I build products from questions I encounter in HR. Who has time and relevant experience? What should a panel ask? Is a signature valid after a score changes? I work through the rules with users, design the interface and build the software.'
   ),
-  examples: [
-    { product: 'ihr', index: 19, label: w('六人组队方案', 'Six-person team') },
-    { product: 'feedback', index: 0, label: w('面试前反馈', 'Interview prep') },
-    { product: 'signed', index: 0, label: w('五页签署结果', 'Signed score sheets') },
-  ],
   stack: [
     'Python · AST',
     'TypeScript · React',

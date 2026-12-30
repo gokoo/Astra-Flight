@@ -621,6 +621,23 @@ html:has(.monograph) {
 .postscript details {
   border-bottom: 0;
 }
+.postscript details + details {
+  border-top: 1px solid var(--hair);
+}
+.faq-list {
+  padding: 0 0 14px;
+  display: grid;
+  gap: 12px;
+}
+.faq-item dt {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.faq-item dd {
+  margin: 0;
+  color: var(--read-dim);
+}
 .postscript summary {
   display: flex;
   align-items: center;

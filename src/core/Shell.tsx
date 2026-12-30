@@ -4,8 +4,8 @@ import { Icon, Magnet } from './icon';
 
 import { findStory } from '../content/issue';
 export const navigation = [
+  ['capabilities', '能力与合作', 'How I help'],
   ['works', '作品', 'Work'],
-  ['capabilities', '能力', 'How I help'],
   ['writing', '笔记与实验', 'Notes & Lab'],
   ['contact', '联系', 'Contact'],
 ] as const;

@@ -140,7 +140,7 @@ const checks = {
     await p.waitForTimeout(360);
     assert.equal(
       await p.locator('.contents [aria-current]').getAttribute('href'),
-      '/?work=ihr#part-3'
+      '/work/ihr/#part-3'
     );
     const top = await p.locator('#part-3').evaluate((el) => el.getBoundingClientRect().top);
     assert(top > 65 && top < 160, 'chapter start ' + top);
@@ -344,7 +344,7 @@ const checks = {
       ['danlu', 'sounds'],
     ]) {
       await ready(p, '#studio');
-      const c = p.locator('#studio a[href*="work=' + id + '#' + section + '"]');
+      const c = p.locator('#studio a[href*="/work/' + id + '/#' + section + '"]');
       assert.equal(await c.count(), 1);
       await c.click();
       await p.waitForTimeout(650);

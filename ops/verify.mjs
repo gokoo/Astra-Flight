@@ -20,7 +20,10 @@ for (const product of Object.values(manifest)) {
   for (const doc of [product.pdf, product.workbook]) if (doc) check(doc);
 }
 for (const name of ['Yifei-Zhang-ZH.pdf', 'Yifei-Zhang-EN.pdf', 'media/ihr.mp4',
-                    'media/phrase.zip', 'flight/swift.yfg', 'index.html']) check(name);
+                    'media/phrase.zip', 'flight/swift.yfg', 'index.html',
+                    'en/index.html', 'robots.txt', 'sitemap.xml', 'llms.txt',
+                    'llms-full.txt', 'rss.xml', 'rss-en.xml',
+                    'work/ihr/index.html', 'work/ihr/index.md']) check(name);
 for (const id of ['if-that-day', 'jielei']) {
   assert(manifest[id]?.shots.length >= 3, id + ' gallery is incomplete');
   const page = readFileSync(check('play/' + id + '/index.html'), 'utf8');
@@ -48,6 +51,6 @@ for (const file of readdirSync('dist', { recursive: true })) {
 }
 const html = readFileSync('dist/index.html', 'utf8');
 assert.match(html, /https:\/\/yifei\.degotchi\.com\//);
-for (const [,asset] of html.matchAll(/(?:href|src)="\.\/(assets\/[^"]+)"/g)) check(asset);
-assert.match(html, /\.\/assets\/index-.*\.js/);
-console.log('Verified', paths.size, 'full-size images, previews, reports and linked assets.');
+for (const [,asset] of html.matchAll(/(?:href|src)="(?:\.\/|\/)(assets\/[^"]+)"/g)) check(asset);
+assert.match(html, /(?:\.\/|\/)assets\/index-.*\.js/);
+console.log('Verified', paths.size, 'full-size images, previews, reports, SEO/GEO files and linked assets.');

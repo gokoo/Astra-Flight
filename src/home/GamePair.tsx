@@ -45,7 +45,7 @@ export function GamePair() {
                 {sample[lang]} <Icon name="upRight" size={15} />
               </a>
               <button type="button" className="work-read game-album" onClick={() => view(0)}
-                aria-label={name + ' · ' + t('查看全部实拍', 'All screens')}>
+                aria-label={name + ' · ' + t(shots.length + ' 张实拍', shots.length + ' screens')}>
                 <Icon name="expand" size={15} />{t(shots.length + ' 张实拍', shots.length + ' screens')}
               </button>
             </div>

@@ -44,22 +44,34 @@ export function asset(path: string) {
   return import.meta.env.BASE_URL + path.replace(/^\//, '');
 }
 export function href(route: Route) {
-  const params = new URLSearchParams();
-  if (route.lang === 'en') params.set('lang', 'en');
-  if (route.work) params.set('work', route.work);
-  else if (route.note) params.set('note', route.note);
-  return (
-    location.pathname +
-    (params.size ? '?' + params.toString() : '') +
-    (route.section ? '#' + encodeURIComponent(route.section) : '')
-  );
+  const prefix = route.lang === 'en' ? '/en' : '';
+  const path = route.work
+    ? `${prefix}/work/${encodeURIComponent(route.work)}/`
+    : route.note
+      ? `${prefix}/note/${encodeURIComponent(route.note)}/`
+      : prefix
+        ? `${prefix}/`
+        : '/';
+  return path + (route.section ? '#' + encodeURIComponent(route.section) : '');
 }
 export function readRoute(): Route {
   const q = new URLSearchParams(location.search);
-  const lang = q.get('lang') === 'en' ? 'en' : 'zh';
-  const work = q.get('work') || undefined,
-    note = work ? undefined : q.get('note') || undefined;
-  let section = q.has('profile') ? 'about' : location.hash.slice(1);
+  const segs = location.pathname.replace(/\/index\.html$/i, '').split('/').filter(Boolean);
+  let lang: Language = q.get('lang') === 'en' ? 'en' : 'zh';
+  let idx = 0;
+  if (segs[0] === 'en') {
+    lang = 'en';
+    idx = 1;
+  }
+  let work = q.get('work') || undefined;
+  let note = work ? undefined : q.get('note') || undefined;
+  if (!work && !note && segs.length >= idx + 2) {
+    const kind = segs[idx];
+    const slug = decodeURIComponent(segs[idx + 1]);
+    if (kind === 'work') work = slug;
+    else if (kind === 'note' || kind === 'notes') note = slug;
+  }
+  let section = q.has('profile') ? 'about' : decodeURIComponent(location.hash.slice(1));
   if (
     !section &&
     work &&

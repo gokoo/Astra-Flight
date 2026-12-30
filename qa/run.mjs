@@ -4,7 +4,7 @@ import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const requested = process.argv.slice(2);
-const suites = ['linked', 'games', 'screens', 'talent', 'flows', 'lab', 'studies', 'finder', 'editorial', 'access', 'layout'];
+const suites = ['linked', 'seo', 'games', 'screens', 'talent', 'flows', 'lab', 'studies', 'finder', 'editorial', 'access', 'layout'];
 if (requested.some((file) => !suites.includes(file)))
   throw Error('Valid tests: ' + suites.join(', '));
 const server = process.env.SITE_URL ? null : await listen(0);

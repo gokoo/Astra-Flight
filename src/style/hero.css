@@ -835,6 +835,15 @@
     transform: rotate(-118deg);
   }
 }
+@media (max-width: 520px) {
+  .hero-breakdown {
+    font-size: 12.5px;
+    row-gap: 4px;
+  }
+  .hero-breakdown li + li::before {
+    margin-inline: 0.48em;
+  }
+}
 @media (max-width: 365px) {
   .hero-totals {
     column-gap: 0.8em;
@@ -843,7 +852,7 @@
     font-size: 1.55em;
   }
   .hero-breakdown li + li::before {
-    margin-inline: 0.45em;
+    margin-inline: 0.36em;
   }
   .hero-links,
   .hero-links:lang(en) {

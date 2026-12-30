@@ -109,12 +109,20 @@
 .foot-rule .top-sound {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
   color: var(--ink);
 }
 .foot-rule .top-sound .magnet {
   height: auto;
   min-width: 0;
   gap: 8px;
+  white-space: nowrap;
+}
+.foot-rule .motion-switch,
+.foot-rule .return-top {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .foot-rule .top-sound[aria-pressed='true'] {
   color: var(--ink);

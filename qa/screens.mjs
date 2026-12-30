@@ -106,10 +106,10 @@ await start(async (browser) => {
         await capture(p,'05-单元绩效');
       });
       await step(prefix + 'uncropped documents, zoom and last page', async () => {
-        await ready(p,'#reports');
-        await at(p,'#reports',mobile ? 8 : 70);
+        await ready(p,'#case-interview-agent');
+        await at(p,'#case-interview-agent',mobile ? 8 : 70);
         await capture(p,'06-评聘报告原件');
-        assert.equal(await p.locator('#reports .report-link').count(),reports.filter((item) => item.collection !== 'analysis').length);
+        assert.equal(await p.locator('#record-judge, #record-feedback, #record-post, #record-signed').count(),reports.filter((item) => item.collection !== 'analysis').length);
         await p.locator('#record-judge').click();
         for (const doc of reports) {
           if (doc.id !== 'judge') await p.locator('.album-select select').selectOption(doc.id);

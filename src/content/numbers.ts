@@ -48,5 +48,7 @@ export const numbers = {
   games: Object.keys(tasks.games).length,
   apps: Object.keys(tasks.apps).length,
   useCases: Math.floor(projects.reduce((sum, count) => sum + count, 0) / 10) * 10,
-  averageDays: 7,
+  reviews: 474,
+  dossiers: 400,
+  trainees: 2800,
 };

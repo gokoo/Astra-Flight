@@ -98,7 +98,7 @@ function exhibitionFiles() {
 }
 
 export default defineConfig({
-  base: './',
+  base: process.env.FLIGHT_RELATIVE ? './' : '/',
   plugins: [react(), exhibitionFiles()],
   build: {
     target: 'es2022',

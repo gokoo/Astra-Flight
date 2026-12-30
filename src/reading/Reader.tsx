@@ -17,6 +17,7 @@ import { Copy } from './Copy';
 import { content, duration, flat, issue, type Story } from '../content/issue';
 import { overviews } from '../content/practice';
 import { products } from '../content/screens';
+import { articleSeo } from '../content/seo';
 import { references } from './references';
 import { Illustration, numbered } from './Figures';
 import Keys from '../studies/Keys';
@@ -412,6 +413,22 @@ export function Reader({ story }: { story: Story }) {
                 </p>
               </div>
             </details>
+            {articleSeo[story.id]?.faq?.length ? (
+              <details className="postscript-faq">
+                <summary>
+                  {t('延伸问答', 'Questions & answers')}
+                  <Icon name="down" size={16} />
+                </summary>
+                <dl className="faq-list">
+                  {(articleSeo[story.id]?.faq ?? []).map((item) => (
+                    <div className="faq-item" key={item.q[lang]}>
+                      <dt>{item.q[lang]}</dt>
+                      <dd>{item.a[lang]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+            ) : null}
             {collection.includes(story.id) && (
               <div className="reader-extras">
                 <a

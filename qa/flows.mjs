@@ -80,16 +80,16 @@ const scenarios = {
     assert.equal(await p.locator('#capabilities .engage-card').count(), 3);
     assert.equal(await p.locator('#capabilities .stack-pills span').count(), 6);
     assert.equal(await p.locator('#capabilities .boundary-note').count(), 1);
-    await click(p, '#capabilities a[href*="work=ihr"]');
+    await click(p, '#capabilities a[href*="ihr"]');
     await p.locator('#overview').waitFor();
     assert.equal(await p.locator('#overview .visit-project').count(),0);
-    assert((await p.locator('#overview .explore-data').getAttribute('href')).includes('work=ihr-analysis'));
+    assert((await p.locator('#overview .explore-data').getAttribute('href')).includes('ihr-analysis'));
     await click(p, '.reader-contact a, a.reader-contact');
     await p.locator('#contact').waitFor();
     assert.equal(await p.locator('#contact .contact-checklist').count(), 0);
     const address = await p.locator('#contact .contact-address').innerText();
     assert.equal(await p.locator('#contact .contact-address').getAttribute('href'), 'mailto:' + address.trim());
-    assert.equal(await p.locator('#contact .download-cv').getAttribute('href'), './Yifei-Zhang-ZH.pdf');
+    assert.equal(await p.locator('#contact .download-cv').getAttribute('href'), '/Yifei-Zhang-ZH.pdf');
   },
   gallery: async (p) => {
     await spot(p, 'works');
@@ -197,6 +197,7 @@ const scenarios = {
     await settle(p);
     assert(Math.abs((await p.evaluate(() => scrollY)) - yAtClick) < 3);
     await aligned(p, 'writing');
+    await click(p, '.notes-more');
     await click(p, '#read-interview-agent');
     await p.locator('.read-interview-agent').waitFor();
     await settle(p);
