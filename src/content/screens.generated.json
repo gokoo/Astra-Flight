@@ -1,0 +1,2545 @@
+{
+  "ihr": {
+    "id": "ihr",
+    "name": {
+      "zh": "灵枢 iHR",
+      "en": "Lingshu iHR"
+    },
+    "heading": {
+      "zh": "963 条负荷预警，\n该从哪里借人？",
+      "en": "With 963 workload alerts, who can join a new team?"
+    },
+    "lead": {
+      "zh": "1,119 人里，963 人触发了负荷预警。我沿着项目投入和考勤记录往回查，发现其中 959 人只有 16 天记录。先核实算式里的分母，再对照技能、排期和替补，才能决定从哪儿调人。",
+      "en": "In a sample of 1,119 people, 963 triggered workload alerts. Of those, 959 had just 16 days of attendance records. I checked the denominator before comparing skills, availability and backup options."
+    },
+    "pair": [
+      0,
+      1,
+      2
+    ],
+    "shots": [
+      {
+        "src": "screens/ihr/7276fce13bed.webp",
+        "preview": "screens/ihr/7276fce13bed-1560.webp",
+        "thumb": "screens/ihr/7276fce13bed-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "部门与技能流向",
+          "en": "From team to skills"
+        },
+        "caption": {
+          "zh": "四层各有 1,119 人。沿着 56 条连线，对照部门、岗位、主技能和年度投入分档。",
+          "en": "Each stage counts 1,119 people. Follow the 56 connections from departments through roles and skills to project days."
+        }
+      },
+      {
+        "src": "screens/ihr/29534ee62dea.webp",
+        "preview": "screens/ihr/29534ee62dea-1560.webp",
+        "thumb": "screens/ihr/29534ee62dea-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "投入与评委观察",
+          "en": "Allocation and reviews"
+        },
+        "caption": {
+          "zh": "每人一个点，用 138 人天和 72.4% 两条中位线圈出先核对排期的 264 人。",
+          "en": "One dot per person. The medians of 138 project days and 72.4% put 264 people in the group whose schedules need checking first."
+        }
+      },
+      {
+        "src": "screens/ihr/0ef3cf397d9b.webp",
+        "preview": "screens/ihr/0ef3cf397d9b-1560.webp",
+        "thumb": "screens/ihr/0ef3cf397d9b-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "技能矩阵",
+          "en": "Skill matrix"
+        },
+        "caption": {
+          "zh": "把 1,532 条技能记录放到 11 个部门和 22 项技能里，逐格统计达到熟练的人数。",
+          "en": "The grid counts proficient staff across 11 departments and 22 skills, based on 1,532 skill records."
+        }
+      },
+      {
+        "src": "screens/ihr/e90d0e2cac77.webp",
+        "preview": "screens/ihr/e90d0e2cac77-1560.webp",
+        "thumb": "screens/ihr/e90d0e2cac77-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "复核预警",
+          "en": "Checking the denominator"
+        },
+        "caption": {
+          "zh": "同样覆盖三个月，记录 16 天和 39 天的两组，负荷预警分别命中 959 人和 4 人。",
+          "en": "Both groups span the same quarter. The 16-day and 39-day samples produced 959 and four alerts respectively."
+        }
+      },
+      {
+        "src": "screens/ihr/090899e99dd2.webp",
+        "preview": "screens/ihr/090899e99dd2-1560.webp",
+        "thumb": "screens/ihr/090899e99dd2-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "技能集中度",
+          "en": "Skill concentration"
+        },
+        "caption": {
+          "zh": "22 项技能中，11 项只在一个部门找到熟练人员。核对备选时先看覆盖人数，再看来源。",
+          "en": "Eleven of 22 skills have proficient staff in just one department. A large headcount can still hide a narrow succession pool."
+        }
+      },
+      {
+        "src": "screens/ihr/21e30dd2d248.webp",
+        "preview": "screens/ihr/21e30dd2d248-1560.webp",
+        "thumb": "screens/ihr/21e30dd2d248-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "五维调参",
+          "en": "Adjusting weights"
+        },
+        "caption": {
+          "zh": "用项目、评委、绩效、材料和投入五项指标试算，通过滑块比较不同权重下的排序。",
+          "en": "Move the sliders to reweight project contribution, panel reviews, performance, application evidence and effort."
+        }
+      },
+      {
+        "src": "screens/ihr/4c22f3de5149.webp",
+        "preview": "screens/ihr/4c22f3de5149-1560.webp",
+        "thumb": "screens/ihr/4c22f3de5149-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "小组分档",
+          "en": "Team rankings"
+        },
+        "caption": {
+          "zh": "在同一张榜单里查看 42 个小组的分项、综合分与分档，追到每一项原始记录。",
+          "en": "Compare the five component scores, combined score and tier for 42 teams."
+        }
+      },
+      {
+        "src": "screens/ihr/badae18d893f.webp",
+        "preview": "screens/ihr/badae18d893f-1560.webp",
+        "thumb": "screens/ihr/badae18d893f-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "资源复核表",
+          "en": "Team evidence table"
+        },
+        "caption": {
+          "zh": "逐组看人员规模、项目投入中位数和待复核的预警，安排后续排期核对。",
+          "en": "Check team size, median project days and flagged records before scheduling a transfer."
+        }
+      },
+      {
+        "src": "screens/ihr/4302123e16f6.webp",
+        "preview": "screens/ihr/4302123e16f6-1560.webp",
+        "thumb": "screens/ihr/4302123e16f6-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "智能分析工作台",
+          "en": "Analysis workspace"
+        },
+        "caption": {
+          "zh": "在一次分析任务中打开专题报告和七张工作表，复算每个章节用到的数据。",
+          "en": "One task contains the six-section report and seven worksheets for checking its figures."
+        }
+      },
+      {
+        "src": "screens/ihr/b20db7d0992e.webp",
+        "preview": "screens/ihr/b20db7d0992e-1560.webp",
+        "thumb": "screens/ihr/b20db7d0992e-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "分析方法库",
+          "en": "Analysis methods"
+        },
+        "caption": {
+          "zh": "将梯队健康度、小单元诊断、继任者盘点等方法和交付格式保存在一起。",
+          "en": "The method library pairs workforce planning, team diagnostics and succession reviews with their expected outputs."
+        }
+      },
+      {
+        "src": "screens/ihr/440c901f44fc.webp",
+        "preview": "screens/ihr/440c901f44fc-1560.webp",
+        "thumb": "screens/ihr/440c901f44fc-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "六章分析报告",
+          "en": "Six-section report"
+        },
+        "caption": {
+          "zh": "打开报告目录，先看数据覆盖带来的判断差异，再读图表和复核依据。",
+          "en": "Use the contents to move between the findings, evidence and calculations."
+        },
+        "report": "talent-report"
+      },
+      {
+        "src": "screens/ihr/2ccc360d8ef1.webp",
+        "preview": "screens/ihr/2ccc360d8ef1-1560.webp",
+        "thumb": "screens/ihr/2ccc360d8ef1-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "协作星图",
+          "en": "Collaboration map"
+        },
+        "caption": {
+          "zh": "从一个小组向外看，哪些人与其他团队共同做过项目。",
+          "en": "Trace the projects that connect one team to its neighbours."
+        }
+      },
+      {
+        "src": "screens/ihr/593c0cc92046.webp",
+        "preview": "screens/ihr/593c0cc92046-1560.webp",
+        "thumb": "screens/ihr/593c0cc92046-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "技能图谱",
+          "en": "Skill map"
+        },
+        "caption": {
+          "zh": "按技能聚类查看团队分布，右边的排行给出每项技能覆盖的人数。",
+          "en": "Explore clusters of related skills and see how many people have evidence for each one."
+        }
+      },
+      {
+        "src": "screens/ihr/0e676ded2fb1.webp",
+        "preview": "screens/ihr/0e676ded2fb1-1560.webp",
+        "thumb": "screens/ihr/0e676ded2fb1-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "忙闲雷达",
+          "en": "Capacity"
+        },
+        "caption": {
+          "zh": "项目投入和日均工时分开看。同样的排期，实际负荷可能相差很远。",
+          "en": "Compare project allocation with hours actually logged per day to spot hidden workload."
+        }
+      },
+      {
+        "src": "screens/ihr/35bcc93fe3f5.webp",
+        "preview": "screens/ihr/35bcc93fe3f5-1560.webp",
+        "thumb": "screens/ihr/35bcc93fe3f5-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "人才库",
+          "en": "Talent pool"
+        },
+        "caption": {
+          "zh": "按岗位、职级和技能标签收窄名单，保留每个人的履历入口。",
+          "en": "Filter by job, level and skill tags while keeping a direct path to each person’s work history."
+        }
+      },
+      {
+        "src": "screens/ihr/395cc2562315.webp",
+        "preview": "screens/ihr/395cc2562315-1560.webp",
+        "thumb": "screens/ihr/395cc2562315-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "能力画像",
+          "en": "Profile"
+        },
+        "caption": {
+          "zh": "把六维评估、擅长的工作和待补能力放在一份档案里。",
+          "en": "Review six dimensions of skills, strengths and development needs in the same profile."
+        }
+      },
+      {
+        "src": "screens/ihr/aef4bd9aaea0.webp",
+        "preview": "screens/ihr/aef4bd9aaea0-1560.webp",
+        "thumb": "screens/ihr/aef4bd9aaea0-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "人员对比",
+          "en": "Compare people"
+        },
+        "caption": {
+          "zh": "三名产品经理并排比较，把绩效、项目投入和竞聘表现逐项对齐。",
+          "en": "Compare three product managers across review cycles, assignments and interview results."
+        }
+      },
+      {
+        "src": "screens/ihr/65f2c0605050.webp",
+        "preview": "screens/ihr/65f2c0605050-1560.webp",
+        "thumb": "screens/ihr/65f2c0605050-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "项目投入",
+          "en": "Project effort"
+        },
+        "caption": {
+          "zh": "展开项目，把每段参与时间和实际投入的人天放在一起核实。",
+          "en": "Open a project to compare assignment dates with the person-days each contributor recorded."
+        }
+      },
+      {
+        "src": "screens/ihr/64d6d4d4f6b1.webp",
+        "preview": "screens/ihr/64d6d4d4f6b1-1560.webp",
+        "thumb": "screens/ihr/64d6d4d4f6b1-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "组队需求",
+          "en": "Team brief"
+        },
+        "caption": {
+          "zh": "为工艺知识助手找一位产品经理、两位 AI 工程师、两位后端工程师和一位交付经理。",
+          "en": "Staff a process knowledge assistant with a product manager, two AI engineers, two backend engineers and a delivery lead."
+        }
+      },
+      {
+        "src": "screens/ihr/391f68cf6277.webp",
+        "preview": "screens/ihr/391f68cf6277-1560.webp",
+        "thumb": "screens/ihr/391f68cf6277-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "六人小队",
+          "en": "Six-person team"
+        },
+        "caption": {
+          "zh": "系统按岗位给出候选人，下面再核对整个小队的职级、年龄和经验分布。",
+          "en": "Review the six suggested candidates together with the mix of levels and experience across the team."
+        }
+      },
+      {
+        "src": "screens/ihr/95da703d921d.webp",
+        "preview": "screens/ihr/95da703d921d-1560.webp",
+        "thumb": "screens/ihr/95da703d921d-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "备选人员",
+          "en": "Alternatives"
+        },
+        "caption": {
+          "zh": "主选人无法抽调时，可以回看备选人选和匹配说明。",
+          "en": "If the first choice is unavailable, compare alternatives and the rationale for each match."
+        }
+      },
+      {
+        "src": "screens/ihr/3f8822fdfe79.webp",
+        "preview": "screens/ihr/3f8822fdfe79-1560.webp",
+        "thumb": "screens/ihr/3f8822fdfe79-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "分析记录",
+          "en": "Analysis history"
+        },
+        "caption": {
+          "zh": "回到智能分析，按岗位复查这次组队的要求、推荐结果和备选人。",
+          "en": "Revisit the brief, proposed team and alternatives in the analysis history."
+        }
+      },
+      {
+        "src": "screens/ihr/f6a565ec42b2.webp",
+        "preview": "screens/ihr/f6a565ec42b2-1560.webp",
+        "thumb": "screens/ihr/f6a565ec42b2-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "调动推演",
+          "en": "Transfer impact"
+        },
+        "caption": {
+          "zh": "试着调走两个人，检查受影响的项目、原团队人数和替补人选。",
+          "en": "Preview the affected projects and team size before transferring two people."
+        }
+      },
+      {
+        "src": "screens/ihr/ba45338aca0e.webp",
+        "preview": "screens/ihr/ba45338aca0e-1560.webp",
+        "thumb": "screens/ihr/ba45338aca0e-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "调出风险",
+          "en": "Risk and backfill"
+        },
+        "caption": {
+          "zh": "试着调走十个人，一个项目会失去贡献了 36% 历史人天的成员。系统同时列出三位补位人选。",
+          "en": "Simulating ten transfers flags a project whose departing members account for 36% of past person-days and suggests three possible replacements."
+        }
+      }
+    ]
+  },
+  "score": {
+    "id": "score",
+    "name": {
+      "zh": "线上评分工作台",
+      "en": "Interview scoring"
+    },
+    "heading": {
+      "zh": "改了 0.1 分，谁需要重新签字？",
+      "en": "One score changes by 0.1. Who signs again?"
+    },
+    "lead": {
+      "zh": "我让每次签字只对当时的结果生效。试着把一个单项从 78.5 改到 78.6，总分会从 80.38 变成 80.39。正式导出随即暂停，等三位评委重新确认。",
+      "en": "Each signature covers the scores its judge actually saw. In a test, changing 78.5 to 78.6 moved the total from 80.38 to 80.39. Export paused until all three judges signed again."
+    },
+    "pair": [
+      12,
+      13
+    ],
+    "shots": [
+      {
+        "src": "screens/score/362f9ec0ad9d.webp",
+        "preview": "screens/score/362f9ec0ad9d-1560.webp",
+        "thumb": "screens/score/362f9ec0ad9d-520.webp",
+        "width": 3328,
+        "height": 2080,
+        "label": {
+          "zh": "报告与三位评委同屏",
+          "en": "Application and panel marks"
+        },
+        "caption": {
+          "zh": "左侧 58.9 是材料匹配的参考分。右侧 66.51 来自三位评委各自提交的面试分，两者分开记录。",
+          "en": "The application score of 58.9 remains distinct from the three judges’ combined interview score of 66.51."
+        },
+        "reference": "judge"
+      },
+      {
+        "src": "screens/score/7b9b188de52b.webp",
+        "preview": "screens/score/7b9b188de52b-1560.webp",
+        "thumb": "screens/score/7b9b188de52b-520.webp",
+        "width": 3840,
+        "height": 2066,
+        "label": {
+          "zh": "评委工作台",
+          "en": "Judge workspace"
+        },
+        "caption": {
+          "zh": "评委在左侧查阅原系统的十二项能力报告，在右侧独立提交四项评分。",
+          "en": "Each interviewer reads the twelve competencies on the left and submits four independent marks on the right."
+        },
+        "reference": "judge"
+      },
+      {
+        "src": "screens/score/0ffaed2e1b7b.webp",
+        "preview": "screens/score/0ffaed2e1b7b-1560.webp",
+        "thumb": "screens/score/0ffaed2e1b7b-520.webp",
+        "width": 3840,
+        "height": 5386,
+        "label": {
+          "zh": "报告与评分全页",
+          "en": "Complete report and score sheet"
+        },
+        "caption": {
+          "zh": "从报告的辅助摘要一直读到最后的考察建议，右侧保留原始评分表。",
+          "en": "The full report, from its summary through the final questions, alongside the original scoring form."
+        },
+        "reference": "judge"
+      },
+      {
+        "src": "screens/score/2d3d469b45be.webp",
+        "preview": "screens/score/2d3d469b45be-1560.webp",
+        "thumb": "screens/score/2d3d469b45be-520.webp",
+        "width": 3840,
+        "height": 1652,
+        "label": {
+          "zh": "三项追问",
+          "en": "Three interview questions"
+        },
+        "caption": {
+          "zh": "评委对照申报材料里的三项考察建议，核实候选人亲自做过的判断。",
+          "en": "The panel can check what the candidate decided by following the three suggested questions."
+        },
+        "reference": "judge"
+      },
+      {
+        "src": "screens/score/6c539550e2a5.webp",
+        "preview": "screens/score/6c539550e2a5-1560.webp",
+        "thumb": "screens/score/6c539550e2a5-520.webp",
+        "width": 3840,
+        "height": 2264,
+        "label": {
+          "zh": "五项待核实证据",
+          "en": "Five areas to check"
+        },
+        "caption": {
+          "zh": "把每一处材料缺口、已有证据和建议的考察方法放到同一行。",
+          "en": "Each row relates an evidence gap to a suggested way of testing it in the interview."
+        },
+        "reference": "judge"
+      },
+      {
+        "src": "screens/score/36680f53ab78.webp",
+        "preview": "screens/score/36680f53ab78-1560.webp",
+        "thumb": "screens/score/36680f53ab78-520.webp",
+        "width": 3328,
+        "height": 2080,
+        "label": {
+          "zh": "三位评委核分",
+          "en": "Cross-checking panel scores"
+        },
+        "caption": {
+          "zh": "主持人核对三份独立提交的评分，再进入签署。",
+          "en": "The chair checks three independently submitted scores before sign-off."
+        }
+      },
+      {
+        "src": "screens/score/d5abc2191682.webp",
+        "preview": "screens/score/d5abc2191682-1560.webp",
+        "thumb": "screens/score/d5abc2191682-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "签署记录",
+          "en": "Panel signatures"
+        },
+        "caption": {
+          "zh": "核实三位评委签署完毕，再进入本次评聘的结果导出。",
+          "en": "All three signatures are in place before the signed results are exported."
+        }
+      },
+      {
+        "src": "screens/score/7f1d3a5c6e54.webp",
+        "preview": "screens/score/7f1d3a5c6e54-1560.webp",
+        "thumb": "screens/score/7f1d3a5c6e54-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "导出版本",
+          "en": "Export history"
+        },
+        "caption": {
+          "zh": "在导出记录中区分每个版本，回查签署状态和生成时间。",
+          "en": "Look up each export by version, sign-off state and time."
+        }
+      },
+      {
+        "src": "screens/score/61c37a57e2a1.webp",
+        "preview": "screens/score/61c37a57e2a1-1560.webp",
+        "thumb": "screens/score/61c37a57e2a1-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "现场指挥台",
+          "en": "Live console"
+        },
+        "caption": {
+          "zh": "切换到另一场演示面试，按批次核对谁已交分、哪些分歧待处理，以及哪一组能进入签署。",
+          "en": "A second session shows which marks are in, where reviewers disagree and which batch can proceed to sign-off."
+        }
+      },
+      {
+        "src": "screens/score/a85565cd5d6c.webp",
+        "preview": "screens/score/a85565cd5d6c-1560.webp",
+        "thumb": "screens/score/a85565cd5d6c-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "分差复核",
+          "en": "Panel differences"
+        },
+        "caption": {
+          "zh": "三位评委的分数按维度对齐，超过阈值的单项直接标在原分数旁。",
+          "en": "Compare the three judges column by column. Flags identify the exact scores that diverged."
+        }
+      },
+      {
+        "src": "screens/score/9b5a2b94949e.webp",
+        "preview": "screens/score/9b5a2b94949e-1560.webp",
+        "thumb": "screens/score/9b5a2b94949e-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "四维打分",
+          "en": "Scoring form"
+        },
+        "caption": {
+          "zh": "评委回到四个打分项。需要核对的维度同时标出分差和允许范围。",
+          "en": "The judge can see which of the four ratings exceeded the allowed difference and review that score."
+        }
+      },
+      {
+        "src": "screens/score/8fc32e4d7f43.webp",
+        "preview": "screens/score/8fc32e4d7f43.webp",
+        "thumb": "screens/score/8fc32e4d7f43-520.webp",
+        "width": 1440,
+        "height": 1000,
+        "label": {
+          "zh": "签署前核对",
+          "en": "Before sign-off"
+        },
+        "caption": {
+          "zh": "切换到培训批次，评委核对两人的逐项打分和最终成绩，再逐人签署。",
+          "en": "In the training session the panel checks the individual marks and totals for both candidates before signing."
+        }
+      },
+      {
+        "src": "screens/score/50359f71eadd.webp",
+        "preview": "screens/score/50359f71eadd.webp",
+        "thumb": "screens/score/50359f71eadd-520.webp",
+        "width": 1440,
+        "height": 1000,
+        "label": {
+          "zh": "签署时 80.38",
+          "en": "Signed at 80.38"
+        },
+        "caption": {
+          "zh": "在改分演示中，三位评委先签署总分 80.38 的版本。此时可以导出正式结果。",
+          "en": "In this separate review, all three panel members sign the 80.38 version. Final export is available."
+        }
+      },
+      {
+        "src": "screens/score/651d498c4bf2.webp",
+        "preview": "screens/score/651d498c4bf2.webp",
+        "thumb": "screens/score/651d498c4bf2-520.webp",
+        "width": 1440,
+        "height": 1000,
+        "label": {
+          "zh": "改分后 80.39",
+          "en": "Revised to 80.39"
+        },
+        "caption": {
+          "zh": "单项从 78.5 调到 78.6，总分变成 80.39。三人都要重新确认，正式导出暂停。",
+          "en": "One mark moves from 78.5 to 78.6. The total is now 80.39, and export waits for three fresh approvals."
+        }
+      }
+    ]
+  },
+  "perf": {
+    "id": "perf",
+    "name": {
+      "zh": "智擎 · 小单元绩效评价",
+      "en": "EPM · Unit performance"
+    },
+    "heading": {
+      "zh": "先把计分规则试算清楚",
+      "en": "Test each scoring rule before review"
+    },
+    "lead": {
+      "zh": "我把指标、权重和计分公式放进绩效合同。负责人能在签订前代入实际值试算，评审时再按单元追踪不同角色的打分进度。",
+      "en": "I linked indicators, weights and formulas to each performance contract. Owners can test inputs before signing and follow each group of reviewers afterwards."
+    },
+    "shots": [
+      {
+        "src": "screens/perf/c51d119c7995.webp",
+        "preview": "screens/perf/c51d119c7995-1560.webp",
+        "thumb": "screens/perf/c51d119c7995-520.webp",
+        "width": 3328,
+        "height": 2080,
+        "label": {
+          "zh": "绩效总览",
+          "en": "Cycle overview"
+        },
+        "caption": {
+          "zh": "从等级分布和各类评委的提交进度，找到还卡在哪个单元。",
+          "en": "Grade distribution and submission progress show where the review cycle has stalled."
+        }
+      },
+      {
+        "src": "screens/perf/136f6fd5e694.webp",
+        "preview": "screens/perf/136f6fd5e694-1560.webp",
+        "thumb": "screens/perf/136f6fd5e694-520.webp",
+        "width": 3328,
+        "height": 2080,
+        "label": {
+          "zh": "合同编制",
+          "en": "Contract editor"
+        },
+        "caption": {
+          "zh": "同一份合同分组配置指标和权重，顶部汇总当场校验总和。",
+          "en": "Group indicators and set weights in the contract. The running total updates as each weight changes."
+        }
+      },
+      {
+        "src": "screens/perf/ba261f01dc7d.webp",
+        "preview": "screens/perf/ba261f01dc7d-1560.webp",
+        "thumb": "screens/perf/ba261f01dc7d-520.webp",
+        "width": 3328,
+        "height": 2080,
+        "label": {
+          "zh": "公式试算",
+          "en": "Formula test"
+        },
+        "caption": {
+          "zh": "选中一项指标，在右侧代入目标值和实际值，直接看公式算出的分数。",
+          "en": "Choose an indicator and enter a target and an actual value to test its formula."
+        }
+      },
+      {
+        "src": "screens/perf/e27ecf236f97.webp",
+        "preview": "screens/perf/e27ecf236f97-1560.webp",
+        "thumb": "screens/perf/e27ecf236f97-520.webp",
+        "width": 3328,
+        "height": 2080,
+        "label": {
+          "zh": "协同评分",
+          "en": "Review progress"
+        },
+        "caption": {
+          "zh": "每行是一个单元，行政、协同和客户等不同角色的进度可以逐列核对。",
+          "en": "Each row represents a unit. Compare submission progress across reviewer groups."
+        }
+      },
+      {
+        "src": "screens/perf/8a292506adf4.webp",
+        "preview": "screens/perf/8a292506adf4-1560.webp",
+        "thumb": "screens/perf/8a292506adf4-520.webp",
+        "width": 3328,
+        "height": 2080,
+        "label": {
+          "zh": "分维权重",
+          "en": "Rubric weights"
+        },
+        "caption": {
+          "zh": "展开评分标准，把每一项的评审依据和权重放在一起核对。",
+          "en": "Open the rubric to check each dimension alongside its scoring weight."
+        }
+      },
+      {
+        "src": "screens/perf/adde95ce7c18.webp",
+        "preview": "screens/perf/adde95ce7c18-1560.webp",
+        "thumb": "screens/perf/adde95ce7c18-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "暂缓评价",
+          "en": "Deferred ratings"
+        },
+        "caption": {
+          "zh": "在更名前的衡绩里，某项指标本期暂不评价时，可以选定剔除并重分权重。",
+          "en": "In the earlier PerfGrid release, a deferred metric can be excluded and its weight shared among the others."
+        }
+      },
+      {
+        "src": "screens/perf/6313b6c99cf8.webp",
+        "preview": "screens/perf/6313b6c99cf8-1560.webp",
+        "thumb": "screens/perf/6313b6c99cf8-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "周期规则",
+          "en": "Cycle settings"
+        },
+        "caption": {
+          "zh": "在发布周期前，先核对不同维度的权重和等级阈值。",
+          "en": "Check dimension weights and grade thresholds before opening a cycle."
+        }
+      }
+    ]
+  },
+  "tongxing": {
+    "id": "tongxing",
+    "name": {
+      "zh": "同行 · 小满",
+      "en": "Tongxing · Xiaoman"
+    },
+    "heading": {
+      "zh": "只说一句「帮我写个培训通知」，会漏掉什么？",
+      "en": "What does “write a training notice” leave out?"
+    },
+    "lead": {
+      "zh": "我把 AI 课做成带新同事上班的六章故事。读者给小满交办任务，补齐背景、目标、材料、标准和形式，再比较两次交付。",
+      "en": "I turned an AI workshop into a six-chapter story. Mentor a new colleague, fill in the missing pieces of a brief and compare the two drafts."
+    },
+    "pair": [
+      1,
+      2
+    ],
+    "shots": [
+      {
+        "src": "screens/tongxing/4560afdfafb0.webp",
+        "preview": "screens/tongxing/4560afdfafb0-1560.webp",
+        "thumb": "screens/tongxing/4560afdfafb0-520.webp",
+        "width": 3200,
+        "height": 1800,
+        "label": {
+          "zh": "小满报到",
+          "en": "Meet Xiaoman"
+        },
+        "caption": {
+          "zh": "从新同事报到开始，带小满做一次真实工作里会遇到的交接。",
+          "en": "Meet the new colleague and start a handover based on a day at work."
+        }
+      },
+      {
+        "src": "screens/tongxing/8729b38450e3.webp",
+        "preview": "screens/tongxing/8729b38450e3-1560.webp",
+        "thumb": "screens/tongxing/8729b38450e3-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "一句话交办",
+          "en": "One-line brief"
+        },
+        "caption": {
+          "zh": "只给一句「帮我写个培训通知」，小满先追问八个问题。",
+          "en": "Given only a request for a training announcement, Xiaoman asks eight questions about the missing details."
+        }
+      },
+      {
+        "src": "screens/tongxing/e41fe5a0aad6.webp",
+        "preview": "screens/tongxing/e41fe5a0aad6-1560.webp",
+        "thumb": "screens/tongxing/e41fe5a0aad6-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "补全交办单",
+          "en": "Completed brief"
+        },
+        "caption": {
+          "zh": "补齐时间、对象和报名方式，再看右侧通知里哪些句子发生了变化。",
+          "en": "Add the timing, audience and registration details, then check the revised notice."
+        }
+      },
+      {
+        "src": "screens/tongxing/d3b3c208b41c.webp",
+        "preview": "screens/tongxing/d3b3c208b41c-1560.webp",
+        "thumb": "screens/tongxing/d3b3c208b41c-520.webp",
+        "width": 3488,
+        "height": 2616,
+        "label": {
+          "zh": "两版方案",
+          "en": "Two drafts"
+        },
+        "caption": {
+          "zh": "同一个入职培训任务，比较直接起草和先问五个问题的两种结果。",
+          "en": "Compare an immediate draft with one written after five clarifying questions."
+        }
+      },
+      {
+        "src": "screens/tongxing/0818e47afa35.webp",
+        "preview": "screens/tongxing/0818e47afa35-1560.webp",
+        "thumb": "screens/tongxing/0818e47afa35-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "装配智能体",
+          "en": "Agent assembly"
+        },
+        "caption": {
+          "zh": "拿掉一个能力模块，尝试找出任务在哪一步停下来。",
+          "en": "Remove a capability and trace the exact step where the task stops."
+        }
+      },
+      {
+        "src": "screens/tongxing/9d948c5aa0b8.webp",
+        "preview": "screens/tongxing/9d948c5aa0b8-1560.webp",
+        "thumb": "screens/tongxing/9d948c5aa0b8-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "检索漏项",
+          "en": "Retrieval gaps"
+        },
+        "caption": {
+          "zh": "把检索命中和原制度并排看，找出回答里漏掉的条件。",
+          "en": "Compare the retrieved passages with the policy to find the missing condition."
+        }
+      }
+    ]
+  },
+  "interview-agent": {
+    "id": "interview-agent",
+    "name": {
+      "zh": "评聘智能体",
+      "en": "Interview assistant"
+    },
+    "heading": {
+      "zh": "同一份材料，评委和候选人各要看什么？",
+      "en": "What does each side need from one application?"
+    },
+    "lead": {
+      "zh": "我把岗位要求拆成 12 项能力。评委先看 5 项待核实的判断，带着 3 个问题去面试。候选人按同一套标准准备材料，面试后再对照反馈做下一步计划。",
+      "en": "I mapped the role to 12 competencies. The panel gets five areas to verify and three questions. Candidates prepare with the same criteria, then use the feedback to plan their next steps."
+    },
+    "pair": [
+      3,
+      4
+    ],
+    "shots": [
+      {
+        "src": "screens/interview-agent/c3c5bf1caa28.webp",
+        "preview": "screens/interview-agent/c3c5bf1caa28-1560.webp",
+        "thumb": "screens/interview-agent/c3c5bf1caa28-520.webp",
+        "width": 2880,
+        "height": 1996,
+        "label": {
+          "zh": "12 项能力与考察重点",
+          "en": "Twelve competencies"
+        },
+        "caption": {
+          "zh": "材料中有七项能力基本匹配，五项还要验证。三道追问分别要求候选人讲清实施过程、产品取舍和决策依据。",
+          "en": "Seven competencies have supporting evidence and five need verification. Three questions probe delivery, trade-offs and decision-making."
+        },
+        "report": "judge"
+      },
+      {
+        "src": "screens/interview-agent/f74f8088cefe.webp",
+        "preview": "screens/interview-agent/f74f8088cefe-1560.webp",
+        "thumb": "screens/interview-agent/f74f8088cefe-520.webp",
+        "width": 2880,
+        "height": 1834,
+        "label": {
+          "zh": "面试前 · 材料准备",
+          "en": "Before the interview"
+        },
+        "caption": {
+          "zh": "同一份材料切到候选人视角。对照岗位目标，逐项补充能说明个人贡献的项目证据。",
+          "en": "The candidate sees how each competency relates to the role and which projects could support the application."
+        },
+        "report": "feedback"
+      },
+      {
+        "src": "screens/interview-agent/41e49d5eec68.webp",
+        "preview": "screens/interview-agent/41e49d5eec68-1560.webp",
+        "thumb": "screens/interview-agent/41e49d5eec68-520.webp",
+        "width": 2880,
+        "height": 1836,
+        "label": {
+          "zh": "面试后 · 发展建议",
+          "en": "After the interview"
+        },
+        "caption": {
+          "zh": "把面试回答补进评估，再按十二项能力列出差距、改进行动和验证方式。",
+          "en": "The follow-up combines interview answers with the application, giving actions and ways to verify progress for all twelve competencies."
+        },
+        "report": "post"
+      },
+      {
+        "src": "screens/interview-agent/a6ef2e6aaacd.webp",
+        "preview": "screens/interview-agent/a6ef2e6aaacd-1560.webp",
+        "thumb": "screens/interview-agent/a6ef2e6aaacd-520.webp",
+        "width": 3200,
+        "height": 1920,
+        "label": {
+          "zh": "材料分析工作台",
+          "en": "Analysis console"
+        },
+        "caption": {
+          "zh": "从读取材料到按项评分、校准、导出，工作台保留这一轮实际运行的 12 个节点。",
+          "en": "The original run records twelve steps, from reading the application to scoring, calibration and export."
+        }
+      },
+      {
+        "src": "screens/interview-agent/9c463f3978ff.webp",
+        "preview": "screens/interview-agent/9c463f3978ff-1560.webp",
+        "thumb": "screens/interview-agent/9c463f3978ff-520.webp",
+        "width": 3200,
+        "height": 2048,
+        "label": {
+          "zh": "面试后五个节点",
+          "en": "Five follow-up steps"
+        },
+        "caption": {
+          "zh": "面试后单独执行五个节点，保留每一步的状态、耗时和产物。",
+          "en": "Post-interview feedback runs separately. Each step shows its status, elapsed time and output."
+        }
+      },
+      {
+        "src": "screens/interview-agent/53613cc54cb7.webp",
+        "preview": "screens/interview-agent/53613cc54cb7-1560.webp",
+        "thumb": "screens/interview-agent/53613cc54cb7-520.webp",
+        "width": 3200,
+        "height": 2736,
+        "label": {
+          "zh": "材料分析明细",
+          "en": "Execution details"
+        },
+        "caption": {
+          "zh": "按执行顺序查看每一步的耗时和重试记录，定位问题发生在哪一步。",
+          "en": "Read timings and retries in order to trace each stage of the run."
+        }
+      }
+    ]
+  },
+  "agent": {
+    "id": "agent",
+    "name": {
+      "zh": "AgentPlatform",
+      "en": "AgentPlatform"
+    },
+    "heading": {
+      "zh": "关掉网页，任务还在跑吗？",
+      "en": "What happens when you close the tab?"
+    },
+    "lead": {
+      "zh": "我把一次任务的进度、工具调用和等待确认的步骤存下来。重新打开会话，可以查到上次停在哪里，接着做完。",
+      "en": "I built a runtime that records progress, tool calls and approvals. Reopen the conversation to see where the run paused and resume it."
+    },
+    "shots": [
+      {
+        "src": "screens/agent/24417c7d2830.webp",
+        "preview": "screens/agent/24417c7d2830-1560.webp",
+        "thumb": "screens/agent/24417c7d2830-520.webp",
+        "width": 3328,
+        "height": 2160,
+        "label": {
+          "zh": "执行时间线",
+          "en": "Run timeline"
+        },
+        "caption": {
+          "zh": "从创建任务到请求确认、恢复执行和完成，八个事件按发生顺序排开。",
+          "en": "Eight events trace the run from creation through approval and resumption to completion."
+        }
+      },
+      {
+        "src": "screens/agent/cb99b4c163ef.webp",
+        "preview": "screens/agent/cb99b4c163ef-1560.webp",
+        "thumb": "screens/agent/cb99b4c163ef-520.webp",
+        "width": 3072,
+        "height": 1920,
+        "label": {
+          "zh": "等待确认",
+          "en": "Approval"
+        },
+        "caption": {
+          "zh": "在调用受控工具前暂停，让使用者决定是否继续。",
+          "en": "A protected tool pauses the run for a decision."
+        }
+      },
+      {
+        "src": "screens/agent/3298b14eee13.webp",
+        "preview": "screens/agent/3298b14eee13-1560.webp",
+        "thumb": "screens/agent/3298b14eee13-520.webp",
+        "width": 3328,
+        "height": 2160,
+        "label": {
+          "zh": "运行诊断",
+          "en": "Run diagnostics"
+        },
+        "caption": {
+          "zh": "区分执行耗时和等待用户操作的时间，排查哪一步拖慢了任务。",
+          "en": "Separate time spent running from time waiting for the user."
+        }
+      },
+      {
+        "src": "screens/agent/720fb1058bc4.webp",
+        "preview": "screens/agent/720fb1058bc4-1560.webp",
+        "thumb": "screens/agent/720fb1058bc4-520.webp",
+        "width": 3328,
+        "height": 2160,
+        "label": {
+          "zh": "工具目录",
+          "en": "Tool inventory"
+        },
+        "caption": {
+          "zh": "在同一处查工具的用途、读写范围和风险级别。",
+          "en": "Review the purpose, access scope and risk level of each tool."
+        }
+      },
+      {
+        "src": "screens/agent/2f0a9aa2135d.webp",
+        "preview": "screens/agent/2f0a9aa2135d-1560.webp",
+        "thumb": "screens/agent/2f0a9aa2135d-520.webp",
+        "width": 3456,
+        "height": 2160,
+        "label": {
+          "zh": "引用定位",
+          "en": "Source lookup"
+        },
+        "caption": {
+          "zh": "对多份附件提问，点开引用就能回到来源文件的对应段落。",
+          "en": "Ask about several attachments and open a citation at the relevant passage."
+        }
+      },
+      {
+        "src": "screens/agent/3c3cfd1a8369.webp",
+        "preview": "screens/agent/3c3cfd1a8369.webp",
+        "thumb": "screens/agent/3c3cfd1a8369-520.webp",
+        "width": 1536,
+        "height": 960,
+        "label": {
+          "zh": "会话里的交互页面",
+          "en": "An interactive artifact"
+        },
+        "caption": {
+          "zh": "直接在会话里运行一份交互页面，旋转观察八颗行星，调整时间速度和缩放比例。",
+          "en": "Rotate a live model of eight planets, change its speed and zoom in without leaving the conversation."
+        }
+      }
+    ]
+  },
+  "judge": {
+    "id": "judge",
+    "name": {
+      "zh": "岗位匹配报告",
+      "en": "Panel report"
+    },
+    "reading": true,
+    "collection": "assessment",
+    "shots": [
+      {
+        "src": "screens/judge/6eeb18949b0b.webp",
+        "preview": "screens/judge/6eeb18949b0b-1560.webp",
+        "thumb": "screens/judge/6eeb18949b0b-520.webp",
+        "width": 2880,
+        "height": 4520,
+        "label": {
+          "zh": "12 项能力与考察重点",
+          "en": "Twelve competencies"
+        },
+        "caption": {
+          "zh": "材料中有七项能力基本匹配，五项还要验证。三道追问分别要求候选人讲清实施过程、产品取舍和决策依据。",
+          "en": "Seven competencies have supporting evidence and five need verification. Three questions probe delivery, trade-offs and decision-making."
+        }
+      }
+    ],
+    "pdf": "screens/judge/report.pdf"
+  },
+  "feedback": {
+    "id": "feedback",
+    "name": {
+      "zh": "面试前反馈",
+      "en": "Interview prep"
+    },
+    "reading": true,
+    "collection": "assessment",
+    "shots": [
+      {
+        "src": "screens/feedback/99695dd05096.webp",
+        "preview": "screens/feedback/99695dd05096-1560.webp",
+        "thumb": "screens/feedback/99695dd05096-520.webp",
+        "width": 2880,
+        "height": 10302,
+        "label": {
+          "zh": "面试前 · 材料准备",
+          "en": "Before the interview"
+        },
+        "caption": {
+          "zh": "同一份材料切到候选人视角。对照岗位目标，逐项补充能说明个人贡献的项目证据。",
+          "en": "The candidate sees how each competency relates to the role and which projects could support the application."
+        }
+      }
+    ]
+  },
+  "post": {
+    "id": "post",
+    "name": {
+      "zh": "面试后反馈",
+      "en": "Post-interview feedback"
+    },
+    "reading": true,
+    "collection": "assessment",
+    "shots": [
+      {
+        "src": "screens/post/44df5ba8a015.webp",
+        "preview": "screens/post/44df5ba8a015-1560.webp",
+        "thumb": "screens/post/44df5ba8a015-520.webp",
+        "width": 2880,
+        "height": 8858,
+        "label": {
+          "zh": "面试后 · 发展建议",
+          "en": "After the interview"
+        },
+        "caption": {
+          "zh": "把面试回答补进评估，再按十二项能力列出差距、改进行动和验证方式。",
+          "en": "The follow-up combines interview answers with the application, giving actions and ways to verify progress for all twelve competencies."
+        }
+      }
+    ],
+    "pdf": "screens/post/report.pdf"
+  },
+  "signed": {
+    "id": "signed",
+    "name": {
+      "zh": "评委签署结果",
+      "en": "Signed results"
+    },
+    "reading": true,
+    "collection": "assessment",
+    "shots": [
+      {
+        "src": "screens/signed/672316733545.webp",
+        "preview": "screens/signed/672316733545-1560.webp",
+        "thumb": "screens/signed/672316733545-520.webp",
+        "width": 1786,
+        "height": 2526,
+        "label": {
+          "zh": "结果汇总",
+          "en": "Final results"
+        },
+        "caption": {
+          "zh": "同一场面试的汇总成绩为 66.51 分。继续往下看核分过程和三位评委各自的签署页。",
+          "en": "The final interview score is 66.51. Scroll down for the calculation and all three signed score sheets."
+        }
+      },
+      {
+        "src": "screens/signed/97d47f3100d2.webp",
+        "preview": "screens/signed/97d47f3100d2-1560.webp",
+        "thumb": "screens/signed/97d47f3100d2-520.webp",
+        "width": 2526,
+        "height": 1786,
+        "label": {
+          "zh": "评价核分表",
+          "en": "Score checks"
+        },
+        "caption": {
+          "zh": "检查每一项评分、权重和分差预警如何汇入总分。",
+          "en": "Trace each score, weight and discrepancy flag into the total."
+        }
+      },
+      {
+        "src": "screens/signed/79f2ee846da1.webp",
+        "preview": "screens/signed/79f2ee846da1-1560.webp",
+        "thumb": "screens/signed/79f2ee846da1-520.webp",
+        "width": 2526,
+        "height": 1786,
+        "label": {
+          "zh": "评委打分表一",
+          "en": "Judge 1"
+        },
+        "caption": {
+          "zh": "第一位评委的逐项评分和签署记录。",
+          "en": "Individual ratings and sign-off from the first judge."
+        }
+      },
+      {
+        "src": "screens/signed/14e716521954.webp",
+        "preview": "screens/signed/14e716521954-1560.webp",
+        "thumb": "screens/signed/14e716521954-520.webp",
+        "width": 2526,
+        "height": 1786,
+        "label": {
+          "zh": "评委打分表二",
+          "en": "Judge 2"
+        },
+        "caption": {
+          "zh": "第二位评委的逐项评分和签署记录。",
+          "en": "Individual ratings and sign-off from the second judge."
+        }
+      },
+      {
+        "src": "screens/signed/654af2079f9a.webp",
+        "preview": "screens/signed/654af2079f9a-1560.webp",
+        "thumb": "screens/signed/654af2079f9a-520.webp",
+        "width": 2526,
+        "height": 1786,
+        "label": {
+          "zh": "评委打分表三",
+          "en": "Judge 3"
+        },
+        "caption": {
+          "zh": "第三位评委的逐项评分和签署记录。",
+          "en": "Individual ratings and sign-off from the third judge."
+        }
+      }
+    ],
+    "pdf": "screens/signed/panel-scores.pdf"
+  },
+  "talent-report": {
+    "id": "talent-report",
+    "name": {
+      "zh": "灵枢 · 智能分析报告",
+      "en": "Lingshu analysis"
+    },
+    "reading": true,
+    "collection": "analysis",
+    "shots": [
+      {
+        "src": "screens/talent-report/680c3590c4f4.webp",
+        "preview": "screens/talent-report/680c3590c4f4-1560.webp",
+        "thumb": "screens/talent-report/680c3590c4f4-520.webp",
+        "width": 2064,
+        "height": 15710,
+        "label": {
+          "zh": "跨组调配与负荷复核",
+          "en": "Staffing and workload review"
+        },
+        "caption": {
+          "zh": "从 1,119 人的技能分布读到 42 个小组的复核表。七张工作表保留全部数据。",
+          "en": "From skills across 1,119 records to the 42-team review table. All rows are in the seven-sheet workbook."
+        }
+      }
+    ],
+    "pdf": "screens/talent-report/report.pdf",
+    "workbook": "screens/talent-report/report.xlsx"
+  },
+  "solpane": {
+    "id": "solpane",
+    "name": {
+      "zh": "晴窗 Solpane",
+      "en": "Solpane"
+    },
+    "shots": [
+      {
+        "src": "screens/solpane/dff944ce6e0d.webp",
+        "preview": "screens/solpane/dff944ce6e0d.webp",
+        "thumb": "screens/solpane/dff944ce6e0d-520.webp",
+        "width": 1206,
+        "height": 2622,
+        "label": {
+          "zh": "冬至遮挡",
+          "en": "Winter solstice"
+        },
+        "caption": {
+          "zh": "把时间拨到冬至的 14:06，太阳已经落在遮挡物后面。",
+          "en": "At 14:06 on the winter solstice, the sun is already behind an obstruction."
+        }
+      },
+      {
+        "src": "screens/solpane/e0d9f12a878f.webp",
+        "preview": "screens/solpane/e0d9f12a878f.webp",
+        "thumb": "screens/solpane/e0d9f12a878f-520.webp",
+        "width": 1206,
+        "height": 2622,
+        "label": {
+          "zh": "夏至直射",
+          "en": "Summer solstice"
+        },
+        "caption": {
+          "zh": "保留时间切到夏至，同一扇窗在 14:06 仍可能晒到太阳。",
+          "en": "Switch to the summer solstice at the same time and the window may still get direct sun."
+        }
+      },
+      {
+        "src": "screens/solpane/e614e2750f5e.webp",
+        "preview": "screens/solpane/e614e2750f5e.webp",
+        "thumb": "screens/solpane/e614e2750f5e-520.webp",
+        "width": 1206,
+        "height": 2622,
+        "label": {
+          "zh": "全天日照",
+          "en": "Daily sunlight"
+        },
+        "caption": {
+          "zh": "全天卡片把分散的直射时段加起来，算出一天能晒多久。",
+          "en": "The daily card adds up separate intervals of direct sunlight to estimate the total for the day."
+        }
+      },
+      {
+        "src": "screens/solpane/fd54e27114aa.webp",
+        "preview": "screens/solpane/fd54e27114aa.webp",
+        "thumb": "screens/solpane/fd54e27114aa-520.webp",
+        "width": 1206,
+        "height": 2622,
+        "label": {
+          "zh": "时刻分享",
+          "en": "Share a moment"
+        },
+        "caption": {
+          "zh": "选定时间再分享，收件人能从轨迹和时间轴上看到阳光何时被挡住。",
+          "en": "A shared card shows the sun’s path and when the window falls into shade."
+        }
+      },
+      {
+        "src": "screens/solpane/206a0fa01f7e.webp",
+        "preview": "screens/solpane/206a0fa01f7e.webp",
+        "thumb": "screens/solpane/206a0fa01f7e-520.webp",
+        "width": 1206,
+        "height": 2622,
+        "label": {
+          "zh": "全年日照趋势",
+          "en": "Annual sunlight"
+        },
+        "caption": {
+          "zh": "把每天日照时长连成一条年趋势，看清哪几个月变化最快。",
+          "en": "An annual curve reveals the months in which sunlight changes fastest."
+        }
+      }
+    ]
+  },
+  "danlu": {
+    "id": "danlu",
+    "name": {
+      "zh": "丹炉",
+      "en": "Danlu"
+    },
+    "shots": [
+      {
+        "src": "screens/danlu/09c8e6535891.webp",
+        "preview": "screens/danlu/09c8e6535891-1560.webp",
+        "thumb": "screens/danlu/09c8e6535891-520.webp",
+        "width": 3200,
+        "height": 1800,
+        "label": {
+          "zh": "五行配伍",
+          "en": "Ingredient order"
+        },
+        "caption": {
+          "zh": "按木火土金水的顺序排好药材，起炉前就能看到相生带来的倍率。",
+          "en": "Arrange wood, fire, earth, metal and water in sequence to preview the multiplier before brewing."
+        }
+      },
+      {
+        "src": "screens/danlu/5b7a31a0cb4e.webp",
+        "preview": "screens/danlu/5b7a31a0cb4e-1560.webp",
+        "thumb": "screens/danlu/5b7a31a0cb4e-520.webp",
+        "width": 3200,
+        "height": 1800,
+        "label": {
+          "zh": "控制火候",
+          "en": "Heat control"
+        },
+        "caption": {
+          "zh": "指针经过金区时按下空格可降低炸炉风险，正中白区则能保住这一转。",
+          "en": "Press Space in the gold zone to reduce the risk of failure, or hit the white center for a guaranteed turn."
+        }
+      },
+      {
+        "src": "screens/danlu/f88de6a09536.webp",
+        "preview": "screens/danlu/f88de6a09536-1560.webp",
+        "thumb": "screens/danlu/f88de6a09536-520.webp",
+        "width": 3200,
+        "height": 1800,
+        "label": {
+          "zh": "收丹或再炼",
+          "en": "Stop or refine"
+        },
+        "caption": {
+          "zh": "每转结束都能对照当前药力和下一转的风险，决定何时收手。",
+          "en": "After each turn, weigh the potion’s current potency against the risk of refining it again."
+        }
+      },
+      {
+        "src": "screens/danlu/334e60ad7628.webp",
+        "preview": "screens/danlu/334e60ad7628-1560.webp",
+        "thumb": "screens/danlu/334e60ad7628-520.webp",
+        "width": 3200,
+        "height": 1800,
+        "label": {
+          "zh": "开炉结果",
+          "en": "The finished pill"
+        },
+        "caption": {
+          "zh": "开炉后，丹纹、品级和服用效果一起呈现，方便决定服用、收藏还是卖掉。",
+          "en": "The pill’s pattern, grade and effect help the player decide whether to use, keep or sell it."
+        }
+      }
+    ]
+  },
+  "chiproom": {
+    "id": "chiproom",
+    "name": {
+      "zh": "芯音室",
+      "en": "Chiproom"
+    },
+    "shots": [
+      {
+        "src": "screens/chiproom/9ef5ccfa3862.webp",
+        "preview": "screens/chiproom/9ef5ccfa3862-1560.webp",
+        "thumb": "screens/chiproom/9ef5ccfa3862-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "旋律编辑",
+          "en": "Melody editor"
+        },
+        "caption": {
+          "zh": "在网格上拖动音符改音高，拉动右边缘改时长，循环播放时就能听到变化。",
+          "en": "Drag a note to change its pitch or stretch its edge to hear a longer note as the loop plays."
+        }
+      },
+      {
+        "src": "screens/chiproom/f1660e6c9eb1.webp",
+        "preview": "screens/chiproom/f1660e6c9eb1-1560.webp",
+        "thumb": "screens/chiproom/f1660e6c9eb1-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "鼓点编排",
+          "en": "Drum sequencer"
+        },
+        "caption": {
+          "zh": "切到鼓点轨，沿同一条时间轴安排底鼓、军鼓和踩镲。",
+          "en": "The drum track lines up kick, snare and hi-hat patterns on a shared timeline."
+        }
+      },
+      {
+        "src": "screens/chiproom/0c2fd0a5b3d7.webp",
+        "preview": "screens/chiproom/0c2fd0a5b3d7-1560.webp",
+        "thumb": "screens/chiproom/0c2fd0a5b3d7-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "多轨编排",
+          "en": "Multitrack arrangement"
+        },
+        "caption": {
+          "zh": "把旋律、低音、鼓点和伴奏排进不同段落，试听每条轨道何时进出。",
+          "en": "Place clips across the arrangement to hear when the melody, bass, drums and backing parts come in or drop out."
+        }
+      },
+      {
+        "src": "screens/chiproom/e638cfba7865.webp",
+        "preview": "screens/chiproom/e638cfba7865-1560.webp",
+        "thumb": "screens/chiproom/e638cfba7865-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "试听与导出",
+          "en": "Preview and export"
+        },
+        "caption": {
+          "zh": "完整编排可试听并下载为循环 WAV，也可以导出 MIDI 继续编辑音符。",
+          "en": "Preview the full arrangement as a WAV loop, or export MIDI to keep editing the notes."
+        }
+      }
+    ]
+  },
+  "insight": {
+    "id": "insight",
+    "name": {
+      "zh": "智擎 · 政策申报",
+      "en": "Policy applications"
+    },
+    "shots": [
+      {
+        "src": "screens/insight/daa1f96538b4.webp",
+        "preview": "screens/insight/daa1f96538b4.webp",
+        "thumb": "screens/insight/daa1f96538b4-520.webp",
+        "width": 1440,
+        "height": 960,
+        "label": {
+          "zh": "政策分流",
+          "en": "Policy triage"
+        },
+        "caption": {
+          "zh": "经办人对照政策原文的限报条件和 AI 推荐理由，决定把申报任务分给哪个单元。",
+          "en": "Coordinators check the original application limits against the AI recommendation before assigning a team."
+        }
+      },
+      {
+        "src": "screens/insight/2e44a83ba4fc.webp",
+        "preview": "screens/insight/2e44a83ba4fc.webp",
+        "thumb": "screens/insight/2e44a83ba4fc-520.webp",
+        "width": 1440,
+        "height": 960,
+        "label": {
+          "zh": "编写材料",
+          "en": "Drafting"
+        },
+        "caption": {
+          "zh": "起草正文时，参考资料和送审附件分开勾选，内部底稿就不会跟着送审。",
+          "en": "Authors select drafting references separately from the attachments reviewers will receive."
+        }
+      },
+      {
+        "src": "screens/insight/a18cfb565e38.webp",
+        "preview": "screens/insight/a18cfb565e38.webp",
+        "thumb": "screens/insight/a18cfb565e38-520.webp",
+        "width": 1440,
+        "height": 960,
+        "label": {
+          "zh": "版本核对",
+          "en": "Version review"
+        },
+        "caption": {
+          "zh": "审核人切换送审批次，核对那一版的正文、附件和修改说明。",
+          "en": "Reviewers switch between submissions to check the exact text, attachments and changes in each version."
+        }
+      },
+      {
+        "src": "screens/insight/37f119d8893e.webp",
+        "preview": "screens/insight/37f119d8893e.webp",
+        "thumb": "screens/insight/37f119d8893e-520.webp",
+        "width": 1440,
+        "height": 960,
+        "label": {
+          "zh": "报送回执",
+          "en": "Submission receipts"
+        },
+        "caption": {
+          "zh": "经办人下载审核通过的文件，完成外部申报后把回执号记在对应版本下。",
+          "en": "After filing the approved documents, the coordinator records the receipt against that version."
+        }
+      }
+    ]
+  },
+  "vote": {
+    "id": "vote",
+    "name": {
+      "zh": "综合评议",
+      "en": "Team review"
+    },
+    "shots": [
+      {
+        "src": "screens/vote/1957b311384c.webp",
+        "preview": "screens/vote/1957b311384c-1560.webp",
+        "thumb": "screens/vote/1957b311384c-520.webp",
+        "width": 3072,
+        "height": 2048,
+        "label": {
+          "zh": "评委投票",
+          "en": "Reviewer ballot"
+        },
+        "caption": {
+          "zh": "评委用完上调名额后，其他单元的上调按钮自动停用，防止超额提交。",
+          "en": "Once a reviewer reaches the limit, the ballot disables further increases."
+        }
+      },
+      {
+        "src": "screens/vote/9fd0165a32f7.webp",
+        "preview": "screens/vote/9fd0165a32f7-1560.webp",
+        "thumb": "screens/vote/9fd0165a32f7-520.webp",
+        "width": 3072,
+        "height": 2048,
+        "label": {
+          "zh": "意见汇总",
+          "en": "Vote breakdown"
+        },
+        "caption": {
+          "zh": "管理台按单元汇总上调、下调和不调整的意见，同时显示还有哪些票没交。",
+          "en": "The dashboard groups votes by team and shows which ballots are still outstanding."
+        }
+      },
+      {
+        "src": "screens/vote/f8dcaf0a90f9.webp",
+        "preview": "screens/vote/f8dcaf0a90f9-1560.webp",
+        "thumb": "screens/vote/f8dcaf0a90f9-520.webp",
+        "width": 3072,
+        "height": 2048,
+        "label": {
+          "zh": "提交记录",
+          "en": "Submission history"
+        },
+        "caption": {
+          "zh": "打开评委编号，就能核对首次访问、提交时间和最新选择。",
+          "en": "Each reviewer ID links to the first visit, submission time and latest selections."
+        }
+      },
+      {
+        "src": "screens/vote/310bdaad292d.webp",
+        "preview": "screens/vote/310bdaad292d-1560.webp",
+        "thumb": "screens/vote/310bdaad292d-520.webp",
+        "width": 3072,
+        "height": 2048,
+        "label": {
+          "zh": "截止与决策",
+          "en": "Final decisions"
+        },
+        "caption": {
+          "zh": "投票截止后，各单元按上调票数排序，管理员逐项确认最终调整。",
+          "en": "When voting closes, teams are ranked by votes for an increase and the administrator confirms each adjustment."
+        }
+      }
+    ]
+  },
+  "meal": {
+    "id": "meal",
+    "name": {
+      "zh": "餐费月结",
+      "en": "Meal settlement"
+    },
+    "shots": [
+      {
+        "src": "screens/meal/9d0b71fc0f54.webp",
+        "preview": "screens/meal/9d0b71fc0f54-1560.webp",
+        "thumb": "screens/meal/9d0b71fc0f54-520.webp",
+        "width": 3072,
+        "height": 1920,
+        "label": {
+          "zh": "月结工作台",
+          "en": "Monthly close"
+        },
+        "caption": {
+          "zh": "选定账期，供应商应结金额和待复核订单在同一页列出。",
+          "en": "The monthly workspace lists amounts due to each vendor alongside orders awaiting review."
+        }
+      },
+      {
+        "src": "screens/meal/b98f4ac06c52.webp",
+        "preview": "screens/meal/b98f4ac06c52-1560.webp",
+        "thumb": "screens/meal/b98f4ac06c52-520.webp",
+        "width": 3072,
+        "height": 1920,
+        "label": {
+          "zh": "餐额规则",
+          "en": "Meal limits"
+        },
+        "caption": {
+          "zh": "对比分次刷卡和整笔超额的核算示例，确认不同餐次的结算上限。",
+          "en": "Side-by-side examples show how meal limits apply to split payments and a single over-limit charge."
+        }
+      },
+      {
+        "src": "screens/meal/196c507aba47.webp",
+        "preview": "screens/meal/196c507aba47-1560.webp",
+        "thumb": "screens/meal/196c507aba47-520.webp",
+        "width": 3072,
+        "height": 1920,
+        "label": {
+          "zh": "超额复核",
+          "en": "Excess charges"
+        },
+        "caption": {
+          "zh": "从订单号追到原始消费金额，逐笔核对餐额上限和实际核减额。",
+          "en": "Each order links the original charge to the meal limit and the amount deducted."
+        }
+      },
+      {
+        "src": "screens/meal/fa206bf4ea51.webp",
+        "preview": "screens/meal/fa206bf4ea51-1560.webp",
+        "thumb": "screens/meal/fa206bf4ea51-520.webp",
+        "width": 3072,
+        "height": 1920,
+        "label": {
+          "zh": "签字结算单",
+          "en": "Vendor statements"
+        },
+        "caption": {
+          "zh": "按供应商打开结算单，在费用汇总和逐笔明细之间切换，核对后下载签字。",
+          "en": "For each vendor, switch between totals and individual charges before downloading the statement for signature."
+        }
+      }
+    ]
+  },
+  "sift": {
+    "id": "sift",
+    "name": {
+      "zh": "Sift",
+      "en": "Sift"
+    },
+    "shots": [
+      {
+        "src": "screens/sift/e6f56bd1d7a7.webp",
+        "preview": "screens/sift/e6f56bd1d7a7-1560.webp",
+        "thumb": "screens/sift/e6f56bd1d7a7-520.webp",
+        "width": 3072,
+        "height": 1920,
+        "label": {
+          "zh": "榜单变化",
+          "en": "Chart movements"
+        },
+        "caption": {
+          "zh": "切换到美国付费榜，散点图和榜单明细一起显示哪些应用排名变化最大。",
+          "en": "The US paid chart pairs a scatterplot with ranked listings to show which apps moved most."
+        }
+      },
+      {
+        "src": "screens/sift/9ce1574e98a4.webp",
+        "preview": "screens/sift/9ce1574e98a4-1560.webp",
+        "thumb": "screens/sift/9ce1574e98a4-520.webp",
+        "width": 3072,
+        "height": 1920,
+        "label": {
+          "zh": "框选应用",
+          "en": "Select a group"
+        },
+        "caption": {
+          "zh": "框选排名上升的散点，下方列表随即只显示选中的应用。",
+          "en": "Drag over rising apps in the plot and the table narrows to that selection."
+        }
+      },
+      {
+        "src": "screens/sift/bee3de1104cb.webp",
+        "preview": "screens/sift/bee3de1104cb-1560.webp",
+        "thumb": "screens/sift/bee3de1104cb-520.webp",
+        "width": 3072,
+        "height": 1920,
+        "label": {
+          "zh": "竞品对比",
+          "en": "App comparison"
+        },
+        "caption": {
+          "zh": "把候选应用放在同一条时间轴上，对照排名走势、售价和评分。",
+          "en": "Compare shortlisted apps on a shared ranking timeline alongside prices and ratings."
+        }
+      },
+      {
+        "src": "screens/sift/86c6bdc7f9ee.webp",
+        "preview": "screens/sift/86c6bdc7f9ee-1560.webp",
+        "thumb": "screens/sift/86c6bdc7f9ee-520.webp",
+        "width": 3072,
+        "height": 1920,
+        "label": {
+          "zh": "地区差异",
+          "en": "Regional rankings"
+        },
+        "caption": {
+          "zh": "打开同一款应用的地区档案，逐个市场核对排名和当地售价。",
+          "en": "An app’s regional profile shows its chart position and local price in each market."
+        }
+      }
+    ]
+  },
+  "radar": {
+    "id": "radar",
+    "name": {
+      "zh": "逮奇雷达",
+      "en": "AI Radar"
+    },
+    "shots": [
+      {
+        "src": "screens/radar/43ae80206ca6.webp",
+        "preview": "screens/radar/43ae80206ca6-1560.webp",
+        "thumb": "screens/radar/43ae80206ca6-520.webp",
+        "width": 3456,
+        "height": 2160,
+        "label": {
+          "zh": "开源生态",
+          "en": "Open source"
+        },
+        "caption": {
+          "zh": "把一天的开源动态集中排在一页，正文保留信源，侧栏可以回看往期。",
+          "en": "Scan open-source news with original sources alongside the archive of past issues."
+        }
+      },
+      {
+        "src": "screens/radar/04f1583dc9c6.webp",
+        "preview": "screens/radar/04f1583dc9c6-1560.webp",
+        "thumb": "screens/radar/04f1583dc9c6-520.webp",
+        "width": 3456,
+        "height": 2160,
+        "label": {
+          "zh": "历史日报",
+          "en": "Daily brief"
+        },
+        "caption": {
+          "zh": "按日期回看头条和当日收录的其他消息。",
+          "en": "Browse the headline and the rest of a day’s brief by date."
+        }
+      },
+      {
+        "src": "screens/radar/8c5cdeafb7c6.webp",
+        "preview": "screens/radar/8c5cdeafb7c6-1560.webp",
+        "thumb": "screens/radar/8c5cdeafb7c6-520.webp",
+        "width": 3456,
+        "height": 2160,
+        "label": {
+          "zh": "事件时间线",
+          "en": "Event timeline"
+        },
+        "caption": {
+          "zh": "沿着时间线看同一事件的后续报道。",
+          "en": "Follow coverage as an event develops over time."
+        }
+      }
+    ]
+  },
+  "kaiwu": {
+    "id": "kaiwu",
+    "name": {
+      "zh": "开物",
+      "en": "Kaiwu"
+    },
+    "shots": [
+      {
+        "src": "screens/kaiwu/fa7371be4610.webp",
+        "preview": "screens/kaiwu/fa7371be4610-1560.webp",
+        "thumb": "screens/kaiwu/fa7371be4610-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "需求估价",
+          "en": "Project estimate"
+        },
+        "caption": {
+          "zh": "选择人事行政，估价器列出这类项目的基准工作量。",
+          "en": "Select HR and administration to see the baseline effort for the project."
+        }
+      },
+      {
+        "src": "screens/kaiwu/51f0b39854ca.webp",
+        "preview": "screens/kaiwu/51f0b39854ca-1560.webp",
+        "thumb": "screens/kaiwu/51f0b39854ca-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "追加条件",
+          "en": "Additional scope"
+        },
+        "caption": {
+          "zh": "选中四项条件后，估算从 15–28 人天变为 24–37 人天。",
+          "en": "Four requirements move the estimate from 15–28 to 24–37 person-days."
+        }
+      },
+      {
+        "src": "screens/kaiwu/31f6922c1b5b.webp",
+        "preview": "screens/kaiwu/31f6922c1b5b-1560.webp",
+        "thumb": "screens/kaiwu/31f6922c1b5b-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "带入咨询",
+          "en": "Handoff"
+        },
+        "caption": {
+          "zh": "把刚刚选好的条件和估算一起带入咨询，免去第二次描述。",
+          "en": "Carry the scope and estimate into the consultation without retyping."
+        }
+      },
+      {
+        "src": "screens/kaiwu/61003e0e473d.webp",
+        "preview": "screens/kaiwu/61003e0e473d-1560.webp",
+        "thumb": "screens/kaiwu/61003e0e473d-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "工作量分解",
+          "en": "Breakdown"
+        },
+        "caption": {
+          "zh": "在产品自带的示例报告里，逐项核对估价范围和依据。",
+          "en": "Review the reasoning and scope behind the estimate in the built-in example report."
+        }
+      },
+      {
+        "src": "screens/kaiwu/c36214f2762b.webp",
+        "preview": "screens/kaiwu/c36214f2762b-1560.webp",
+        "thumb": "screens/kaiwu/c36214f2762b-520.webp",
+        "width": 3136,
+        "height": 1960,
+        "label": {
+          "zh": "实施路线",
+          "en": "Delivery options"
+        },
+        "caption": {
+          "zh": "比较三种方案，再看哪些需求先交付、哪些留到下一期。",
+          "en": "Compare three options and decide what to deliver first."
+        }
+      }
+    ]
+  },
+  "monthly": {
+    "id": "monthly",
+    "name": {
+      "zh": "月度评价",
+      "en": "Monthly review"
+    },
+    "shots": [
+      {
+        "src": "screens/monthly/33d51ab5b5db.webp",
+        "preview": "screens/monthly/33d51ab5b5db-1560.webp",
+        "thumb": "screens/monthly/33d51ab5b5db-520.webp",
+        "width": 2688,
+        "height": 1512,
+        "label": {
+          "zh": "领域进度",
+          "en": "Review progress"
+        },
+        "caption": {
+          "zh": "四个领域有三十份填报，按状态找出还在等待评分的工作。",
+          "en": "Filter thirty submissions across four areas to see which still need a score."
+        }
+      },
+      {
+        "src": "screens/monthly/dd8fd97d1f63.webp",
+        "preview": "screens/monthly/dd8fd97d1f63-1560.webp",
+        "thumb": "screens/monthly/dd8fd97d1f63-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "重点工作",
+          "en": "Key outcomes"
+        },
+        "caption": {
+          "zh": "区分工作成果、客户价值和业务体系完善，也能把原有的 Excel 直接导入。",
+          "en": "Separate outcomes, customer value and process improvements, or import an existing spreadsheet."
+        }
+      },
+      {
+        "src": "screens/monthly/dcebf5f3203c.webp",
+        "preview": "screens/monthly/dcebf5f3203c-1560.webp",
+        "thumb": "screens/monthly/dcebf5f3203c-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "提交前核对",
+          "en": "Review before submitting"
+        },
+        "caption": {
+          "zh": "填完后按工作逐项核对，需要时可以退回修改。",
+          "en": "Review each entry and return to the form to make a correction."
+        }
+      },
+      {
+        "src": "screens/monthly/a55c45276db3.webp",
+        "preview": "screens/monthly/a55c45276db3.webp",
+        "thumb": "screens/monthly/a55c45276db3-520.webp",
+        "width": 860,
+        "height": 1864,
+        "label": {
+          "zh": "移动端进度",
+          "en": "Mobile progress"
+        },
+        "caption": {
+          "zh": "手机上也能检查各领域的提交进度。",
+          "en": "Check the status of each area from a phone."
+        }
+      },
+      {
+        "src": "screens/monthly/46e8a9adbf68.webp",
+        "preview": "screens/monthly/46e8a9adbf68.webp",
+        "thumb": "screens/monthly/46e8a9adbf68-520.webp",
+        "width": 860,
+        "height": 1864,
+        "label": {
+          "zh": "移动端填报",
+          "en": "Mobile form"
+        },
+        "caption": {
+          "zh": "在手机上补记重点工作，保留与桌面端相同的分类。",
+          "en": "Record work on a phone with the same categories as on desktop."
+        }
+      }
+    ]
+  },
+  "decision": {
+    "id": "decision",
+    "name": {
+      "zh": "单元决策推演",
+      "en": "Unit planning"
+    },
+    "shots": [
+      {
+        "src": "screens/decision/ce4fb00b97e2.webp",
+        "preview": "screens/decision/ce4fb00b97e2-1560.webp",
+        "thumb": "screens/decision/ce4fb00b97e2-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "规则矩阵",
+          "en": "Decision matrix"
+        },
+        "caption": {
+          "zh": "先确定每种调整走哪条处理路径，再核对适用条件。",
+          "en": "Match each reorganization decision with a route and the conditions that apply."
+        }
+      },
+      {
+        "src": "screens/decision/74254fac9fdd.webp",
+        "preview": "screens/decision/74254fac9fdd-1560.webp",
+        "thumb": "screens/decision/74254fac9fdd-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "指标承接",
+          "en": "Transfer rules"
+        },
+        "caption": {
+          "zh": "调整前逐项确认哪些指标跟随人员、哪些留在原单元。",
+          "en": "Decide which measures move with people and which stay with their original unit."
+        }
+      }
+    ]
+  },
+  "infra": {
+    "id": "infra",
+    "name": {
+      "zh": "Agent Infra",
+      "en": "Agent Infra"
+    },
+    "shots": [
+      {
+        "src": "screens/infra/5bf63557fc53.webp",
+        "preview": "screens/infra/5bf63557fc53-1560.webp",
+        "thumb": "screens/infra/5bf63557fc53-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "写入与校验",
+          "en": "Write and verify"
+        },
+        "caption": {
+          "zh": "把评审值填回六个单元格，校验原有公式是否完整保留。",
+          "en": "Write six review values and check the existing formulas survived."
+        }
+      },
+      {
+        "src": "screens/infra/8609414f3def.webp",
+        "preview": "screens/infra/8609414f3def-1560.webp",
+        "thumb": "screens/infra/8609414f3def-520.webp",
+        "width": 3072,
+        "height": 1920,
+        "label": {
+          "zh": "定位单元格",
+          "en": "Cell references"
+        },
+        "caption": {
+          "zh": "先读出工作表结构，确定每项结果应该写到哪一格。",
+          "en": "Locate the right cell for each value in the original workbook."
+        }
+      },
+      {
+        "src": "screens/infra/ed0418d0b9b2.webp",
+        "preview": "screens/infra/ed0418d0b9b2-1560.webp",
+        "thumb": "screens/infra/ed0418d0b9b2-520.webp",
+        "width": 3072,
+        "height": 1920,
+        "label": {
+          "zh": "混合检索",
+          "en": "Hybrid retrieval"
+        },
+        "caption": {
+          "zh": "查看两条召回内容，再回到知识空间核对出处。",
+          "en": "Inspect two results and trace them back to their source in the knowledge base."
+        }
+      },
+      {
+        "src": "screens/infra/75721206a9da.webp",
+        "preview": "screens/infra/75721206a9da-1560.webp",
+        "thumb": "screens/infra/75721206a9da-520.webp",
+        "width": 3072,
+        "height": 1920,
+        "label": {
+          "zh": "原表坐标",
+          "en": "Spreadsheet coordinates"
+        },
+        "caption": {
+          "zh": "检索结果保留课程资料的来源和单元格位置，点开即可核对原表对应区域。",
+          "en": "Each retrieval result retains the source worksheet and cell coordinates for verification."
+        }
+      },
+      {
+        "src": "screens/infra/fa36d081b152.webp",
+        "preview": "screens/infra/fa36d081b152-1560.webp",
+        "thumb": "screens/infra/fa36d081b152-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "幻灯片核验",
+          "en": "Slide validation"
+        },
+        "caption": {
+          "zh": "按模板生成述职报告，核对被替换的文字和填入的表格。",
+          "en": "Check the text replacements and table entries in a generated presentation."
+        }
+      }
+    ]
+  },
+  "ledger": {
+    "id": "ledger",
+    "name": {
+      "zh": "采购记账本",
+      "en": "Purchase ledger"
+    },
+    "shots": [
+      {
+        "src": "screens/ledger/5247a530567c.webp",
+        "preview": "screens/ledger/5247a530567c-1560.webp",
+        "thumb": "screens/ledger/5247a530567c-520.webp",
+        "width": 3264,
+        "height": 1836,
+        "label": {
+          "zh": "预支与垫付",
+          "en": "Advances and expenses"
+        },
+        "caption": {
+          "zh": "在同一本账里分清预支款余额和个人需要报销的金额。",
+          "en": "Track the balance of an advance separately from expenses to reimburse."
+        }
+      },
+      {
+        "src": "screens/ledger/26bf95a9bf1b.webp",
+        "preview": "screens/ledger/26bf95a9bf1b-1560.webp",
+        "thumb": "screens/ledger/26bf95a9bf1b-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "凭证明细",
+          "en": "Receipts"
+        },
+        "caption": {
+          "zh": "从垫付记录回到具体采购项和凭证。",
+          "en": "Trace an out-of-pocket expense to its receipt and purchase details."
+        }
+      },
+      {
+        "src": "screens/ledger/5cf474b54295.webp",
+        "preview": "screens/ledger/5cf474b54295-1560.webp",
+        "thumb": "screens/ledger/5cf474b54295-520.webp",
+        "width": 3168,
+        "height": 1782,
+        "label": {
+          "zh": "本地备份",
+          "en": "Local backup"
+        },
+        "caption": {
+          "zh": "核对结算进度，导出一份可离线保存的账本。",
+          "en": "Check settlement progress and export a copy for offline use."
+        }
+      }
+    ]
+  },
+  "people": {
+    "id": "people",
+    "name": {
+      "zh": "人才盘点驾驶舱",
+      "en": "Talent review"
+    },
+    "shots": [
+      {
+        "src": "screens/people/1fd747ed07fb.webp",
+        "preview": "screens/people/1fd747ed07fb-1560.webp",
+        "thumb": "screens/people/1fd747ed07fb-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "组合筛选",
+          "en": "Combined filters"
+        },
+        "caption": {
+          "zh": "叠加条件缩小人才范围，再对照筛选结果。",
+          "en": "Combine criteria to narrow a group of people for review."
+        }
+      }
+    ]
+  },
+  "excel": {
+    "id": "excel",
+    "name": {
+      "zh": "评聘结果 Excel 生成器",
+      "en": "Assessment workbook"
+    },
+    "shots": [
+      {
+        "src": "screens/excel/95cd8cf5d61a.webp",
+        "preview": "screens/excel/95cd8cf5d61a-1560.webp",
+        "thumb": "screens/excel/95cd8cf5d61a-520.webp",
+        "width": 3220,
+        "height": 1380,
+        "label": {
+          "zh": "双表匹配",
+          "en": "Workbook matching"
+        },
+        "caption": {
+          "zh": "把岗位清单和评聘结果放在一起，先核对判定规则。",
+          "en": "Match role and assessment files against the visible decision rules."
+        }
+      },
+      {
+        "src": "screens/excel/0241f424879f.webp",
+        "preview": "screens/excel/0241f424879f-1560.webp",
+        "thumb": "screens/excel/0241f424879f-520.webp",
+        "width": 3072,
+        "height": 1728,
+        "label": {
+          "zh": "结果汇总",
+          "en": "Results"
+        },
+        "caption": {
+          "zh": "把两份表按岗位匹配，逐项列出成功、缺分、未达分数线和编制不足的结果。",
+          "en": "Join two workbooks by role and identify successful matches, missing scores, scores below the threshold and unavailable positions."
+        }
+      }
+    ]
+  },
+  "daily": {
+    "id": "daily",
+    "name": {
+      "zh": "工作日报",
+      "en": "Daily report"
+    },
+    "shots": [
+      {
+        "src": "screens/daily/0634fbeb6f8f.webp",
+        "preview": "screens/daily/0634fbeb6f8f-1560.webp",
+        "thumb": "screens/daily/0634fbeb6f8f-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "统稿工作台",
+          "en": "Editorial desk"
+        },
+        "caption": {
+          "zh": "对照领域原稿修改文字，右侧的成稿预览跟着当前段落定位。",
+          "en": "Compare team drafts while editing. The preview on the right follows the current section."
+        }
+      },
+      {
+        "src": "screens/daily/1f3713e0df24.webp",
+        "preview": "screens/daily/1f3713e0df24-1560.webp",
+        "thumb": "screens/daily/1f3713e0df24-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "五个领域的进度",
+          "en": "Five workstreams"
+        },
+        "caption": {
+          "zh": "按领域查看提交记录、同步信息和待核实的风险。",
+          "en": "Review submissions, team updates and unresolved risks by area."
+        }
+      },
+      {
+        "src": "screens/daily/dfd44f5bcef1.webp",
+        "preview": "screens/daily/dfd44f5bcef1-1560.webp",
+        "thumb": "screens/daily/dfd44f5bcef1-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "核实风险",
+          "en": "Flagged text"
+        },
+        "caption": {
+          "zh": "从待核实项回到对应的原稿和成稿位置，检查修改是否合适。",
+          "en": "Jump from a flagged passage to the source and final draft to verify an edit."
+        }
+      },
+      {
+        "src": "screens/daily/0370a5c96653.webp",
+        "preview": "screens/daily/0370a5c96653-1560.webp",
+        "thumb": "screens/daily/0370a5c96653-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "版本追溯",
+          "en": "Version history"
+        },
+        "caption": {
+          "zh": "在稿件历史里检查每次修改保留了哪些信息。",
+          "en": "Look through versions to see how each edit changed the report."
+        }
+      },
+      {
+        "src": "screens/daily/c6649aef0e21.webp",
+        "preview": "screens/daily/c6649aef0e21-1560.webp",
+        "thumb": "screens/daily/c6649aef0e21-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "定稿与导出",
+          "en": "Final output"
+        },
+        "caption": {
+          "zh": "确认定稿，再按分发需要导出不同格式。",
+          "en": "Confirm the final draft and choose an export format for distribution."
+        }
+      },
+      {
+        "src": "screens/daily/9e3b42d3ad49.webp",
+        "preview": "screens/daily/9e3b42d3ad49.webp",
+        "thumb": "screens/daily/9e3b42d3ad49-520.webp",
+        "width": 1290,
+        "height": 2796,
+        "label": {
+          "zh": "跨日续填",
+          "en": "Carry forward"
+        },
+        "caption": {
+          "zh": "在手机上接续昨天没做完的任务，补充今天的进展。",
+          "en": "Carry an unfinished item into the next day and add updates on a phone."
+        }
+      }
+    ]
+  },
+  "headcount": {
+    "id": "headcount",
+    "name": {
+      "zh": "月末人数统计台",
+      "en": "Month-end headcount"
+    },
+    "shots": [
+      {
+        "src": "screens/headcount/424363070dfa.webp",
+        "preview": "screens/headcount/424363070dfa-1560.webp",
+        "thumb": "screens/headcount/424363070dfa-520.webp",
+        "width": 3600,
+        "height": 2250,
+        "label": {
+          "zh": "月度快照",
+          "en": "Monthly snapshot"
+        },
+        "caption": {
+          "zh": "选定月份导入当月名册，全年台账随月度快照更新。",
+          "en": "Import a roster for a particular month. The annual register updates from its monthly snapshots."
+        }
+      },
+      {
+        "src": "screens/headcount/04893a24b339.webp",
+        "preview": "screens/headcount/04893a24b339-1560.webp",
+        "thumb": "screens/headcount/04893a24b339-520.webp",
+        "width": 3600,
+        "height": 4980,
+        "label": {
+          "zh": "全年台账",
+          "en": "Annual register"
+        },
+        "caption": {
+          "zh": "在核算单元和当前组织间切换归集口径，页尾按月核对上传情况。",
+          "en": "Switch the grouping between accounting units and the current organization, then review each month’s upload status."
+        }
+      }
+    ]
+  },
+  "salary": {
+    "id": "salary",
+    "name": {
+      "zh": "高级经理薪酬测算",
+      "en": "Executive pay modelling"
+    },
+    "shots": [
+      {
+        "src": "screens/salary/6ce3f276ce1c.webp",
+        "preview": "screens/salary/6ce3f276ce1c-1560.webp",
+        "thumb": "screens/salary/6ce3f276ce1c-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "年度薪酬仪表",
+          "en": "Annual package"
+        },
+        "caption": {
+          "zh": "从全年的收入构成读到每月的发放分布。",
+          "en": "See how the annual package breaks down into monthly payments."
+        }
+      },
+      {
+        "src": "screens/salary/4287e28f5014.webp",
+        "preview": "screens/salary/4287e28f5014-1560.webp",
+        "thumb": "screens/salary/4287e28f5014-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "目标绩效三档对比",
+          "en": "Three targets"
+        },
+        "caption": {
+          "zh": "选择不同利润目标，比较相应的绩效收入。",
+          "en": "Compare the performance-related component at three profit targets."
+        }
+      },
+      {
+        "src": "screens/salary/8bf182fb482e.webp",
+        "preview": "screens/salary/8bf182fb482e-1560.webp",
+        "thumb": "screens/salary/8bf182fb482e-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "工资包与增长率",
+          "en": "Pay budget"
+        },
+        "caption": {
+          "zh": "把当年四项分配与上一年总额放在一起，核算增幅。",
+          "en": "Compare the four allocations this year against last year’s total to check the rate of change."
+        }
+      },
+      {
+        "src": "screens/salary/801627ac7e13.webp",
+        "preview": "screens/salary/801627ac7e13-1560.webp",
+        "thumb": "screens/salary/801627ac7e13-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "联动参数",
+          "en": "Scenario inputs"
+        },
+        "caption": {
+          "zh": "在同一个面板查看利润目标、单位结果和个人绩效档位。",
+          "en": "Review profit targets, team results and individual ratings in one place."
+        }
+      }
+    ]
+  },
+  "severance": {
+    "id": "severance",
+    "name": {
+      "zh": "协解金计算器",
+      "en": "Separation calculator"
+    },
+    "shots": [
+      {
+        "src": "screens/severance/8ada878d9fda.webp",
+        "preview": "screens/severance/8ada878d9fda-1560.webp",
+        "thumb": "screens/severance/8ada878d9fda-520.webp",
+        "width": 3600,
+        "height": 2250,
+        "label": {
+          "zh": "测算参数",
+          "en": "Calculation settings"
+        },
+        "caption": {
+          "zh": "选择工资表，核对计算截止日和适用参数。",
+          "en": "Pick the source workbook, check the cut-off date and review the parameters."
+        }
+      },
+      {
+        "src": "screens/severance/400da2c72a42.webp",
+        "preview": "screens/severance/400da2c72a42-1560.webp",
+        "thumb": "screens/severance/400da2c72a42-520.webp",
+        "width": 3200,
+        "height": 2000,
+        "label": {
+          "zh": "分档规则",
+          "en": "Tiered rules"
+        },
+        "caption": {
+          "zh": "在规则表里核对每档的边界和税率。",
+          "en": "Inspect the boundaries and rate of each tier in the rules table."
+        }
+      }
+    ]
+  },
+  "payslip": {
+    "id": "payslip",
+    "name": {
+      "zh": "工资条邮件系统",
+      "en": "Payslip delivery"
+    },
+    "shots": [
+      {
+        "src": "screens/payslip/1d2e62a26a9b.webp",
+        "preview": "screens/payslip/1d2e62a26a9b-1560.webp",
+        "thumb": "screens/payslip/1d2e62a26a9b-520.webp",
+        "width": 3072,
+        "height": 1920,
+        "label": {
+          "zh": "选择账期",
+          "en": "Pay period"
+        },
+        "caption": {
+          "zh": "选择工资所属月份后导入工作簿，进入待核对的工资条列表。",
+          "en": "Choose the pay period and upload the workbook to prepare the payslips for review."
+        }
+      },
+      {
+        "src": "screens/payslip/5db1a348ed3a.webp",
+        "preview": "screens/payslip/5db1a348ed3a-1560.webp",
+        "thumb": "screens/payslip/5db1a348ed3a-520.webp",
+        "width": 3072,
+        "height": 1920,
+        "label": {
+          "zh": "邮件预览",
+          "en": "Email preview"
+        },
+        "caption": {
+          "zh": "发送前查看收件人会看到的整封邮件，逐项核对工资明细。",
+          "en": "Check the exact email a recipient would receive before sending it."
+        }
+      },
+      {
+        "src": "screens/payslip/1731c0f4517a.webp",
+        "preview": "screens/payslip/1731c0f4517a-1560.webp",
+        "thumb": "screens/payslip/1731c0f4517a-520.webp",
+        "width": 3072,
+        "height": 1920,
+        "label": {
+          "zh": "工资解析与匹配",
+          "en": "Recipient matching"
+        },
+        "caption": {
+          "zh": "解析工资表，把每条记录与登记的收件邮箱对应起来。",
+          "en": "Parse the source workbook and match each row with a registered email address."
+        }
+      },
+      {
+        "src": "screens/payslip/3b1185b3bf51.webp",
+        "preview": "screens/payslip/3b1185b3bf51-1560.webp",
+        "thumb": "screens/payslip/3b1185b3bf51-520.webp",
+        "width": 3072,
+        "height": 1920,
+        "label": {
+          "zh": "收件人确认",
+          "en": "Recipient review"
+        },
+        "caption": {
+          "zh": "按人员逐项检查收件地址。",
+          "en": "Review delivery addresses one person at a time."
+        }
+      }
+    ]
+  }
+}

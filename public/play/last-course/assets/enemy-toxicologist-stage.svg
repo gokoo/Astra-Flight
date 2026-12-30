@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img">
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="45%" r="66%">
+      <stop offset="0" stop-color="#00c6d7" stop-opacity=".42"/>
+      <stop offset=".36" stop-color="#7b0712" stop-opacity=".45"/>
+      <stop offset=".76" stop-color="#090203" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#050203" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="robe" x1="0" x2="1">
+      <stop offset="0" stop-color="#061522"/>
+      <stop offset=".45" stop-color="#07070c"/>
+      <stop offset="1" stop-color="#5c070d"/>
+    </linearGradient>
+    <linearGradient id="mask" x1="0" x2="1">
+      <stop offset="0" stop-color="#12333c"/>
+      <stop offset=".48" stop-color="#9bb6ad"/>
+      <stop offset="1" stop-color="#2a0b0e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2="1">
+      <stop offset="0" stop-color="#6c3e10"/>
+      <stop offset=".48" stop-color="#f2d17a"/>
+      <stop offset="1" stop-color="#7b3512"/>
+    </linearGradient>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1.4" cy="1.3" r=".95" fill="#f2d17a" opacity=".22"/>
+      <circle cx="5.2" cy="5" r=".85" fill="#f0443e" opacity=".18"/>
+    </pattern>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="31"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="none"/>
+  <ellipse cx="320" cy="196" rx="286" ry="150" fill="url(#halo)"/>
+  <ellipse cx="320" cy="294" rx="242" ry="46" fill="#030102" opacity=".72"/>
+  <path d="M101 312c26-106 83-165 171-179 124-19 209 39 263 179z" fill="url(#robe)" stroke="#020101" stroke-width="11" filter="url(#rough)"/>
+  <path d="M151 311c14-77 48-126 104-147l35 147z" fill="#005e6c" opacity=".42"/>
+  <path d="M489 311c-24-80-62-130-116-148l-24 148z" fill="#b81424" opacity=".58"/>
+  <path d="M192 181c14-98 57-148 130-148 77 0 120 56 130 154 39 25 51 67 31 104-30 55-92 76-166 76-82 0-150-31-176-88-18-40 0-75 51-98z" fill="#05060b" stroke="#010101" stroke-width="10"/>
+  <path d="M218 168c22-75 56-112 103-112 51 0 83 42 100 117-30-17-63-25-99-25-39 0-73 7-104 20z" fill="#0a2731"/>
+  <path d="M188 170c33-63 78-102 135-117M455 183c-23-69-59-112-109-130" fill="none" stroke="#b81424" stroke-width="15" stroke-linecap="square" opacity=".82"/>
+  <path d="M226 212c25-33 56-50 95-50 42 0 74 18 97 53l-22 86c-21 26-47 39-80 39-34 0-61-14-81-42z" fill="#111823" stroke="#020203" stroke-width="9"/>
+  <path d="M245 212c24-21 49-32 77-32 29 0 54 12 75 34l-15 60c-18 22-39 33-64 33-26 0-48-11-65-34z" fill="url(#mask)" opacity=".9"/>
+  <path d="M260 226l51-16-12 23-49 9z" fill="#00c6d7" stroke="#051014" stroke-width="7"/>
+  <path d="M379 226l-51-16 12 23 49 9z" fill="#f0443e" stroke="#120307" stroke-width="7"/>
+  <path d="M302 254l18-59 21 59-21 31z" fill="url(#gold)" stroke="#2b1207" stroke-width="6"/>
+  <path d="M274 292c34 12 63 12 92 0" fill="none" stroke="#071014" stroke-width="19" stroke-linecap="round"/>
+  <path d="M275 287c34 8 63 8 91 0" fill="none" stroke="#f0443e" stroke-width="7" stroke-linecap="round"/>
+  <path d="M138 306l77-69 35 21-52 91M500 306l-77-69-35 21 52 91" fill="#081014" stroke="#c99532" stroke-width="7"/>
+  <path d="M197 265l-31 77M221 272l-19 75M443 265l31 77M419 272l19 75" fill="none" stroke="#f2d17a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M231 327h178" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="square"/>
+  <path d="M126 322h80M434 322h80M197 67h77M369 67h77" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="square" opacity=".72"/>
+  <path d="M454 260h48v56h-48z" fill="#061014" stroke="#00c6d7" stroke-width="7"/>
+  <path d="M466 275h24v31h-24z" fill="#00c6d7" opacity=".76"/>
+  <path d="M119 270h45v51h-45z" fill="#120607" stroke="#f0443e" stroke-width="7"/>
+  <path d="M131 282h21v29h-21z" fill="#f0443e" opacity=".62"/>
+  <path d="M278 336c9-26 23-39 42-39 20 0 34 13 43 39z" fill="url(#gold)" stroke="#321506" stroke-width="7"/>
+  <path d="M257 336h126" fill="none" stroke="#f2d17a" stroke-width="6"/>
+  <rect x="80" y="25" width="480" height="318" fill="url(#dots)" opacity=".55"/>
+</svg>

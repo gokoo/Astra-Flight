@@ -1,0 +1,73 @@
+{
+  "original": {
+    "steps": 11628,
+    "base_ms": 59628868,
+    "clipped_ms": 49328875,
+    "delta_ms": 10299993,
+    "delta_by_step": {
+      "load_project_markdown": 9512664,
+      "score_chunks": 508532,
+      "calibrate_scores": 215962,
+      "summarize": 46989,
+      "export_match_pdf": 13284,
+      "derive_interview_updates": 2562
+    },
+    "load_ms": 10231979,
+    "reads": 933,
+    "under10ms": 871,
+    "over30s": 23,
+    "over30ms_total": 10202664,
+    "median": 0.001,
+    "p95": 1.003,
+    "p99": 370.619,
+    "avg": 10.9668,
+    "maximum": 1088.496
+  },
+  "added": {
+    "steps": 5944,
+    "base_ms": 28764639,
+    "clipped_ms": 23257785,
+    "delta_ms": 5506854,
+    "delta_by_step": {
+      "load_project_markdown": 2568349,
+      "score_chunks": 1818109,
+      "calibrate_scores": 0,
+      "summarize": 1120396,
+      "export_match_pdf": 0
+    },
+    "load_ms": 4430967,
+    "reads": 500,
+    "under10ms": 431,
+    "over30s": 62,
+    "over30ms_total": 4428349,
+    "median": 0.001,
+    "p95": 75.013,
+    "p99": 75.017,
+    "avg": 8.8619,
+    "maximum": 75.027
+  },
+  "cumulative": {
+    "steps": 17572,
+    "base_ms": 88393507,
+    "clipped_ms": 72586660,
+    "delta_ms": 15806847,
+    "delta_by_step": {
+      "load_project_markdown": 12081013,
+      "score_chunks": 2326641,
+      "calibrate_scores": 215962,
+      "summarize": 1167385,
+      "export_match_pdf": 13284,
+      "derive_interview_updates": 2562
+    },
+    "load_ms": 14662946,
+    "reads": 1433,
+    "under10ms": 1302,
+    "over30s": 85,
+    "over30ms_total": 14631013,
+    "median": 0.001,
+    "p95": 75.011,
+    "p99": 260.814,
+    "avg": 10.2323,
+    "maximum": 1088.496
+  }
+}

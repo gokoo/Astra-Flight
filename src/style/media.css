@@ -1,0 +1,239 @@
+.media-layer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  position: fixed;
+  overflow-y: auto;
+  border: 0;
+  background: #111110;
+  color: var(--paper);
+  overscroll-behavior: contain;
+  color-scheme: dark;
+}
+.media-layer[open] {
+  display: grid;
+  place-items: center;
+  animation: theatre-in 0.37s var(--ease) both;
+}
+.media-layer::backdrop {
+  background: rgb(10 10 9/0.946);
+  backdrop-filter: blur(22px);
+}
+.theatre {
+  position: relative;
+  width: min(92vw, calc((100dvh - 159px) * 16 / 9), 1750px);
+  margin: auto;
+  min-width: min(94vw, 540px);
+  display: grid;
+}
+.theatre .exit {
+  position: absolute;
+  right: 0;
+  top: 12px;
+  border: 1px solid #ffffff50;
+  color: var(--paper);
+  width: 42px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  z-index: 1;
+}
+.theatre .exit:hover,
+.photo-controls button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+.player-cap {
+  height: 70px;
+  display: flex;
+  gap: 21px;
+  align-items: center;
+  padding-right: 55px;
+  min-width: 0;
+}
+.player-cap h2,
+.player-cap h2:lang(en) {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(19px, 1.58vw, 34px);
+  letter-spacing: -0.026em;
+  line-height: 1.16;
+}
+.feature-player video {
+  aspect-ratio: 16/9;
+  max-height: calc(100dvh - 160px);
+  width: 100%;
+  object-fit: contain;
+  background: black;
+}
+.feature-player video::cue {
+  font-family: var(--sans);
+  background-color: rgb(0 0 0/0.83);
+  line-height: 1.6;
+}
+.player-foot {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding-block: 12px;
+  font-size: clamp(14px, 1vw, 18px);
+}
+.player-foot a,
+.player-foot button {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+.player-foot a:hover,
+.player-foot > button:hover {
+  color: #ff8865;
+}
+.player-foot > button:last-child {
+  margin-left: auto;
+}
+.player-foot p {
+  flex: 1;
+  line-height: 1.68;
+  font-size: clamp(14px, 1.07vw, 20px);
+  color: #d9d8d4;
+}
+.photo-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.photo-controls button {
+  width: 44px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #ffffff45;
+  transition:
+    background 0.26s,
+    color 0.25s;
+}
+.still-viewer,
+.feature-player {
+  display: grid;
+  min-width: 0;
+}
+.photo-stage {
+  background: #0003;
+  overflow: auto;
+  width: 100%;
+  height: min(72dvh, 80vw);
+  overscroll-behavior: contain;
+  display: flex;
+  align-items: stretch;
+}
+.zoom-picture {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: zoom-in;
+}
+.zoom-picture img {
+  object-fit: contain;
+  max-width: 100%;
+  max-height: 100%;
+  height: 100%;
+  width: 100%;
+  user-select: none;
+  animation: theatre-in 0.37s var(--ease);
+}
+.zoom-in .zoom-picture {
+  cursor: grab;
+  position: relative;
+}
+.zoom-in .zoom-picture:active {
+  cursor: grabbing;
+}
+.zoom-in .zoom-picture img {
+  animation: none;
+}
+@keyframes theatre-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.984);
+  }
+}
+@media (max-width: 760px) {
+  .theatre {
+    width: 92vw;
+    min-width: 0;
+  }
+  .player-cap {
+    gap: 13px;
+    padding-right: 48px;
+  }
+  .player-cap h2,
+  .player-cap h2:lang(en) {
+    font-size: 17px;
+  }
+  .photo-stage {
+    height: min(58dvh, 138vw);
+  }
+
+  .player-foot {
+    gap: 18px;
+    font-size: 13px;
+  }
+  .player-foot a,
+  .player-foot button {
+    gap: 6px;
+  }
+  .still-viewer .player-foot {
+    flex-direction: column;
+    padding-top: 18px;
+    gap: 18px;
+  }
+  .player-foot p {
+    width: 100%;
+    font-size: 14px;
+  }
+  .photo-controls {
+    align-self: flex-end;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .theatre {
+    width: min(95vw, 144dvh);
+  }
+  .player-cap,
+  .player-foot {
+    min-height: 44px;
+    height: 44px;
+    padding-block: 0;
+  }
+  .feature-player video,
+  .photo-stage {
+    height: calc(100dvh - 98px);
+    max-height: calc(100dvh - 98px);
+  }
+  .theatre .exit {
+    width: 34px;
+    top: 4px;
+  }
+  .still-viewer .player-foot {
+    flex-direction: row;
+    padding-top: 5px;
+  }
+  .photo-controls {
+    align-self: center;
+  }
+  .photo-controls button {
+    width: 32px;
+    min-height: 32px;
+  }
+  .player-foot p {
+    font-size: 12px;
+  }
+}

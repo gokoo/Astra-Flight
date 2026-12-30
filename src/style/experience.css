@@ -1,0 +1,60 @@
+.project-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.project-actions > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  gap: 0.48em;
+  text-align: left;
+  color: var(--ink);
+  transition:
+    color 0.22s,
+    background 0.22s,
+    border-color 0.22s;
+}
+.project-actions .mono {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+.project-actions .experience-primary {
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.project-actions .experience-primary .mono {
+  color: rgb(246 245 239 / 0.78);
+}
+.project-actions .experience-primary:hover {
+  background: var(--sun);
+  color: var(--ink);
+  text-decoration: none;
+}
+.project-actions .experience-primary:hover .mono {
+  color: var(--ink);
+}
+.project-actions .visit-project {
+  color: var(--ink);
+}
+.project-actions .visit-secondary {
+  color: var(--muted);
+}
+.project-actions svg {
+  transition: transform 0.42s var(--ease);
+}
+.project-actions a:hover svg {
+  transform: translate(2px, -2px);
+}
+.project-actions > :not(.experience-primary):is(:hover, :focus-visible) {
+  color: var(--dark-sun);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}

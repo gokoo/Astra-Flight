@@ -1,0 +1,200 @@
+.contact {
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  border-top: 1px solid var(--line);
+  margin-top: var(--block-y, clamp(64px, 6.2vw, 108px));
+  padding-block: clamp(56px, 5.5vw, 96px);
+  scroll-margin-top: calc(var(--top) + 18px);
+}
+.contact h2 {
+  font-size: clamp(32px, 3.85vw, 78px);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.04em;
+}
+.contact h2:lang(en) {
+  font-size: clamp(36px, 4.25vw, 84px);
+  line-height: 1.14;
+}
+.contact h2 span {
+  color: var(--sun);
+}
+.contact-copy {
+  max-width: 35em;
+  font-size: clamp(16px, 1.34vw, 24px);
+  line-height: 1.75;
+  color: #42413c;
+}
+.contact-copy:lang(en) {
+  line-height: 1.56;
+}
+.contact-copy p + p {
+  margin-top: 0.76em;
+}
+.contact-address {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  gap: 0.34em;
+  margin-top: 0.87em;
+  padding-bottom: 0.14em;
+  border-bottom: 1px solid var(--sun);
+  font-size: clamp(24px, 3.14vw, 60px);
+  line-height: 1.18;
+  font-weight: 500;
+  letter-spacing: -0.046em;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  transition: color 0.24s;
+}
+.contact-address svg {
+  width: 0.72em;
+  height: 0.72em;
+  transition: transform 0.52s var(--ease);
+}
+.contact-address:hover svg {
+  transform: translate(0.12em, -0.12em);
+}
+.contact-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 2em;
+  margin-top: 0.8em;
+  font-size: clamp(14px, 1.05vw, 18px);
+  color: var(--ink);
+  font-weight: 500;
+}
+.contact-actions > * {
+  min-height: 44px;
+}
+.contact-actions .clip {
+  min-width: 6em;
+}
+.contact-actions .clip:lang(en) {
+  min-width: 7em;
+}
+.contact-address:hover,
+.contact-actions .clip:hover,
+.contact-actions [data-status='error'] {
+  color: var(--dark-sun);
+}
+
+/* Compact Vermilion Halftone Signature Footer (<=320px desktop) */
+.flight-end {
+  background: var(--sun);
+  color: var(--ink);
+  overflow: clip;
+  --foot: clamp(20px, 2vw, 34px);
+}
+.bottom-inner {
+  padding-top: var(--foot);
+  padding-bottom: max(var(--foot), env(safe-area-inset-bottom));
+}
+.foot-rule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  line-height: 1.8;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.flock-tip {
+  margin-left: auto;
+}
+.foot-rule .top-sound {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+}
+.foot-rule .top-sound .magnet {
+  height: auto;
+  min-width: 0;
+  gap: 8px;
+}
+.foot-rule .top-sound[aria-pressed='true'] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.foot-rule .top-sound .spectrum {
+  width: 17px;
+  height: 15px;
+}
+.foot-rule .motion-switch i {
+  background-color: rgb(25 25 22 / 0.72);
+  box-shadow: inset 0 0 0 1px rgb(25 25 22 / 0.88);
+}
+.foot-rule .motion-switch[aria-checked='true'] i {
+  background-color: var(--ink);
+  box-shadow: none;
+}
+.foot-rule .motion-switch i:after {
+  background: var(--sun);
+}
+.flock {
+  display: block;
+  width: 102%;
+  margin: calc(var(--foot) * 0.85) -1% 0;
+  line-height: 1;
+  cursor: crosshair;
+}
+.flock canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6;
+  max-height: 180px;
+}
+.flight-end :focus-visible {
+  outline-color: var(--ink);
+}
+.return-top {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.return-top svg {
+  transition: transform 0.42s var(--ease);
+}
+.return-top:hover svg {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 860px) {
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-block: 48px;
+  }
+  .contact-copy {
+    max-width: none;
+  }
+}
+@media (max-width: 760px) {
+  .contact-address {
+    font-size: clamp(23px, 7.6vw, 37px);
+  }
+  .foot-rule {
+    gap: 10px 14px;
+    font-size: 12.5px;
+  }
+  .flock-tip {
+    margin-left: 0;
+    width: 100%;
+    order: 5;
+  }
+  .foot-rule .return-top {
+    margin-left: auto;
+  }
+  .flock {
+    margin-top: 18px;
+  }
+  .flock canvas {
+    aspect-ratio: 2.1;
+    max-height: 160px;
+  }
+}

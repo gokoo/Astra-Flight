@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="74%">
+      <stop offset="0" stop-color="#153944"/>
+      <stop offset=".42" stop-color="#19070a"/>
+      <stop offset="1" stop-color="#050203"/>
+    </radialGradient>
+    <linearGradient id="robe" x1="0" x2="1">
+      <stop offset="0" stop-color="#07131e"/>
+      <stop offset=".48" stop-color="#07070c"/>
+      <stop offset="1" stop-color="#4a0709"/>
+    </linearGradient>
+    <linearGradient id="mask" x1="0" x2="1">
+      <stop offset="0" stop-color="#163b43"/>
+      <stop offset=".5" stop-color="#7fa7a7"/>
+      <stop offset="1" stop-color="#1c1014"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2="1">
+      <stop offset="0" stop-color="#6c3e10"/>
+      <stop offset=".48" stop-color="#f2d17a"/>
+      <stop offset="1" stop-color="#7b3512"/>
+    </linearGradient>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".85" fill="#f2d17a" opacity=".22"/>
+      <circle cx="4.4" cy="4.2" r=".75" fill="#f0443e" opacity=".2"/>
+    </pattern>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="2" seed="19"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.2"/>
+    </filter>
+  </defs>
+  <rect width="256" height="256" rx="18" fill="#050203"/>
+  <rect x="8" y="8" width="240" height="240" rx="13" fill="url(#bg)" stroke="#c99532" stroke-width="3"/>
+  <path d="M32 228c11-72 41-113 89-124 61-13 93 29 105 124z" fill="url(#robe)" stroke="#050203" stroke-width="6" filter="url(#rough)"/>
+  <path d="M62 224c4-43 18-74 41-94l15 94z" fill="#005e6c" opacity=".42"/>
+  <path d="M194 224c-7-44-22-75-47-94l-10 94z" fill="#b81424" opacity=".5"/>
+  <path d="M58 103c9-55 33-84 72-84 42 0 65 34 68 88 18 13 24 35 16 53-13 31-45 46-85 46-44 0-78-17-91-49-8-19 0-39 20-54z" fill="#05060b" stroke="#010101" stroke-width="5"/>
+  <path d="M78 95c12-42 29-62 52-62 25 0 40 24 48 64-16-9-32-13-49-13-19 0-36 4-51 11z" fill="#0b2631"/>
+  <path d="M72 92c17-35 40-56 70-62M190 102c-11-38-28-62-52-72" fill="none" stroke="#b81424" stroke-width="6" stroke-linecap="square" opacity=".82"/>
+  <path d="M78 118c12-18 30-28 51-28 22 0 39 10 51 29l-11 54c-11 16-25 24-42 24-18 0-33-9-43-25z" fill="#101620" stroke="#020203" stroke-width="5"/>
+  <path d="M88 122c12-11 26-17 42-17 16 0 29 6 40 18l-7 36c-9 13-21 20-35 20s-26-7-35-20z" fill="url(#mask)" opacity=".88"/>
+  <path d="M95 128l24-7-5 12-23 4z" fill="#00c6d7" stroke="#061014" stroke-width="3"/>
+  <path d="M160 128l-24-7 5 12 23 4z" fill="#f0443e" stroke="#120307" stroke-width="3"/>
+  <path d="M119 143l10-28 11 28-11 18z" fill="url(#gold)" stroke="#2a1206" stroke-width="3"/>
+  <path d="M104 165c17 7 31 7 47 0" fill="none" stroke="#071014" stroke-width="9" stroke-linecap="round"/>
+  <path d="M104 162c17 4 31 4 47 0" fill="none" stroke="#f0443e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M56 215l26-28 12 6-17 35zM200 215l-27-28-12 6 18 35z" fill="#0a1013" stroke="#c99532" stroke-width="3"/>
+  <path d="M76 198l-9 31M88 198l-4 32M169 198l5 32M181 198l10 31" fill="none" stroke="#f2d17a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M92 219h74" fill="none" stroke="#c99532" stroke-width="5" stroke-linecap="square"/>
+  <path d="M174 211h22v23h-22z" fill="#071014" stroke="#00c6d7" stroke-width="3"/>
+  <path d="M180 216h10v13h-10z" fill="#00c6d7" opacity=".72"/>
+  <path d="M28 35h56M172 35h56M31 222h194" fill="none" stroke="#c99532" stroke-width="3" stroke-linecap="square" opacity=".78"/>
+  <rect x="15" y="15" width="226" height="226" rx="10" fill="url(#dots)" opacity=".58"/>
+  <rect x="8" y="8" width="240" height="240" rx="13" fill="none" stroke="#050203" stroke-width="2"/>
+</svg>

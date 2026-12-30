@@ -1,0 +1,323 @@
+.screening {
+  --angle: 0;
+  position: relative;
+  isolation: isolate;
+  background: #131312;
+  color: var(--paper);
+  padding-block: clamp(90px, 8.1vw, 166px) clamp(100px, 8.7vw, 196px);
+  overflow: hidden;
+}
+.screening:after,
+.colour-spill {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.colour-spill {
+  inset: 8% 20% 1% 0;
+  transform: translate3d(0, calc(var(--angle) * 10%), 0);
+  opacity: 0.28;
+  z-index: -2;
+}
+.colour-spill img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(103px) saturate(1.7);
+  animation: light 0.9s ease-out both;
+}
+@keyframes light {
+  from {
+    opacity: 0.35;
+  }
+}
+.screening:after {
+  content: '';
+  background-image: url(/flight/grain.svg);
+  mix-blend-mode: screen;
+  opacity: 0.096;
+}
+.screening-title,
+.recording {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.screening-title {
+  margin-bottom: clamp(36px, 4vw, 85px);
+}
+.screening-title h2,
+.screening-title h2:lang(en) {
+  font-size: clamp(62px, 6.88vw, 138px);
+  letter-spacing: -0.073em;
+  line-height: 1.09;
+  margin-left: -0.036em;
+}
+.screening-title h2:lang(en) {
+  letter-spacing: -0.065em;
+}
+.recording {
+  font-size: clamp(14px, 1vw, 18px);
+  align-self: flex-end;
+  gap: 8px;
+  padding-bottom: 0.42em;
+}
+.recording svg {
+  margin-right: 18px;
+  color: var(--sun);
+}
+.recording .mono {
+  font-size: 1.03em;
+}
+.projection {
+  display: grid;
+  gap: 6vw;
+  grid-template-columns: 1.97fr 1fr;
+  align-items: start;
+}
+.film-left {
+  position: relative;
+  min-width: 0;
+}
+.film-screen {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  width: 100%;
+  background: black;
+  box-shadow: 0 15px 85px #0005;
+}
+.film-still,
+.filmstrip {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.film-still {
+  animation: liftframe 0.6s var(--ease) both;
+}
+@keyframes liftframe {
+  from {
+    opacity: 0.44;
+    scale: 1.032;
+  }
+}
+.filmstrip {
+  background-size: 600% 400%;
+  opacity: 0;
+  transition: opacity 0.28s;
+}
+.scrubbing .filmstrip,
+.scrubbing .film-position {
+  opacity: 1;
+}
+.film-hit {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: background 0.3s;
+}
+.film-hit .magnet {
+  width: clamp(68px, 6.6vw, 125px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f6f5efa8;
+  color: var(--ink);
+  backdrop-filter: blur(20px) saturate(0.82);
+  transition:
+    transform 0.52s var(--ease),
+    background 0.29s,
+    color 0.22s;
+}
+.film-hit .magnet svg {
+  width: clamp(24px, 2.7vw, 57px);
+  height: auto;
+  margin-left: 2px;
+}
+.film-screen:hover .film-hit .magnet {
+  color: var(--ink);
+  background: var(--sun);
+  transform: scale(1.04);
+}
+.film-position {
+  position: absolute;
+  inset: auto 24px 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.38s;
+}
+.film-position i {
+  display: block;
+  height: 3px;
+  background: linear-gradient(to right, var(--sun) var(--played), #fff7 var(--played));
+}
+.film-position .mono {
+  position: absolute;
+  left: clamp(0%, var(--played) - 25px, 100% - 50px);
+  bottom: 11px;
+  background: var(--paper);
+  padding: 4px 7px;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.15;
+}
+.screening-desc {
+  margin-top: 2em;
+  font-size: clamp(14px, 1.04vw, 21px);
+  color: #d3d1cd;
+  line-height: 1.75;
+  animation: caption 0.52s var(--ease);
+}
+.programme {
+  display: grid;
+  align-self: start;
+  border-top: 1px solid #fff3;
+  grid-auto-rows: minmax(64px, 1fr);
+  aspect-ratio: 1/1.103;
+  width: 100%;
+}
+.programme-item {
+  position: relative;
+  text-align: left;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.32em 1fr auto;
+  gap: clamp(11px, 1.1vw, 22px);
+  font-size: clamp(16px, 1.39vw, 30px);
+  font-weight: 500;
+  border-bottom: 1px solid #fff3;
+  color: #b9b9b4;
+  transition: color 0.26s;
+}
+.programme-item:after {
+  content: '';
+  height: 1px;
+  background: var(--paper);
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+.programme-cue {
+  display: grid;
+  place-items: start;
+  position: relative;
+}
+.programme-cue > * {
+  grid-area: 1/1;
+  transition:
+    opacity 0.25s,
+    transform 0.43s var(--ease);
+}
+.programme-cue span,
+.duration {
+  font: 400 clamp(12px, 0.91vw, 18px) var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: #aca9a3;
+  letter-spacing: -0.018em;
+}
+.programme-cue svg {
+  opacity: 0;
+  transform: translateX(-8px);
+  color: var(--sun);
+}
+.programme-name {
+  transition: transform 0.54s var(--ease);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+.programme-item.showing {
+  color: var(--paper);
+}
+.programme-item.showing .programme-name {
+  transform: translateX(4px);
+}
+.programme-item.showing .programme-cue svg {
+  opacity: 1;
+  transform: translateX(0);
+}
+.programme-item.showing .programme-cue span {
+  opacity: 0;
+  transform: translateX(8px);
+}
+.programme-item.showing:after {
+  transform: scaleX(1);
+}
+@media (min-width: 2200px) {
+  .projection {
+    gap: 120px;
+  }
+}
+@media (max-width: 1100px) {
+  .projection {
+    gap: 4vw;
+    grid-template-columns: 1.8fr 1fr;
+  }
+  .screening-title h2 {
+    font-size: 56px;
+  }
+  .programme {
+    grid-auto-rows: minmax(54px, 1fr);
+  }
+  .programme-item {
+    font-size: clamp(15px, 1.58vw, 18px);
+  }
+}
+@media (max-width: 760px) {
+  .screening {
+    padding-block: 94px 68px;
+  }
+  .screening-title {
+    margin-bottom: 28px;
+  }
+  .screening-title h2,
+  .screening-title h2:lang(en) {
+    font-size: clamp(43px, 12vw, 65px);
+  }
+  .screening-title h2:lang(en) {
+    font-size: clamp(36px, 10.9vw, 65px);
+  }
+  .recording {
+    gap: 4px;
+    font-size: 12px;
+    padding-bottom: 3px;
+  }
+  .recording svg {
+    width: 50px;
+    margin-right: 6px;
+    display: none;
+  }
+  .projection {
+    display: block;
+  }
+  .film-hit .magnet {
+    width: 59px;
+  }
+  .screening-desc {
+    margin-top: 22px;
+    font-size: 14px;
+    min-height: 4.85em;
+  }
+  .programme {
+    margin-top: 18px;
+    aspect-ratio: auto;
+  }
+  .programme-item {
+    font-size: 17px;
+    min-height: 64px;
+    padding: 12px 0;
+    gap: 12px;
+  }
+  .duration {
+    font-size: 12px;
+  }
+}

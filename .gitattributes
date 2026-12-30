@@ -1,0 +1,6 @@
+* text=auto
+public/** -text
+docs/*.jpg -text
+*.sh text eol=lf
+*.py text eol=lf
+public/reading/*.py -text

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env*
+!.env.example
+.DS_Store
+*.log
+*.key
+*.pem
+history/
+storage/
+delivery/
+studio/
+qa/output/
+*.zip
+.vscode/
+.idea/
+!public/media/phrase.zip

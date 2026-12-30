@@ -1,0 +1,486 @@
+.instrument {
+  --accent: #ff6d29;
+  --knob: #fffdf5;
+  --rail: #ffffff42;
+  display: grid;
+  grid-template-columns: 2.25fr 1fr;
+  background: #222220;
+  line-height: 1.4;
+  color: #f6f5ee;
+  container-type: inline-size;
+}
+.hardware {
+  overflow: hidden;
+  background: #dc8224;
+  display: grid;
+  align-items: center;
+}
+.unit {
+  position: relative;
+  aspect-ratio: 16/9;
+  width: 100%;
+}
+.unit > img,
+.playboard {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.playboard {
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.playboard polygon {
+  fill: transparent;
+  outline: 0;
+  cursor: pointer;
+  transition: fill 0.11s;
+  touch-action: none;
+}
+.playboard polygon[data-voice='speed'],
+.playboard polygon[data-voice='voice'] {
+  cursor: ns-resize;
+}
+.playboard polygon:hover {
+  fill: #ff884831;
+}
+.playboard polygon.touched {
+  fill: #ff4a168e;
+  stroke: #ffe29cc2;
+  stroke-width: 3;
+  transition: none;
+}
+.playboard polygon.control-hotspot.touched {
+  fill: #ff903688;
+}
+.playboard polygon:focus-visible {
+  stroke-width: 6;
+  stroke: #ff3900;
+  outline: 0;
+}
+.playboard .reading-light {
+  pointer-events: none;
+  fill: #37382d45;
+}
+.playboard .reading-light.on {
+  fill: #ff4300;
+  filter: drop-shadow(0 0 7px #ffcc00);
+}
+.synth-console {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.84cqw;
+  padding: 3.3cqw 2.8cqw;
+}
+.synth-info,
+.play-phrase,
+.speed-control,
+.toggle-solo,
+.phrase-heading,
+.phrase-more,
+.write-modes,
+.fork,
+.phrase-switch,
+.phrase-switch button,
+.write-record,
+.phrase-more button,
+.sound-export > div {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.synth-info,
+.play-phrase,
+.speed-control {
+  justify-content: space-between;
+}
+.synth-info {
+  font-size: clamp(18px, 1.79cqw, 38px);
+  letter-spacing: -0.047em;
+  font-weight: 700;
+}
+.synth-info output {
+  font-size: 0.628em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #dcefa4;
+}
+.play-phrase {
+  font-size: clamp(14px, 1.27cqw, 26px);
+  font-weight: 600;
+  border-radius: 0.3em;
+  background: #faeeda;
+  color: #211e19;
+  padding: 1em;
+  gap: 0.6em;
+  transition: background 0.33s;
+}
+.play-phrase:hover {
+  background: #ffbb76;
+}
+.play-phrase[aria-pressed='true'] {
+  background: var(--accent);
+}
+.play-phrase .mono {
+  font-size: 0.83em;
+  font-weight: 400;
+  margin-left: auto;
+}
+.speed-control {
+  flex-wrap: wrap;
+  gap: 0;
+  font-size: clamp(13px, 1.12cqw, 21px);
+  margin-top: 0.8em;
+}
+.speed-control .mono {
+  font-size: 0.95em;
+}
+.speed-control .dial {
+  margin-block: 1.44em 0.41em;
+}
+.voice-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.voice-controls button,
+.toggle-solo {
+  font-size: clamp(13px, 1.12cqw, 21px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.voice-controls button {
+  border: 1px solid #ffffff42;
+  color: #c9c9be;
+  line-height: 2.78;
+  border-radius: 0.29em;
+  transition: background 0.24s;
+}
+.voice-controls button:hover {
+  background: #ffffff18;
+}
+.voice-controls button[aria-pressed='true'] {
+  color: #282822;
+  border-color: #eaebe4;
+  background: #eaebe4;
+}
+.toggle-solo {
+  color: #d4d4c9;
+  text-align: left;
+  align-self: flex-start;
+  gap: 0.79em;
+  line-height: 2;
+}
+.toggle-solo i,
+.write-record i,
+.phrase-switch button:before {
+  display: block;
+  width: 0.69em;
+  height: 0.69em;
+  background: #77776e;
+  border-radius: 50%;
+}
+.toggle-solo[aria-pressed='true'] i,
+.write-record[aria-pressed='true'] i {
+  background: var(--accent);
+}
+.composer {
+  grid-column: 1/-1;
+  padding: 2.25cqw 2.7cqw;
+  background: #302f2d;
+}
+.phrase-heading {
+  margin-bottom: 1.44em;
+  font-size: clamp(14px, 1.14cqw, 22px);
+  font-weight: 500;
+  gap: 2.1em;
+}
+.write-modes {
+  margin-left: auto;
+  gap: 0.9em;
+}
+.write-modes button {
+  padding: 0.66em 1.06em;
+  border-radius: 10em;
+  color: #c4c1bb;
+  gap: 0.51em;
+  white-space: nowrap;
+}
+.write-modes button[aria-pressed='true'] {
+  background: #4d4c47;
+  color: white;
+}
+.phrase-switch {
+  gap: 0.6em;
+}
+.phrase-switch button {
+  font: 400 1em var(--mono);
+  background: #292a27;
+  padding: 0.47em 0.95em;
+  border-radius: 0.29em;
+  color: #c6c4bb;
+  gap: 0.9em;
+}
+.phrase-switch span {
+  font-size: 1.32em;
+  font-weight: 500;
+}
+.phrase-switch button[aria-pressed='true'] {
+  background: #f9f7ea;
+  color: var(--ink);
+}
+.phrase-switch button:before {
+  content: '';
+  border-radius: 2px;
+  opacity: 0.17;
+  width: 0.54em;
+  height: 0.54em;
+}
+.phrase-switch button.performing:before {
+  opacity: 1;
+  background: var(--accent);
+}
+.fork,
+.phrase-more button {
+  gap: 0.52em;
+  transition: color 0.24s;
+}
+.fork:hover,
+.phrase-more button:hover {
+  color: #ffb168;
+}
+.step-keys {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: clamp(4px, 0.63cqw, 14px);
+}
+.step-keys button {
+  font: 400 clamp(13px, 1.27cqw, 24px) var(--mono);
+  min-width: 0;
+  height: clamp(76px, 7.8cqw, 132px);
+  background: #41423d;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.23em;
+  padding-bottom: 0.7em;
+  transition: background 0.2s;
+}
+.step-keys i {
+  display: block;
+  width: 45%;
+  background: #dddecc;
+  min-height: 3px;
+  transition: height 0.3s var(--ease);
+}
+.step-keys button[aria-pressed='true'] {
+  background: #5b5b55;
+  outline: 1px solid #e9e7df;
+  outline-offset: 2px;
+}
+.step-keys button:hover {
+  background: #53524b;
+}
+.step-keys button:focus-visible {
+  outline-color: var(--sun);
+}
+.step-keys button[aria-pressed='true'] i {
+  background: #ffa667;
+}
+.step-keys button.step-playing {
+  background: #f26a22;
+  outline: 0;
+  transition: none;
+}
+.step-keys .step-playing i {
+  background: white;
+}
+.phrase-more {
+  margin-top: 1.67em;
+  gap: 2em;
+  font-size: clamp(13px, 1.04cqw, 20px);
+}
+.phrase-more p {
+  line-height: 1.69;
+  color: #c8c7c0;
+  margin-right: auto;
+}
+.phrase-more button {
+  white-space: nowrap;
+}
+.sound-export > div {
+  gap: 1.8em;
+}
+.sound-export button {
+  min-height: 32px;
+}
+.sound-error audio {
+  margin-top: 12px;
+  max-width: 100%;
+}
+@container (max-width:920px) {
+  .synth-console {
+    padding-block: 24px;
+  }
+  .synth-info {
+    font-size: 16px;
+  }
+  .play-phrase {
+    font-size: 14px;
+  }
+  .voice-controls {
+    gap: 6px;
+  }
+  .voice-controls button {
+    line-height: 2.43;
+  }
+  .phrase-heading {
+    gap: 1em;
+  }
+  .phrase-more {
+    gap: 1em;
+  }
+}
+@media (max-width: 900px) {
+  .instrument {
+    display: block;
+  }
+  .synth-console {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 22px;
+    gap: 18px 28px;
+  }
+  .synth-info {
+    display: none;
+  }
+  .voice-controls {
+    grid-template-columns: repeat(4, 1fr);
+    grid-column: 1/3;
+    gap: 8px;
+  }
+  .toggle-solo {
+    grid-row: 3;
+    grid-column: 1/3;
+  }
+  .composer {
+    padding: 23px;
+  }
+  .play-phrase {
+    padding-inline: 17px;
+  }
+  .speed-control {
+    align-self: center;
+    margin: 0;
+  }
+  .step-keys {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 10px;
+  }
+  .step-keys button {
+    height: 75px;
+  }
+  .sound-export {
+    flex-direction: column;
+  }
+}
+@media (max-width: 580px) {
+  .study:has(.instrument) {
+    width: 100%;
+  }
+  .unit {
+    width: 100%;
+    left: 0;
+  }
+  .hardware {
+    display: block;
+  }
+  .synth-console {
+    padding: 20px var(--space);
+    gap: 21px 16px;
+  }
+  .play-phrase {
+    gap: 6px;
+    padding: 1em 0.65em;
+    font-size: 13px;
+    white-space: nowrap;
+    align-self: center;
+  }
+  .play-phrase svg {
+    width: 16px;
+  }
+  .play-phrase .mono {
+    display: none;
+  }
+  .play-phrase {
+    justify-content: center;
+  }
+  .voice-controls {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .voice-controls button {
+    font-size: 12px;
+    line-height: 3;
+  }
+  .synth-console .speed-control {
+    font-size: 12px;
+  }
+  .composer {
+    padding: 20px var(--space);
+  }
+  .phrase-heading {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px 12px;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+  .phrase-switch button {
+    padding: 0.5em 0.8em;
+    gap: 0.56em;
+  }
+  .write-modes {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 0;
+  }
+  .write-modes button {
+    padding: 0.7em 1em;
+  }
+  .fork {
+    grid-column: 1/-1;
+    justify-self: start;
+    min-height: 26px;
+  }
+  .step-keys {
+    gap: 7px;
+  }
+  .step-keys button {
+    height: 63px;
+    gap: 0.74em;
+    font-size: 12px;
+  }
+  .phrase-more {
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .phrase-more p {
+    flex: 1 1 100%;
+  }
+  .phrase-more button {
+    min-height: 32px;
+  }
+  .sound-export,
+  .sound-error {
+    margin-inline: var(--space);
+  }
+}
