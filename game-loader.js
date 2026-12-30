@@ -3,7 +3,7 @@
   const panel = document.getElementById('game-load');
   const fallback = panel.querySelector('a');
   fallback.href += location.search + location.hash;
-  if (location.protocol === 'file:' || !window.DecompressionStream) {
+  if (location.protocol === 'file:' || !window.DecompressionStream || !window.crypto?.subtle) {
     location.replace(fallback.href);
     return;
   }
@@ -17,32 +17,58 @@
   panel.querySelector('button').onclick = () => location.reload();
 
   let cursor = 0;
+  const received = parts.map(() => 0);
+  function report(index, bytes) {
+    received[index] = bytes;
+    progress.value = received.reduce((sum, n) => sum + n, 0);
+    output.textContent = Math.floor(progress.position * 100) + '%';
+  }
   const buffers = new Array(parts.length);
-  async function getPart(part, retry = false) {
+  // A slow connection is still a working connection. Only retry a stalled part.
+  async function getPart(index, retry = false) {
+    const part = parts[index];
     const ctrl = new AbortController();
-    const timeout = setTimeout(() => ctrl.abort(), 22000);
+    let timer;
+    const reset = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => ctrl.abort(), 35000);
+    };
+    reset();
     try {
       const response = await fetch('../../assets/' + part.name, {
-        signal: ctrl.signal, integrity: part.integrity, cache: retry ? 'reload' : 'force-cache',
+        signal: ctrl.signal, cache: retry ? 'reload' : 'force-cache',
       });
-      if (!response.ok) throw Error('HTTP ' + response.status);
-      const bytes = await response.arrayBuffer();
-      if (bytes.byteLength !== part.bytes) throw Error('Incomplete download');
+      if (!response.ok || !response.body) throw Error('HTTP ' + response.status);
+      const reader = response.body.getReader();
+      const bytes = new Uint8Array(part.bytes);
+      let offset = 0;
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if (!value.length) continue;
+        bytes.set(value, offset);
+        offset += value.length;
+        report(index, offset);
+        reset();
+      }
+      if (offset !== part.bytes) throw Error('Incomplete download');
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+      if ('sha256-' + btoa(String.fromCharCode(...digest)) !== part.integrity)
+        throw Error('Download damaged');
       return bytes;
     } catch (err) {
+      ctrl.abort();
+      report(index, 0);
       if (retry) throw err;
-      return getPart(part, true);
+      return getPart(index, true);
     } finally {
-      clearTimeout(timeout);
+      clearTimeout(timer);
     }
   }
   async function load() {
     while (cursor < parts.length) {
       const i = cursor++;
-      const bytes = await getPart(parts[i]);
-      buffers[i] = bytes;
-      progress.value += bytes.byteLength;
-      output.textContent = Math.floor(progress.position * 100) + '%';
+      buffers[i] = await getPart(i);
     }
   }
   async function start() {
