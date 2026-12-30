@@ -23,13 +23,13 @@ const homePicks: Partial<Record<string, number[]>> = {
 };
 // Keep default notes completely distinct from coreWorks above so links don't repeat.
 const primaryNotes = [
+  issue.architecture,
   issue.audit,
   issue.priority,
   issue.retrieval,
   issue.workload,
-  issue.paper,
 ];
-const extraNotes = [issue['interview-agent'], issue.score, issue.chiproom, issue.danlu];
+const extraNotes = [issue.paper, issue['interview-agent'], issue.score, issue.chiproom, issue.danlu];
 const allNotes = [...primaryNotes, ...extraNotes];
 
 // Put flagship independent & AI products first when opening the systems catalog.
@@ -158,7 +158,7 @@ export function Writing() {
         </span>
         <span className="hair-rule" aria-hidden="true" />
         <span className="chapter-count mono" aria-hidden="true">
-          01 — 0{allNotes.length}
+          01 — {pad(allNotes.length)}
         </span>
       </div>
       <div className="notes-list">
@@ -170,7 +170,7 @@ export function Writing() {
             id={'read-' + s.id}
             onPointerEnter={() => tick('paper')}
           >
-            <span className="row-no mono">0{i + 1}</span>
+            <span className="row-no mono">{pad(i + 1)}</span>
             <span className="note-title">{flat(s.title[lang])}</span>
             <span className="note-meta">
               {s.name[lang]}

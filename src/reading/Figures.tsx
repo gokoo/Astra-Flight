@@ -10,6 +10,7 @@ import { Evidence } from './figures/Evidence';
 import { Runtime } from './figures/Runtime';
 import { Practice } from './figures/Practice';
 import { Audit } from './figures/Audit';
+import { Architecture } from './figures/Architecture';
 import '../style/figures.css';
 import '../style/diagrams.css';
 import '../style/studio.css';
@@ -89,6 +90,10 @@ const drawerMeta: Record<string, { label: Words; meta: Words }> = {
     label: w('工程证据 · 音频时钟调度', 'Engineering evidence · Audio clock loop'),
     meta: w('audio.ts · tick', 'audio.ts · tick'),
   },
+  'rls-sql': {
+    label: w('工程证据 · PostgreSQL RLS 事务护栏', 'Engineering evidence · PostgreSQL RLS guardrail'),
+    meta: w('RLS · security_invoker · SET LOCAL', 'RLS · security_invoker · SET LOCAL'),
+  },
 };
 
 export const numbered = (kind: string) =>
@@ -146,6 +151,22 @@ function FigureContent({ kind, index }: FigureProps) {
     case 'transitions':
     case 'audit-files':
       return <Audit kind={kind} index={index} />;
+    case 'auth-matrix':
+    case 'access-modes':
+    case 'filter-order':
+    case 'rls-options':
+    case 'rls-boundary':
+    case 'rls-sql':
+    case 'reuse-ladder':
+    case 'infra-boundary':
+    case 'deploy-topology':
+    case 'failure-matrix':
+    case 'evolution-triggers':
+      return <Architecture kind={kind} index={index} />;
+    case 'link-ihr':
+      return <Related id="ihr" />;
+    case 'link-agent':
+      return <Related id="agent" />;
     case 'link-priority':
       return <Related id="priority" />;
     case 'link-retrieval':

@@ -19,7 +19,7 @@ const routes = [
     'tongxing',
     'interview-agent',
   ].map((w) => 'work=' + w),
-  ...['audit', 'priority', 'retrieval', 'workload', 'flight'].map((n) => 'note=' + n),
+  ...['architecture', 'audit', 'priority', 'retrieval', 'workload', 'flight'].map((n) => 'note=' + n),
 ];
 const inspect = async (page, key) => {
   const results = await page.evaluate(async () => {

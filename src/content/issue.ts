@@ -9,6 +9,7 @@ export type Subject =
   | 'priority'
   | 'retrieval'
   | 'audit'
+  | 'architecture'
   | 'interview-agent'
   | 'score'
   | 'chiproom'
@@ -156,6 +157,24 @@ export const issue: Record<Subject, Story> = {
     ),
     role: w('评测设计、判分复查与数据分析', 'Evaluation design and error analysis'),
     key: 'agent-accuracy-paper 评测 论文 评分 研究 实验 模型 LLM 准确率 幻觉 evidence DeepSeek Coverage-CEG Jaccard RAG',
+    next: 'architecture',
+  },
+  architecture: {
+    id: 'architecture',
+    path: { note: 'architecture' },
+    section: 'writing',
+    name: w('灵枢 iHR × Agent Infra', 'Lingshu iHR × Agent Infra'),
+    field: w('架构取舍', 'Architecture'),
+    title: w(
+      '企业 AI 应用的架构取舍：\n从 RBAC 到 Agent Infra',
+      'Architectural tradeoffs in enterprise AI: from RBAC to Agent Infra'
+    ),
+    intro: w(
+      '当智能体开始在运行期动态生成 SQL，当多个业务系统开始共用文档解析与知识检索，权限边界与服务复用如何分工？记录从 RBAC、PostgreSQL RLS 到 Agent Infra 的架构决策与演进红线。',
+      'When agents compose SQL at runtime and multiple apps share parsing and retrieval, which constraints belong in PostgreSQL RLS, which stay in business backends, and when should each choice be revisited?'
+    ),
+    role: w('权限架构、数据边界与 Agent Infra 底座设计', 'Authorisation architecture, RLS boundaries and Agent Infra'),
+    key: '架构 取舍 RBAC RLS PostgreSQL security_invoker SET LOCAL 权限 组合越权 提示词注入 Agent Infra 复用 SDK 微服务 模块化单体 schema 委托授权 故障隔离',
     next: 'tongxing',
   },
   'interview-agent': {
@@ -238,6 +257,7 @@ export const issue: Record<Subject, Story> = {
 };
 export const features = [issue.agent, issue.perf, issue.tongxing];
 export const essays = [
+  issue.architecture,
   issue['interview-agent'],
   issue.priority,
   issue.retrieval,

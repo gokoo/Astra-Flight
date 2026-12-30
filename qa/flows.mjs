@@ -175,7 +175,7 @@ const scenarios = {
     await aligned(p, 'writing');
     assert.equal(await p.locator('.essay-row').count(), 5);
     await click(p, '.notes-more');
-    assert.equal(await p.locator('.essay-row').count(), 9);
+    assert.equal(await p.locator('.essay-row').count(), 10);
     await click(p, '.notes-more');
     assert.equal(await p.locator('.essay-row').count(), 5);
     await spot(p, 'writing');

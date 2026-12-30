@@ -269,6 +269,24 @@ export const overviews: Partial<Record<Subject, Overview>> = {
     deliverable: w('探索性评测复盘 · 含逐题 CSV 与脚本', 'Evaluation audit · paired CSV & script'),
     related: ['agent'],
   },
+  architecture: {
+    summary: w(
+      '拆解企业 AI 落地的两类核心架构决策：用 RBAC + PostgreSQL RLS 守住运行期动态查询底线，用「懂结果、不懂业务」的 Agent Infra 与模块化单体边界控制复用代价，并给出四条架构翻转红线。',
+      'Dissects two core enterprise AI tradeoffs: enforcing runtime SQL scope with RBAC + PostgreSQL RLS, and drawing service, delegation and modular-hub boundaries for Agent Infra with explicit flip triggers.'
+    ),
+    problem: w(
+      '给智能体开放动态查询后，权限从编译期推迟到运行期；多系统共用解析与检索后，过早抽象与集中化故障又会把团队拖进连带发版。',
+      'Runtime SQL generation breaks build-time permission assumptions, while premature shared services couple unrelated release cycles and widen blast radius.'
+    ),
+    approach: w(
+      '用元组授权封堵组合越权，将行级边界沉进 PostgreSQL RLS + security_invoker + SET LOCAL；按运行时运维负担划分 SDK 与 Agent Infra 边界，先拆重负载 Worker 与四 Schema，再定义明确的演进触发条件。',
+      'Closed Cartesian leaks with tuple grants and transaction-scoped PostgreSQL RLS; drew the SDK vs service line by operational burden, separated heavy workers and four PG schemas first, and documented flip conditions.'
+    ),
+    invitation: w('你们也在权衡企业 AI 的权限边界与公共底座拆分吗？', 'Weighing permission boundaries or shared AI infra for your team?'),
+    stack: ['RBAC · Tuple Scope', 'PostgreSQL RLS', 'security_invoker', 'Agent Infra', 'Modular Hub'],
+    deliverable: w('架构决策长文 · 含交互推演与演进触发清单', 'Architecture monograph · interactive diagrams & flip triggers'),
+    related: ['ihr', 'agent', 'retrieval'],
+  },
   'interview-agent': {
     summary: w(
       '交叉核对 17,572 条评聘步骤日志与 1,433 次读取返回状态，揭示外层「已完成」如何掩盖失败以及 30 秒超时为何会误杀全部有效读取。',

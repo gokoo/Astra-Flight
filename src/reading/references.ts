@@ -83,6 +83,18 @@ export const references: Record<Subject, { sources: string[]; remark: Words }> =
       'Offline diagnostic across six template families of five items each, not a benchmark ranking. The first two columns match saved evaluations; the third adds a comma-splitting sensitivity check on the same rule-based grader.'
     ),
   },
+  architecture: {
+    sources: [
+      'NIST · Role-Based Access Control (RBAC)',
+      'OWASP · LLM01 Prompt Injection & LLM06 Excessive Agency',
+      'PostgreSQL 16 · Row Security Policies / security_invoker / SET LOCAL',
+      'LingShu iHR & Agent Infra Hub (doc · kb · art · acq)',
+    ],
+    remark: w(
+      '结合 1,600 人企业内灵枢 iHR 与 Agent Infra 的真实架构演进整理。文中组合越权矩阵与 Top-3 过滤算例采用脱敏示意数据，用于直观呈现边界失效机制。',
+      'Distilled from the production architecture of Lingshu iHR and Agent Infra across a 1,600-person organisation. The scope-merge matrix and five-record ranking example use sanitised illustrations to isolate each failure mode.'
+    ),
+  },
   'interview-agent': {
     sources: [
       'AgentOps · pipeline_optimization_replay',

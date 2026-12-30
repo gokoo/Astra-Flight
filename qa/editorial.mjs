@@ -11,7 +11,7 @@ const work = files
   .map((s) => s.split('.')[0])
   .sort();
 const routes = (id) =>
-  (['priority', 'retrieval', 'audit', 'workload'].includes(id) ? 'note=' : 'work=') + id;
+  (['priority', 'retrieval', 'audit', 'workload', 'architecture'].includes(id) ? 'note=' : 'work=') + id;
 const type = (s) =>
   s.startsWith('::') ? s : s.startsWith('## ') ? 'h2' : s.startsWith('> ') ? 'quote' : 'p';
 const markers = new Set();
@@ -26,7 +26,7 @@ for (const id of work) {
   assert(a.filter((l) => type(l) === 'h2').length >= 3);
   a.filter((s) => s.startsWith('::')).forEach((s) => markers.add(s));
 }
-assert.equal(work.length, 13);
+assert.equal(work.length, 14);
 console.log('Paired texts:', work.length, ' · illustrations and embeds:', markers.size);
 const align = async (page, s) => {
   await page
@@ -369,6 +369,19 @@ const checks = {
     assert.equal(await p.locator('.six-checks tbody tr').count(), 6);
     await use(p, '.lease-play');
     assert.equal(await p.locator('.lease-page').getAttribute('data-phase'), '0');
+  },
+  architecture: async (p) => {
+    await ready(p, '?note=architecture');
+    await align(p, '.block-auth-matrix');
+    assert.equal(await p.locator('.block-auth-matrix .is-leak').count(), 1);
+    await p.locator('.block-auth-matrix .arch-switch button').last().click();
+    assert.equal(await p.locator('.block-auth-matrix .is-leak').count(), 0);
+    assert.equal(await p.locator('.block-auth-matrix .is-block').count(), 1);
+    await align(p, '.block-filter-order');
+    assert.equal(await p.locator('.block-filter-order .is-missed').count(), 1);
+    await p.locator('.block-filter-order .arch-switch button').last().click();
+    assert.equal(await p.locator('.block-filter-order .is-missed').count(), 0);
+    assert.equal(await p.locator('.block-filter-order .is-kept').count(), 3);
   },
   audit: async (p) => {
     await ready(p, '?note=audit');
