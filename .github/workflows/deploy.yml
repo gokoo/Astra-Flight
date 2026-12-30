@@ -89,7 +89,10 @@ jobs:
           for attempt in {1..8}; do
             if live=$(curl -fsS --max-time 12 "$base/revision.txt?v=$GITHUB_SHA") &&
                test "$live" = "$GITHUB_SHA" &&
-               curl -fsS --max-time 15 "$base/?v=$GITHUB_SHA" | grep -q 'assets/index-'; then
+               page=$(curl -fsS --max-time 15 "$base/?v=$GITHUB_SHA") &&
+               grep -q 'assets/index-' <<<"$page" &&
+               curl -fsS --max-time 12 -o /dev/null "$base/sitemap.xml" &&
+               curl -fsS --max-time 12 -o /dev/null "$base/llms.txt"; then
               echo "Published [$GITHUB_SHA]($base/) on RackNerd" >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
