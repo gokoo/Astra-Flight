@@ -10,7 +10,7 @@ const entry = { 'if-that-day': '?sample=kano', jielei: '?dojo' };
 const photo = async (page, name) => {
   if (!process.env.CAPTURE) return;
   await mkdir(out,{recursive:true});
-  await page.screenshot({path:resolve(out,name+'.jpg'),quality:94});
+  await page.screenshot({path:resolve(out,name+'.jpg'),quality:94,timeout:12000});
 };
 try {
   for (const [width,height] of [[390,774],[1440,900]]) {
@@ -19,7 +19,7 @@ try {
       viewport: {width,height}, isMobile:touch, hasTouch:touch,
       deviceScaleFactor: touch ? 2 : 1
     });
-    context.setDefaultTimeout(35000);
+    context.setDefaultTimeout(root.startsWith('https:') ? 90000 : 35000);
     context.on('page', p => p.on('pageerror', e => errors.push(e.message)));
     context.on('response', r => {
       if (r.status() >= 400 && r.url().startsWith(root)) errors.push([r.status(), r.url()]);
@@ -50,8 +50,9 @@ try {
         const [game] = await Promise.all([home.waitForEvent('popup'), press(target)]);
         try {
           const url = new URL('play/'+id+'/index.html'+(sample?query:''),root).href;
-          await game.waitForURL(url,{waitUntil:'domcontentloaded'});
+          await game.waitForURL(url,{waitUntil:'commit'});
           await loaded(game,id);
+          assert.equal(await game.locator('#game-load').count(), 0);
           const canvas=game.locator('canvas').first();
           const box=await canvas.boundingBox();
           assert(box && box.width>200 && box.height>420);
@@ -76,7 +77,7 @@ try {
             await tap(.47,.835);
             await later.evaluate(b=>b.scrollIntoView({block:'nearest'}));
             await press(later);
-            await game.waitForURL('**at=return&pick=0',{waitUntil:'domcontentloaded'});
+            await game.waitForURL('**at=return&pick=0',{waitUntil:'commit'});
             await loaded(game,id);
             await photo(game,label+'-return');
             assert.deepEqual(await save(),original);
@@ -108,7 +109,7 @@ try {
           }
           console.log('OK',label);
         } catch(e){
-          await photo(game,width+'-'+id+'-failed');
+          await photo(game,width+'-'+id+'-failed').catch(()=>{});
           throw e;
         } finally {await game.close();}
       }

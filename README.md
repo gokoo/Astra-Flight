@@ -29,6 +29,8 @@
 
 每款游戏各有八张原始实机截图。点击[游戏区](https://yifei.degotchi.com/#games)的画面可以看原图。完整游戏的进度保存在当前浏览器里，单独试玩不会改写主线进度。
 
+首次打开时，页面显示实际加载进度。完整游戏和片段共用浏览器缓存，网络中断时可以重试。[如果那天单文件版](https://yifei.degotchi.com/play/if-that-day/original.html)和[借雷单文件版](https://yifei.degotchi.com/play/jielei/original.html)也可以直接打开。发布前，构建脚本会将解压后的游戏程序与原始脚本逐字节比对。
+
 [![两款游戏的实机画面和试玩入口](docs/games.jpg)](https://yifei.degotchi.com/#games)
 
 ## 展示口径
