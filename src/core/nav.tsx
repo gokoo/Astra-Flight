@@ -43,6 +43,14 @@ export function useSite() {
 export function asset(path: string) {
   return import.meta.env.BASE_URL + path.replace(/^\//, '');
 }
+export function resumeFile(lang: Language) {
+  return {
+    href: asset('Yifei-Zhang-' + lang.toUpperCase() + '.pdf'),
+    download: lang === 'zh'
+      ? '张翼飞-企业AI应用与全栈开发.pdf'
+      : 'Yifei-Zhang-Enterprise-AI-and-Full-Stack-Development.pdf',
+  };
+}
 export function href(route: Route) {
   const prefix = route.lang === 'en' ? '/en' : '';
   const path = route.work

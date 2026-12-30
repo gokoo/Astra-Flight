@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState, useRef, type KeyboardEvent } from 'react';
-import { asset, useSite } from './nav';
+import { asset, resumeFile, useSite } from './nav';
 import { Icon } from './icon';
 import { lookup, type SearchHit } from '../content/finder';
 import '../style/finder.css';
@@ -55,8 +55,7 @@ export function Finder({ initial }: { initial: string }) {
     close();
     if (hit.pdf) {
       const a = document.createElement('a');
-      a.href = asset('Yifei-Zhang-' + lang.toUpperCase() + '.pdf');
-      a.download = 'Yifei-Zhang-' + lang.toUpperCase() + '.pdf';
+      Object.assign(a, resumeFile(lang));
       document.body.append(a);
       a.click();
       a.remove();

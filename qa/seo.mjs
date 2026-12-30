@@ -61,6 +61,9 @@ await step('SEO & GEO static build artifacts', async () => {
   for (const path of allPaths) {
     const file = resolve(dist, path.replace(/^\//, ''), 'index.html');
     const html = await readFile(file, 'utf8');
+    const code = path.startsWith('/en/') ? 'EN' : 'ZH';
+    const cvs = [...html.matchAll(/href="\/Yifei-Zhang-(ZH|EN)\.pdf"/g)].map((m) => m[1]);
+    assert.deepEqual(cvs, [code], `expected one localized résumé on ${path}`);
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1] || '';
     const desc = html.match(/<meta name="description" content="([^"]+)"/)?.[1] || '';
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] || '';

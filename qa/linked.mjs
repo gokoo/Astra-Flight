@@ -1,4 +1,4 @@
-import { assert, base, instance, start, step, photo } from './kit.mjs';
+import { assert, base, instance, start, step, photo, ready } from './kit.mjs';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 const hash = (data) => createHash('sha256').update(data).digest('hex');
@@ -6,6 +6,39 @@ async function asset(path, options = {}) {
   return fetch(new URL(path, base), options);
 }
 await start(async (browser) => {
+  await step('Résumé follows language changes in navigation, contact and search', async () => {
+    for (const [width, height, initial] of [[1440, 900, 'zh'], [390, 844, 'en']]) {
+      const p = await instance(browser, width, height);
+      try {
+        await ready(p, initial === 'en' ? 'en/' : '');
+        for (const lang of [initial, initial === 'en' ? 'zh' : 'en']) {
+          if (lang !== initial) {
+            await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+            await p.locator('header.top:not(.away) .language').click();
+          }
+          const path = 'Yifei-Zhang-' + lang.toUpperCase() + '.pdf';
+          const links = p.locator('a.download-cv');
+          await p.locator('#contact .download-cv[href="/' + path + '"]').waitFor({ state: 'attached' });
+          const routes = await links.evaluateAll((items) => items.map((item) => item.pathname));
+          assert(routes.length > 1 && routes.every((route) => route === '/' + path));
+          const file = lang === 'zh'
+            ? '张翼飞-企业AI应用与全栈开发.pdf'
+            : 'Yifei-Zhang-Enterprise-AI-and-Full-Stack-Development.pdf';
+          const checkDownload = async (trigger) => {
+            const [download] = await Promise.all([p.waitForEvent('download'), trigger.click()]);
+            assert.equal(download.suggestedFilename(), file);
+            assert.equal(hash(await readFile(await download.path())), hash(await readFile('public/' + path)));
+          };
+          await checkDownload(p.locator('#contact .download-cv'));
+          await p.keyboard.press('Meta+k');
+          await p.locator('.finder input').fill(lang === 'zh' ? '简历' : 'resume');
+          await checkDownload(p.locator('.hit[data-target="resume"]'));
+        }
+      } finally {
+        await p.close();
+      }
+    }
+  });
   await step('PDF résumé and local media', async () => {
     for (const code of ['ZH', 'EN']) {
       for (const prefix of ['Yifei-Zhang-', 'reading/Zhiqing-']) {
@@ -16,8 +49,8 @@ await start(async (browser) => {
         assert.equal(bytes.subarray(0, 5).toString(), '%PDF-');
         assert.equal(hash(bytes), hash(await readFile('public/' + path)));
         assert.equal(
-          bytes.toString('binary').match(/\/Type \/Page\b/g)?.length,
-          prefix.startsWith('reading/') ? 20 : 1
+          bytes.toString('binary').match(/\/Type\s*\/Page\b/g)?.length,
+          prefix.startsWith('reading/') ? 20 : 2
         );
       }
     }

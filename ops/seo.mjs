@@ -143,6 +143,15 @@ function renderTemplate(template, opts) {
   const headExtra = `${articleMeta}${mdLink}\n    <script id="structured-data" type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`;
 
   let html = template;
+  // Keep the script-free edition in the same language as its rendered navigation.
+  const code = lang.toUpperCase();
+  const cvLink = bodyHtml.includes('/Yifei-Zhang-') ? ''
+    : `<a href="/Yifei-Zhang-${code}.pdf" hreflang="${htmlLang}" download>${lang === 'en' ? 'Download CV' : '下载简历'}</a> · `;
+  html = html.replace(/<noscript\s*>[\s\S]*?<\/noscript\s*>/,
+    `<noscript><p>${cvLink}<a href="${esc(lang === 'en' ? zhUrl : enUrl)}">${lang === 'en' ? '中文' : 'English'}</a> · ` +
+    `<a href="/llms.txt">llms.txt</a> · <a href="/rss${lang === 'en' ? '-en' : ''}.xml">RSS</a> · ` +
+    `<a href="/reading/Zhiqing-${code}.pdf">${lang === 'en' ? 'Lingshu iHR notes' : '灵枢 iHR 手记'}</a></p></noscript>`
+  );
   html = html.replace(/<html lang="[^"]*">/, `<html lang="${htmlLang}">`);
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
   html = html.replace(
@@ -313,7 +322,7 @@ for (const lang of ['zh', 'en']) {
         <a href="${path}#works">${lang === 'en' ? 'Work' : '作品'}</a>
         <a href="${path}#writing">${lang === 'en' ? 'Notes & Lab' : '笔记与实验'}</a>
         <a href="${path}#contact">${lang === 'en' ? 'Contact' : '联系'}</a>
-        <a href="/Yifei-Zhang-${lang.toUpperCase()}.pdf">${lang === 'en' ? 'CV (PDF)' : '下载简历'}</a>
+        <a href="/Yifei-Zhang-${lang.toUpperCase()}.pdf" hreflang="${lang === 'en' ? 'en' : 'zh-CN'}" download>${lang === 'en' ? 'CV (PDF)' : '下载简历'}</a>
       </nav>
     </header>`;
 

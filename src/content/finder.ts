@@ -128,7 +128,7 @@ const library: SearchHit[] = [
   },
   {
     id: 'resume',
-    title: w('下载项目简历', 'Download CV'),
+    title: w('下载中文简历', 'Download English CV'),
     kind: w('简历', 'CV'),
     pdf: true,
     alias: '简历 履历 cv resume résumé pdf 求职 招聘 经历',

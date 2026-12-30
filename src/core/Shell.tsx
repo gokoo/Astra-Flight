@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from 'react';
-import { useSite, asset, Link } from './nav';
+import { useSite, Link, resumeFile } from './nav';
 import { Icon, Magnet } from './icon';
 
 import { findStory } from '../content/issue';
@@ -24,8 +24,9 @@ export function Resume({ className = '' }: { className?: string }) {
   return (
     <a
       className={'download-cv ' + className}
-      href={asset('Yifei-Zhang-' + lang.toUpperCase() + '.pdf')}
-      download
+      {...resumeFile(lang)}
+      hrefLang={lang === 'zh' ? 'zh-CN' : 'en'}
+      title={t('下载中文简历（PDF）', 'Download English CV (PDF)')}
       onClick={() => tick('paper')}
     >
       <Magnet amt={3}>
