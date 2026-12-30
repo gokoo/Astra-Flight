@@ -1,0 +1,99 @@
+name: Publish Astra Flight
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: astra-flight-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - run: npm run build
+      - name: Verify site and package the exact commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          node ops/verify.mjs
+          printf '%s\n' "$GITHUB_SHA" > dist/revision.txt
+          tar -C dist -cf - . | gzip -1 > "$RUNNER_TEMP/site.tar.gz"
+          sha256sum "$RUNNER_TEMP/site.tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: static-site
+          path: ${{ runner.temp }}/site.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'gokoo/Astra-Flight'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: build
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: static-site
+      - name: Check revision before deploying
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          test "$head" = "$GITHUB_SHA" || { echo "An update to main superseded this build."; exit 1; }
+      - name: Send static files to the restricted deploy account
+        shell: bash
+        env:
+          HOST: ${{ secrets.YIFEI_HOST }}
+          IDENTITY: ${{ secrets.YIFEI_SSH_KEY }}
+          PIN: ${{ secrets.YIFEI_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${HOST:?missing host}" "${IDENTITY:?missing identity}" "${PIN:?missing host key}"
+          key=$(mktemp)
+          known=$(mktemp)
+          trap 'rm -f "$key" "$known"' EXIT
+          printf '%s\n' "$IDENTITY" > "$key"
+          printf '%s\n' "$PIN" > "$known"
+          unset IDENTITY PIN
+          digest=$(sha256sum site.tar.gz | cut -d' ' -f1)
+          options=(-T -i "$key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes
+                   -o "UserKnownHostsFile=$known" -o ConnectTimeout=18 -o ServerAliveInterval=15)
+          for attempt in 1 2 3; do
+            if ssh "${options[@]}" "yifei-deploy@$HOST" "publish $GITHUB_SHA $digest" < site.tar.gz; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 6)); fi
+          done
+          exit 1
+      - name: Verify live site and published revision
+        run: |
+          set -euo pipefail
+          base=https://yifei.degotchi.com
+          for attempt in {1..8}; do
+            if live=$(curl -fsS --max-time 12 "$base/revision.txt?v=$GITHUB_SHA") &&
+               test "$live" = "$GITHUB_SHA" &&
+               curl -fsS --max-time 15 "$base/?v=$GITHUB_SHA" | grep -q 'assets/index-'; then
+              echo "Published [$GITHUB_SHA]($base/) on RackNerd" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 6
+          done
+          echo 'Production verification failed.'
+          exit 1
