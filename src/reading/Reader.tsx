@@ -9,6 +9,7 @@ import {
   type RefObject,
 } from 'react';
 import { Link, useSite, asset, href } from '../core/nav';
+import { track } from '../core/pulse';
 import { Icon } from '../core/icon';
 import { Mark } from '../core/Shell';
 import { Experience } from '../core/Experience';
@@ -416,7 +417,13 @@ export function Reader({ story }: { story: Story }) {
               </div>
             </details>
             {articleSeo[story.id]?.faq?.length ? (
-              <details className="postscript-faq">
+              <details
+                className="postscript-faq"
+                onToggle={(e) => {
+                  if (e.currentTarget.open)
+                    track('article_read', story.id, '展开延伸问答 · ' + story.name.zh);
+                }}
+              >
                 <summary>
                   {t('延伸问答', 'Questions & answers')}
                   <Icon name="down" size={16} />
@@ -437,6 +444,7 @@ export function Reader({ story }: { story: Story }) {
                   className="dossier-download"
                   download
                   href={asset('reading/Zhiqing-' + lang.toUpperCase() + '.pdf')}
+                  onClick={() => track('resume_download', 'zhiqing_pdf', '下载灵枢 iHR 四篇合订本 PDF')}
                 >
                   <Icon name="download" size={15} />
                   {t('灵枢 iHR 四篇合订本', 'Four Lingshu iHR articles')} <small>PDF</small>
@@ -451,7 +459,13 @@ export function Reader({ story }: { story: Story }) {
             )}
           </aside>
           {invitation && (
-            <Link section="contact" className="reader-contact" id="discuss" data-reading-anchor>
+            <Link
+              section="contact"
+              className="reader-contact"
+              id="discuss"
+              data-reading-anchor
+              onClick={() => track('contact_intent', story.id, '从文章底部点击「和我聊聊」 · ' + story.name.zh)}
+            >
               <span>{invitation[lang]}</span>
               <span>
                 {t('和我聊聊', 'Get in touch')}

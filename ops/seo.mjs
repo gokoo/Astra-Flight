@@ -725,6 +725,8 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /console
+Disallow: /api/pulse
 
 Sitemap: ${origin}/sitemap.xml
 `;

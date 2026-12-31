@@ -120,9 +120,15 @@
   white-space: nowrap;
 }
 .foot-rule .motion-switch,
-.foot-rule .return-top {
+.foot-rule .return-top,
+.foot-rule .privacy-toggle {
   flex-shrink: 0;
   white-space: nowrap;
+}
+.foot-rule .privacy-toggle {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .foot-rule .top-sound[aria-pressed='true'] {
   color: var(--ink);

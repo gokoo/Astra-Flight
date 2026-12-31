@@ -3,6 +3,7 @@ import { playUrl } from '../content/experience';
 import { products, pad } from '../content/screens';
 import { Icon } from '../core/icon';
 import { asset, useSite } from '../core/nav';
+import { track } from '../core/pulse';
 import '../style/games.css';
 
 export function GamePair() {
@@ -38,10 +39,12 @@ export function GamePair() {
             <p>{game.brief[lang]}</p>
             <div className="game-links">
               <a className="play-entry" href={url} target="_blank" rel="noopener noreferrer"
-                aria-label={name + ' · ' + t('开始游戏', 'Play in Chinese')}>
+                aria-label={name + ' · ' + t('开始游戏', 'Play in Chinese')}
+                onClick={() => track('demo_action', id, '启动独立游戏 · ' + game.name.zh)}>
                 <Icon name="play" size={15} />{t('开始游戏', 'Play (ZH)')}
               </a>
-              <a className="work-read" href={url + shortcut} target="_blank" rel="noopener noreferrer">
+              <a className="work-read" href={url + shortcut} target="_blank" rel="noopener noreferrer"
+                onClick={() => track('demo_action', id, '试玩独立游戏片段 · ' + game.name.zh)}>
                 {sample[lang]} <Icon name="upRight" size={15} />
               </a>
               <button type="button" className="work-read game-album" onClick={() => view(0)}

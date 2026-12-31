@@ -1,5 +1,6 @@
 import { useRef, useEffect, useState } from 'react';
 import { useSite, Link, resumeFile } from './nav';
+import { track } from './pulse';
 import { Icon, Magnet } from './icon';
 
 import { findStory } from '../content/issue';
@@ -27,7 +28,10 @@ export function Resume({ className = '' }: { className?: string }) {
       {...resumeFile(lang)}
       hrefLang={lang === 'zh' ? 'zh-CN' : 'en'}
       title={t('下载中文简历（PDF）', 'Download English CV (PDF)')}
-      onClick={() => tick('paper')}
+      onClick={() => {
+        tick('paper');
+        track('resume_download', lang === 'zh' ? 'cv_zh' : 'cv_en', lang === 'zh' ? '下载中文简历 PDF' : '下载英文简历 PDF');
+      }}
     >
       <Magnet amt={3}>
         {t('下载简历', 'CV')}

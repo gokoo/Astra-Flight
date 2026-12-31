@@ -1,8 +1,9 @@
 import { createRoot } from 'react-dom/client';
-import { lazy, Suspense, useLayoutEffect } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect } from 'react';
 import './style/base.css';
 import './style/hero.css';
 import { SiteProvider, useSite } from './core/nav';
+import { observeHomeSections, trackPage } from './core/pulse';
 import { Header } from './core/Shell';
 import { Media } from './core/Media';
 import { Hero } from './home/Hero';
@@ -11,7 +12,7 @@ import { Gallery, Writing, Archive } from './home/Projects';
 import { About } from './home/About';
 import { FlightLab } from './work/FlightLab';
 import { findStory, flat } from './content/issue';
-import { articleSeo, canonicalUrl, homeSeo, SITE_ORIGIN, specialSeo } from './content/seo';
+import { articleSeo, canonicalUrl, homeSeo, routePath, SITE_ORIGIN, specialSeo } from './content/seo';
 import { products } from './content/screens';
 import { Reader } from './reading/Reader';
 const Explorer = lazy(() => import('./studies/talent/Explorer'));
@@ -55,6 +56,19 @@ function Site() {
     setMeta('meta[name="twitter:image"]', 'content', ogImg);
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   }, [pageTitle, desc, lang, url, ogImg, story, seo]);
+  useEffect(() => {
+    const path = routePath(place, lang);
+    const target = analysis ? 'ihr-analysis' : lab ? 'flight' : story ? story.id : 'home';
+    const label = analysis
+      ? '进入灵枢交互数据大屏 Demo'
+      : lab
+        ? '进入机械飞鸟 3D 拆解室'
+        : story
+          ? `${story.section === 'writing' ? '阅读笔记' : '查看项目'} · ${story.name.zh}（${flat(story.title.zh)}）`
+          : '进入个人主页';
+    trackPage(path, target, label, lang);
+    if (!story && !analysis && !lab) return observeHomeSections();
+  }, [analysis, lab, story, lang]);
   return (
     <>
       {!story && !analysis && <Header />}

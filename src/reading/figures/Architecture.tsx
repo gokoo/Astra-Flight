@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useSite } from '../../core/nav';
+import { track } from '../../core/pulse';
 import { Icon } from '../../core/icon';
 import { Figure, Grid, Listing } from './Elements';
 import '../../style/architecture.css';
@@ -26,14 +27,20 @@ function ScopeMergeDemo() {
           <button
             type="button"
             aria-pressed={mode === 'naive'}
-            onClick={() => setMode('naive')}
+            onClick={() => {
+              setMode('naive');
+              track('demo_action', 'architecture', '互动推演 · 多角色权限分别合并');
+            }}
           >
             {t('分别求并集（隐患）', 'Separate unions (bug)')}
           </button>
           <button
             type="button"
             aria-pressed={mode === 'tuple'}
-            onClick={() => setMode('tuple')}
+            onClick={() => {
+              setMode('tuple');
+              track('demo_action', 'architecture', '互动推演 · 多角色元组边界合并');
+            }}
           >
             {t('按元组求并集（安全）', 'Tuple union (safe)')}
           </button>
@@ -100,14 +107,20 @@ function FilterOrderDemo() {
           <button
             type="button"
             aria-pressed={isPost}
-            onClick={() => setOrder('post')}
+            onClick={() => {
+              setOrder('post');
+              track('demo_action', 'architecture', '互动推演 · 应用层后置过滤失真');
+            }}
           >
             {t('先取 Top-3 再后滤', 'Top-3 then filter')}
           </button>
           <button
             type="button"
             aria-pressed={!isPost}
-            onClick={() => setOrder('pre')}
+            onClick={() => {
+              setOrder('pre');
+              track('demo_action', 'architecture', '互动推演 · PostgreSQL RLS 前置过滤');
+            }}
           >
             {t('先 RLS 过滤再取 Top-3', 'RLS then Top-3')}
           </button>

@@ -3,9 +3,9 @@ import { useSite } from '../core/nav';
 import { copyText } from '../core/io';
 import { Icon } from '../core/icon';
 
-type CopyProps = { value: string; short?: boolean; label?: string };
+type CopyProps = { value: string; short?: boolean; label?: string; onCopy?: () => void };
 
-export function Copy({ value, short = false, label }: CopyProps) {
+export function Copy({ value, short = false, label, onCopy }: CopyProps) {
   const { t } = useSite(),
     [state, set] = useState<'idle' | 'copied' | 'error'>('idle');
   const clear = useRef<number>(0);
@@ -15,7 +15,9 @@ export function Copy({ value, short = false, label }: CopyProps) {
     <button
       className="clip"
       onClick={async () => {
-        set((await copyText(value)) ? 'copied' : 'error');
+        const ok = await copyText(value);
+        set(ok ? 'copied' : 'error');
+        if (ok) onCopy?.();
         clearTimeout(clear.current);
         clear.current = window.setTimeout(() => set('idle'), 2400);
       }}

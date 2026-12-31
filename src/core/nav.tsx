@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { flushSync } from 'react-dom';
+import { track } from './pulse';
 
 export type Language = 'zh' | 'en';
 export type Words = { zh: string; en: string };
@@ -174,7 +175,20 @@ export function SiteProvider({ children }: { children: ReactNode }) {
       : !matchMedia('(prefers-reduced-motion: reduce)').matches
   );
   const [sound, allowSound] = useState(false),
-    [media, openMedia] = useState<MediaView | null>(null);
+    [media, setMedia] = useState<MediaView | null>(null);
+  const openMedia = useCallback((next: MediaView | null) => {
+    setMedia(next);
+    if (!next) return;
+    if ('film' in next) {
+      track('demo_action', next.film, next.film === 'ihr' ? '播放灵枢 iHR 产品实录短片' : '播放产品短片 · ' + next.film);
+    } else if ('product' in next) {
+      track('work_click', next.product, '放大翻看系统实拍 · ' + next.product);
+    } else if ('brochure' in next) {
+      track('work_click', 'brochure', '打开产品手册预览');
+    } else if ('query' in next) {
+      track('demo_action', 'finder', '打开站内查找与问答 ⌘K');
+    }
+  }, []);
   const audio = useRef<AudioContext | null>(null);
   const setMotion = (enabled: boolean) => {
     allowMotion(enabled);

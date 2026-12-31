@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yifei-pulse",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "yifei-pulse-db",
+      "database_id": "4f6b0dec-f845-4214-b18d-3b5498bd8848"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "yifei.degotchi.com/api/pulse/*",
+      "zone_name": "degotchi.com"
+    },
+    {
+      "pattern": "yifei.degotchi.com/console*",
+      "zone_name": "degotchi.com"
+    }
+  ]
+}
